@@ -232,7 +232,7 @@ Optional data to describe how different presets are related to each other. Can b
 
 A list of preset IDs that are expected to be used as a vertex of this preset, when this preset is used on a line or area.
 
-For example `power=line` may have
+For example [`power=line`](data/presets/power/line.json) may have
 
 ```json
     "related": {
