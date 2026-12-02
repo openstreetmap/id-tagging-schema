@@ -232,7 +232,7 @@ describe('schema-builder', () => {
       );
     }
 
-    it('T1 resolves preset icon from {presets/id}', async () => {
+    it('resolves preset icon from {presets/id}', async () => {
       writeSourceData({
         'data/presets/t_icon_base.json': minimalPreset({
           tags: { ir: 'base' },
@@ -255,7 +255,7 @@ describe('schema-builder', () => {
       expect(presets.t_icon_child.icon).toBe('fas-foo');
     });
 
-    it('T2 resolves chained preset icon references', async () => {
+    it('resolves chained preset icon references', async () => {
       writeSourceData({
         'data/presets/t_chain_a.json': minimalPreset({
           tags: { c: 'a' },
@@ -282,7 +282,7 @@ describe('schema-builder', () => {
       expect(presets.t_chain_c.icon).toBe('maki-x');
     });
 
-    it('T3 resolves value from {presets/id} for field icons', async () => {
+    it('resolves value from {presets/id} for field icons', async () => {
       writeSourceData({
         'data/presets/example.json': minimalPreset({
           tags: { f: 'b' },
@@ -308,7 +308,7 @@ describe('schema-builder', () => {
       expect(fields.t_fld_combo.icons.yes).toBe('iD-bus');
     });
 
-    it('T4 iconsCrossReference works if referenced icons contain icon references', async () => {
+    it('iconsCrossReference works if referenced icons contain icon references', async () => {
       writeSourceData({
         'data/presets/t_xr_base.json': minimalPreset({
           tags: { xr: 'b' },
@@ -342,7 +342,7 @@ describe('schema-builder', () => {
       expect(fields.t_xr_b.icons.yes).toBe('maki-circle');
     });
 
-    it('T5 rejects {fields/…} in preset icon', async () => {
+    it('rejects {fields/…} in preset icon', async () => {
       writeSourceData({
         'data/presets/t_bad_fields.json': minimalPreset({
           tags: { bad: 'f' },
@@ -357,7 +357,7 @@ describe('schema-builder', () => {
       ).rejects.toThrow(/fields/);
     });
 
-    it('T6 rejects unknown prefix in icon reference', async () => {
+    it('rejects unknown prefix in icon reference', async () => {
       writeSourceData({
         'data/presets/t_bad_type.json': minimalPreset({
           tags: { bad: 't' },
@@ -372,7 +372,7 @@ describe('schema-builder', () => {
       ).rejects.toThrow(/presets/);
     });
 
-    it('T7 rejects cyclic preset icon references', async () => {
+    it('rejects cyclic preset icon references', async () => {
       writeSourceData({
         'data/presets/t_cyc_a.json': minimalPreset({
           tags: { cy: 'a' },
@@ -391,7 +391,7 @@ describe('schema-builder', () => {
       ).rejects.toThrow(/Cycle/);
     });
 
-    it('T8 rejects missing preset in icon reference', async () => {
+    it('rejects missing preset in icon reference', async () => {
       writeSourceData({
         'data/presets/t_miss.json': minimalPreset({
           tags: { m: '1' },
@@ -406,7 +406,7 @@ describe('schema-builder', () => {
       ).rejects.toThrow(/no preset/);
     });
 
-    it('T9 rejects an icon reference without the presets/ prefix', async () => {
+    it('rejects an icon reference without the presets/ prefix', async () => {
       writeSourceData({
         'data/presets/t_bare.json': minimalPreset({
           tags: { bare: '1' },
@@ -421,7 +421,7 @@ describe('schema-builder', () => {
       ).rejects.toThrow(/must use/);
     });
 
-    it('T10 rejects an icon reference to a preset without an icon', async () => {
+    it('rejects an icon reference to a preset without an icon', async () => {
       writeSourceData({
         'data/presets/t_noicon_base.json': minimalPreset({
           tags: { ni: 'base' },
@@ -439,7 +439,7 @@ describe('schema-builder', () => {
       ).rejects.toThrow(/has no/);
     });
 
-    it('T11 buildDev interim icons.json lists only resolved icon ids', async () => {
+    it('buildDev interim icons.json lists only resolved icon ids', async () => {
       writeSourceData({
         'data/presets/t_icn_base.json': minimalPreset({
           tags: { ic: 'b' },
