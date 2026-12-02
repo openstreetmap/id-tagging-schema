@@ -752,7 +752,7 @@ For `identifier` fields, the regular expression that valid values are expected t
 
 ##### `icons`
 
-On [combo / dropdown](#combodropdown-fields) and [radio](#radio-buttons) fields, the `icons` object maps each option key to an icon id shown beside that value in the editor, e.g. `"zebra": "iD-crossing_markings-zebra"` in the snippet below. More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
+On [combo / dropdown](#combodropdown-fields) and [radio](#radio-buttons) fields, the `icons` object maps each option key to an icon id shown beside that value in the editor, e.g. `"billboard": "temaki-billboard"` in the snippet below. More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
 
 Individual values may also use `"{presets/<preset-id>}"` instead of a literal identifier, with the same syntax as [preset `icon`](#icon).
 
@@ -760,12 +760,12 @@ To copy an entire `icons` map from another field, use [`iconsCrossReference`](#i
 
 ```js
 {
-    "key": "crossing:markings",
-    "type": "combo",
-    "label": "Crossing Markings",
+    "key": "advertising",
+    "type": "typeCombo",
+    "label": "Type",
     "icons": {
-        "zebra": "{presets/highway/footway/crossing/zebra}",
-        "lines": "iD-crossing_markings-lines",
+        "billboard": "temaki-billboard",
+        "column": "{presets/advertising/column}",
         …
     }
 }
