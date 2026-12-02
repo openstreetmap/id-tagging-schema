@@ -180,7 +180,7 @@ See [here](#Fields) for documentation how fields are defined.
 
 An icon representing a preset, e.g. `"icon": "temaki-power_tower"` ([Example](https://github.com/openstreetmap/id-tagging-schema/blob/main/data/presets/power/tower.json)). More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
 
-You may set `"icon": "{presets/<preset-id>}"`, e.g. `{presets/shop/books}` for `data/presets/shop/books.json` (or `_books.json`, see [`searchable`](#searchable)). Only `presets/*` is allowed (not `fields/*`). Chains are allowed and are resolved during the build.
+You may set `"icon": "{presets/<preset-id>}"`, e.g. `{presets/shop/books}`. The reference must point to a preset, rather than a field. Chains are allowed and are resolved during the build.
 
 For icons on each combo or radio option, see [`icons`](#icons).
 
@@ -754,7 +754,7 @@ For `identifier` fields, the regular expression that valid values are expected t
 
 On [combo / dropdown](#combodropdown-fields) and [radio](#radio-buttons) fields, the `icons` object maps each option key to an icon id shown beside that value in the editor, e.g. `"zebra": "iD-crossing_markings-zebra"` in the snippet below. More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
 
-Individual values may also use `"{presets/<preset-id>}"` instead of a literal id, with the same syntax as [preset `icon`](#icon).
+Individual values may also use `"{presets/<preset-id>}"` instead of a literal identifier, with the same syntax as [preset `icon`](#icon).
 
 To copy an entire `icons` map from another field, use [`iconsCrossReference`](#iconscrossreference).
 
@@ -775,7 +775,7 @@ To copy an entire `icons` map from another field, use [`iconsCrossReference`](#i
 
 An optional property to reference the `icons` object of another field, indicated by that field's identifier contained in brackets, like `{field}`. The `presets/` prefix is not used; for example `{kerb}` copies the field whose identifier is `kerb`. This is useful when multiple field variants for the same tag should share the same icons.
 
-`{presets/…}` values inside a copied `icons` map are expanded the same way as in any other field (see [`icons`](#icons)).
+The whole `icons` map is copied first. If its values contain `{presets/…}` references, each one is then resolved to the icon of that preset, the same as in a field's own [`icons`](#icons).
 
 ##### `reference`
 
