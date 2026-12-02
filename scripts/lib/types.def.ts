@@ -1,5 +1,5 @@
 import type * as Taginfo from 'taginfo-projects';
-import type { Field, Preset, PresetCategory } from '../../dist';
+import type { Field, FieldGroup, Preset, PresetCategory } from '../../dist';
 
 export type * from '../../dist';
 
@@ -23,6 +23,10 @@ export interface AllCategories {
     [categoryId: string]: PresetCategory;
 }
 
+export interface AllFieldGroups {
+    [fieldGroupId: string]: FieldGroup;
+}
+
 export interface Options {
     inDirectory?: string;
     interimDirectory?: string;
@@ -30,6 +34,7 @@ export interface Options {
     sourceLocale: string;
     taginfoProjectInfo?: Taginfo.Project,
     processCategories?: null | ((categories: AllCategories) => void);
+    processFieldGroups?: null | ((groups: AllFieldGroups) => void);
     processFields?: null | ((fields: AllFields) => void);
     processPresets?: null | ((presets: AllPresets) => void);
     listReusedIcons?: boolean | number;
@@ -101,6 +106,11 @@ export interface TStrings {
     };
     categories: {
         [categoryId: string]: {
+            name: string;
+        };
+    };
+    field_groups: {
+        [fieldGroupId: string]: {
             name: string;
         };
     };

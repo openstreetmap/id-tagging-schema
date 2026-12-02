@@ -13,7 +13,7 @@ import { compile, toSafeIdentifier } from 'json-schema-to-typescript-lite';
 import type * as Taginfo from 'taginfo-projects';
 import { isReference, dereferencedTranslatableContent, dereferenceUntranslatedContent } from './references.ts';
 import fetchTranslations, { expandTStrings, sortObject } from './translations.ts';
-import type { Field, Geometry, Preset, AllFields, AllPresets, References, TStrings, Options, AllCategories, TaginfoTag, TaginfoSchema, PresetDefaults, Deprecated, Discarded, SourceStrings, PresetCategory } from './types.def.ts';
+import type { Field, FieldGroup, Geometry, Preset, AllFields, AllPresets, References, TStrings, Options, AllCategories, TaginfoTag, TaginfoSchema, PresetDefaults, Deprecated, Discarded, SourceStrings, PresetCategory, AllFieldGroups } from './types.def.ts';
 import { printErrorsForCI, type SchemaError } from './ci.ts';
 
 const require = createRequire(import.meta.url);
@@ -21,6 +21,7 @@ const require = createRequire(import.meta.url);
 const fieldSchema = require('../../schemas/field.json');
 const presetSchema = require('../../schemas/preset.json');
 const categorySchema = require('../../schemas/preset_category.json');
+const fieldGroupSchema = require('../../schemas/field_group.json');
 const defaultsSchema = require('../../schemas/preset_defaults.json');
 const deprecatedSchema = require('../../schemas/deprecated.json');
 const discardedSchema = require('../../schemas/discarded.json');
@@ -33,6 +34,7 @@ const jsonschema = new Validator({
     fieldSchema,
     presetSchema,
     categorySchema,
+    fieldGroupSchema,
     defaultsSchema,
     deprecatedSchema,
     discardedSchema,
@@ -88,6 +90,7 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
     outDirectory: 'dist',
     sourceLocale: 'en',
     processCategories: null,
+    processFieldGroups: null,
     processFields: null,
     processPresets: null,
     listReusedIcons: false,
@@ -99,6 +102,7 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
   // Translation strings
   let tstrings: TStrings = {
     categories: {},
+    field_groups: {},
     fields: {},
     presets: {}
   };
@@ -118,6 +122,9 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
 
   let categories = generateCategories(dataDir, tstrings);
   if (options.processCategories) options.processCategories(categories);
+
+  let fieldGroups = generateFieldGroups(dataDir, tstrings);
+  if (options.processFieldGroups) options.processFieldGroups(fieldGroups);
 
   const references: References = { fields: {}, presets: {} };
   let fields = generateFields(dataDir, tstrings, searchableFieldIDs, references);
@@ -180,10 +187,12 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
   }
 
   categories = sortObject(categories);
+  fieldGroups = sortObject(fieldGroups);
   fields = sortObject(fields);
   presets = sortObject(presets);
 
   fs.writeFileSync(distDir + '/preset_categories.json', JSON.stringify(categories, null, 4));
+  fs.writeFileSync(distDir + '/field_groups.json', JSON.stringify(fieldGroups, null, 4));
   fs.writeFileSync(distDir + '/fields.json', JSON.stringify(fields, null, 4));
   fs.writeFileSync(distDir + '/presets.json', JSON.stringify(presets, null, 4));
 
@@ -204,6 +213,7 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
   const tasks = [
     // Minify files
     minifyJSON(distDir + '/preset_categories.json', distDir + '/preset_categories.min.json'),
+    minifyJSON(distDir + '/field_groups.json', distDir + '/field_groups.min.json'),
     minifyJSON(distDir + '/fields.json', distDir + '/fields.min.json'),
     minifyJSON(distDir + '/presets.json', distDir + '/presets.min.json'),
     minifyJSON(distDir + '/taginfo.json', distDir + '/taginfo.min.json'),
@@ -262,6 +272,27 @@ function generateCategories(dataDir: string, tstrings: TStrings) {
   });
 
   return categories;
+}
+
+
+function generateFieldGroups(dataDir: string, tstrings: TStrings) {
+  let groups: AllFieldGroups = {};
+
+  const groupsDir = path.posix.join(dataDir, 'field_groups');
+  fs.globSync(groupsDir + '/*.json').forEach(file => {
+    let group = read<FieldGroup>(file);
+    const id = 'field_group-' + extractIdFromPath(groupsDir, file);
+
+    validateSchema(file, group, fieldGroupSchema);
+
+    tstrings.field_groups[id] = { name: group.name };
+    // @ts-expect-error -- deleting a non-optional property
+    delete group.name;
+
+    groups[id] = group;
+  });
+
+  return groups;
 }
 
 
@@ -921,6 +952,7 @@ async function generateTypeDefs(distDir: string) {
     field: 'fields',
     preset: 'presets',
     preset_category: 'preset_categories',
+    field_group: 'field_groups',
   };
   const fileNames = fs.globSync(path.join(inputFolder, '/**/*.json'));
 
