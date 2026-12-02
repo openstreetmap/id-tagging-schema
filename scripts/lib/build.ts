@@ -140,7 +140,7 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
   validateCategoryPresets(categories, presets);
   validatePresetFields(presets, fields);
 
-  dereferenceUntranslatedContent(presets, fields, references);
+  dereferenceUntranslatedContent(presets, fields, categories, references);
 
   reportReusedIcons(presets, options.listReusedIcons);
 

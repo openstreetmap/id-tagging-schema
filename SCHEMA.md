@@ -180,7 +180,7 @@ See [here](#Fields) for documentation how fields are defined.
 
 An icon representing a preset, e.g. `"icon": "temaki-power_tower"` ([Example](https://github.com/openstreetmap/id-tagging-schema/blob/main/data/presets/power/tower.json)). More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
 
-You may set `"icon": "{presets/<preset-id>}"`, e.g. `{presets/shop/books}`. The reference must point to a preset, rather than a field. Chains are allowed and are resolved during the build.
+You may set `"icon": "{presets/<preset-id>}"`, e.g. `{presets/shop/books}`. The reference must point to a preset, rather than a field. Chains are allowed and are resolved during the build. The same syntax works for the `icon` of a [category](#categories).
 
 For icons on each combo or radio option, see [`icons`](#icons).
 
@@ -838,3 +838,5 @@ To update a specific tag to a specific new tag
 ### Categories
 
 [data/preset_categories](data/preset_categories) defines categories. Each category has name, icon and an ordered list of presets. Categories can be displayed in search results when the user is looking for a preset, can be entry in default list. As categories group similar presets together could be also potentially used by editors in other contexts.
+
+The category `icon` may reference the icon of a preset with `"{presets/<preset-id>}"`, the same as [preset `icon`](#icon).

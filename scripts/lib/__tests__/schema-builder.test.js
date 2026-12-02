@@ -439,6 +439,30 @@ describe('schema-builder', () => {
       ).rejects.toThrow(/has no/);
     });
 
+    it('resolves category icon from {presets/id}', async () => {
+      writeSourceData({
+        'data/presets/t_cat_base.json': minimalPreset({
+          tags: { cat: 'base' },
+          icon: 'temaki-water',
+        }),
+        'data/preset_categories/t_cat.json': {
+          icon: '{presets/t_cat_base}',
+          name: 'Test category',
+          members: ['t_cat_base'],
+        },
+      });
+      await schemaBuilder.buildDist({
+        inDirectory: _workspace + '/data',
+        interimDirectory: _workspace + '/interim',
+        outDirectory: _workspace + '/dist',
+        taginfoProjectInfo,
+      });
+      const categories = JSON.parse(
+        fs.readFileSync(_workspace + '/dist/preset_categories.json', 'utf8'),
+      );
+      expect(categories['category-t_cat'].icon).toBe('temaki-water');
+    });
+
     it('buildDev interim icons.json lists only resolved icon ids', async () => {
       writeSourceData({
         'data/presets/t_icn_base.json': minimalPreset({

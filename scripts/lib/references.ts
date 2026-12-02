@@ -1,4 +1,4 @@
-import type { AllFields, AllPresets, References, TStrings } from './types.def.ts';
+import type { AllCategories, AllFields, AllPresets, References, TStrings } from './types.def.ts';
 
 export function isReference(string: string) {
   return string.startsWith('{') && string.endsWith('}');
@@ -47,7 +47,7 @@ function resolveIconReference(
     : referencedPreset.icon;
 }
 
-function dereferenceIcons(presets: AllPresets, fields: AllFields) {
+function dereferenceIcons(presets: AllPresets, fields: AllFields, categories: AllCategories) {
   for (const presetID in presets) {
     const preset = presets[presetID];
     if (preset.icon && isReference(preset.icon)) {
@@ -65,6 +65,13 @@ function dereferenceIcons(presets: AllPresets, fields: AllFields) {
       }
     }
   }
+
+  for (const categoryID in categories) {
+    const category = categories[categoryID];
+    if (isReference(category.icon)) {
+      category.icon = resolveIconReference(presets, category.icon, `category “${categoryID}” icon`);
+    }
+  }
 }
 
 /**
@@ -72,7 +79,7 @@ function dereferenceIcons(presets: AllPresets, fields: AllFields) {
  * For example, `fields` can reference the list of field IDs from another
  * preset.
  */
-export function dereferenceUntranslatedContent(presets: AllPresets, fields: AllFields, references: References) {
+export function dereferenceUntranslatedContent(presets: AllPresets, fields: AllFields, categories: AllCategories, references: References) {
   for (const presetID in presets) {
     const preset = presets[presetID];
 
@@ -286,8 +293,8 @@ export function dereferenceUntranslatedContent(presets: AllPresets, fields: AllF
     }
   }
 
-  // preset `icon` and field `icons` values may use "{presets/<id>}" for another preset's icon id
-  dereferenceIcons(presets, fields);
+  // preset `icon`, field `icons` and category `icon` values may use "{presets/<id>}" for another preset's icon id
+  dereferenceIcons(presets, fields, categories);
 }
 
 /**
