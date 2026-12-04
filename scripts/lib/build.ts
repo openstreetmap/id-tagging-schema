@@ -145,6 +145,7 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
 
   // Additional consistency checks
   validateCategoryPresets(categories, presets);
+  validateFieldGroups(fieldGroups, fields)
   validatePresetFields(presets, fields);
 
   dereferenceUntranslatedContent(presets, fields, references);
@@ -1024,6 +1025,20 @@ function validateCategoryPresets(categories: AllCategories, presets: AllPresets)
     category.members.forEach(preset => {
       if (presets[preset] === undefined) {
         process.stderr.write(`Unknown preset: ${preset} in category ${category.name}\n`);
+        process.stdout.write('\n');
+        process.exit(1);
+      }
+    });
+  });
+}
+
+function validateFieldGroups(fieldGroups: AllFieldGroups, fields: AllFields) {
+  Object.keys(fieldGroups).forEach(id => {
+    const fieldGroup = fieldGroups[id];
+    if (!fieldGroup.members) return;
+    fieldGroup.members.forEach(field => {
+      if (fields[field] === undefined) {
+        process.stderr.write(`Unknown field: ${field} in field group ${fieldGroups.name}\n`);
         process.stdout.write('\n');
         process.exit(1);
       }
