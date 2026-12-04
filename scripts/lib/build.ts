@@ -1024,7 +1024,7 @@ function validateCategoryPresets(categories: AllCategories, presets: AllPresets)
     if (!category.members) return;
     category.members.forEach(preset => {
       if (presets[preset] === undefined) {
-        process.stderr.write(`Unknown preset: ${preset} in category ${category.name}\n`);
+        process.stderr.write(`Unknown preset: ${preset} in ${id}\n`);
         process.stdout.write('\n');
         process.exit(1);
       }
@@ -1038,7 +1038,7 @@ function validateFieldGroups(fieldGroups: AllFieldGroups, fields: AllFields) {
     if (!fieldGroup.members) return;
     fieldGroup.members.forEach(field => {
       if (fields[field] === undefined) {
-        process.stderr.write(`Unknown field: ${field} in field group ${fieldGroups.name}\n`);
+        process.stderr.write(`Unknown field: ${field} in ${id}\n`);
         process.stdout.write('\n');
         process.exit(1);
       }
