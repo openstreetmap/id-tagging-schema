@@ -307,9 +307,9 @@
             "visibility"
         ],
         "moreFields": [
-            "access_simple",
             "height",
-            "message"
+            "message",
+            "ref"
         ],
         "geometry": [
             "point",
@@ -329,9 +329,9 @@
             "support"
         ],
         "moreFields": [
-            "access_simple",
             "height",
             "message",
+            "ref",
             "direction"
         ],
         "geometry": [
@@ -349,12 +349,13 @@
             "operator",
             "lit",
             "visibility",
-            "support"
+            "support",
+            "access_simple"
         ],
         "moreFields": [
-            "access_simple",
             "height",
             "message",
+            "ref",
             "direction"
         ],
         "geometry": [
@@ -373,9 +374,9 @@
             "visibility"
         ],
         "moreFields": [
-            "access_simple",
             "height",
-            "message"
+            "message",
+            "ref"
         ],
         "geometry": [
             "point",
@@ -394,9 +395,9 @@
             "support"
         ],
         "moreFields": [
-            "access_simple",
             "height",
             "message",
+            "ref",
             "direction"
         ],
         "geometry": [
@@ -410,6 +411,7 @@
     "advertising/sign": {
         "icon": "fas-sign-hanging",
         "fields": [
+            "inscription",
             "operator",
             "lit",
             "visibility",
@@ -417,8 +419,6 @@
             "location"
         ],
         "moreFields": [
-            "access_simple",
-            "height",
             "message",
             "direction"
         ],
@@ -440,9 +440,9 @@
             "visibility"
         ],
         "moreFields": [
-            "access_simple",
             "height",
             "message",
+            "ref",
             "direction"
         ],
         "geometry": [
@@ -469,7 +469,14 @@
         "tags": {
             "aerialway": "*"
         },
-        "searchable": false
+        "searchable": false,
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
+        }
     },
     "aerialway/cable_car": {
         "icon": "fas-tram",
@@ -488,6 +495,13 @@
         ],
         "tags": {
             "aerialway": "cable_car"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/chair_lift": {
@@ -509,6 +523,13 @@
         ],
         "tags": {
             "aerialway": "chair_lift"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/drag_lift": {
@@ -526,6 +547,13 @@
         ],
         "tags": {
             "aerialway": "drag_lift"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/gondola": {
@@ -547,6 +575,13 @@
         ],
         "tags": {
             "aerialway": "gondola"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/goods": {
@@ -563,6 +598,11 @@
         ],
         "tags": {
             "aerialway": "goods"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon"
+            ]
         }
     },
     "aerialway/j-bar": {
@@ -580,6 +620,13 @@
         ],
         "tags": {
             "aerialway": "j-bar"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/magic_carpet": {
@@ -618,6 +665,13 @@
         ],
         "tags": {
             "aerialway": "mixed_lift"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/platter": {
@@ -635,6 +689,13 @@
         ],
         "tags": {
             "aerialway": "platter"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/pylon": {
@@ -725,6 +786,13 @@
         ],
         "tags": {
             "aerialway": "t-bar"
+        },
+        "related": {
+            "expectedVertices": [
+                "aerialway/pylon",
+                "public_transport/station_aerialway",
+                "public_transport/stop_position_aerialway"
+            ]
         }
     },
     "aerialway/zip_line": {
@@ -924,6 +992,11 @@
         ],
         "tags": {
             "aeroway": "runway"
+        },
+        "related": {
+            "expectedVertices": [
+                "aeroway/holding_position"
+            ]
         }
     },
     "aeroway/spaceport": {
@@ -963,6 +1036,12 @@
         ],
         "tags": {
             "aeroway": "taxiway"
+        },
+        "related": {
+            "expectedVertices": [
+                "aeroway/holding_position",
+                "aeroway/parking_position"
+            ]
         }
     },
     "aeroway/terminal": {
@@ -1780,7 +1859,7 @@
         }
     },
     "amenity/bureau_de_change": {
-        "icon": "temaki-money_hand",
+        "icon": "pinhead-dollar_swap_to_euro",
         "fields": [
             "name",
             "operator",
@@ -1877,11 +1956,15 @@
             "drive_through",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "min_age",
             "organic",
             "reservation",
             "self_service",
             "smoking",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -1944,11 +2027,15 @@
             "drive_through",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "min_age",
             "organic",
             "reservation",
             "self_service",
             "smoking",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -2012,11 +2099,15 @@
             "drive_through",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "min_age",
             "organic",
             "reservation",
             "self_service",
             "smoking",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -2080,11 +2171,15 @@
             "drive_through",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "min_age",
             "organic",
             "reservation",
             "self_service",
             "smoking",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -3480,7 +3575,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "geometry": [
             "point",
@@ -3527,7 +3625,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3572,7 +3673,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3617,7 +3721,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3662,7 +3769,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3707,7 +3817,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3752,7 +3865,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3769,7 +3885,7 @@
         }
     },
     "amenity/doctors/gynaecology": {
-        "icon": "fas-venus",
+        "icon": "pinhead-venus",
         "geometry": [
             "point",
             "area"
@@ -3797,7 +3913,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3842,7 +3961,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3887,7 +4009,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3932,7 +4057,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -3977,7 +4105,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4022,7 +4153,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4067,7 +4201,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4112,7 +4249,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4157,7 +4297,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4202,7 +4345,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4247,7 +4393,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4292,7 +4441,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4337,7 +4489,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4382,7 +4537,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4428,7 +4586,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4473,7 +4634,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4518,7 +4682,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4563,7 +4730,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4608,7 +4778,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4653,7 +4826,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4698,7 +4874,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4743,7 +4922,10 @@
             "payment_multi",
             "ref/vatin",
             "ref/FR/siret-FR",
-            "wheelchair"
+            "wheelchair",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor"
         ],
         "tags": {
             "amenity": "doctors",
@@ -4787,7 +4969,7 @@
         }
     },
     "amenity/dojo": {
-        "icon": "pinhead-person_wearing_martial_arts_belt_front_kicking",
+        "icon": "pinhead-person_front_kicking_wearing_martial_arts_belt",
         "fields": [
             "name",
             "sport",
@@ -4822,7 +5004,7 @@
         }
     },
     "amenity/dressing_room": {
-        "icon": "maki-clothing-store",
+        "icon": "fas-tshirt",
         "fields": [
             "operator",
             "access_simple",
@@ -5091,10 +5273,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5112,7 +5298,7 @@
         }
     },
     "amenity/fast_food/bagel": {
-        "icon": "pinhead-bagel_seeded",
+        "icon": "pinhead-bagel_with_seeds",
         "geometry": [
             "point",
             "area"
@@ -5155,10 +5341,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5220,10 +5410,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5294,10 +5488,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5351,10 +5549,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5416,10 +5618,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5481,10 +5687,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5503,7 +5713,7 @@
         }
     },
     "amenity/fast_food/fish_and_chips": {
-        "icon": "fas-fish",
+        "icon": "pinhead-fork_beside_fish",
         "geometry": [
             "point",
             "area"
@@ -5546,10 +5756,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5568,7 +5782,7 @@
         }
     },
     "amenity/fast_food/hot_dog": {
-        "icon": "fas-hotdog",
+        "icon": "pinhead-hot_dog_with_mustard",
         "geometry": [
             "point",
             "area"
@@ -5611,10 +5825,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5676,10 +5894,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5742,10 +5964,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5807,10 +6033,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5872,10 +6102,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -5937,10 +6171,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -6002,10 +6240,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -6067,10 +6309,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -6132,10 +6378,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -6197,10 +6447,14 @@
             "delivery",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "organic",
             "outdoor_seating",
             "smoking",
             "self_service",
+            "street_vendor",
             "stroller",
             "takeaway",
             "toilets",
@@ -6646,6 +6900,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "toilets",
             "toilets/wheelchair",
@@ -6710,6 +6967,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "toilets",
             "toilets/wheelchair",
@@ -7171,6 +7431,7 @@
             "phone",
             "website",
             "gnis/feature_id-US",
+            "street_vendor",
             "wheelchair"
         ],
         "geometry": [
@@ -7968,7 +8229,7 @@
         "icon": "maki-religious-buddhist",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8007,7 +8268,7 @@
         "icon": "maki-religious-christian",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8160,7 +8421,7 @@
         "icon": "temaki-hinduism",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8199,7 +8460,7 @@
         "icon": "maki-religious-jewish",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8238,7 +8499,7 @@
         "icon": "maki-place-of-worship",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8277,7 +8538,7 @@
         "icon": "maki-religious-muslim",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8316,7 +8577,7 @@
         "icon": "temaki-shinto",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8355,7 +8616,7 @@
         "icon": "temaki-sikhism",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8394,7 +8655,7 @@
         "icon": "temaki-taoism",
         "fields": [
             "name",
-            "religion",
+            "religion_place_of_worship",
             "denomination",
             "address",
             "building_area_yes",
@@ -8430,7 +8691,7 @@
         }
     },
     "amenity/planetarium": {
-        "icon": "maki-globe",
+        "icon": "pinhead-dome_with_crescent_moon_and_star_and_planet",
         "fields": [
             "name",
             "operator",
@@ -9273,6 +9534,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9342,6 +9606,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9412,6 +9679,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9482,6 +9752,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9552,6 +9825,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9622,6 +9898,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9692,6 +9971,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9762,6 +10044,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9832,6 +10117,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9902,6 +10190,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -9972,6 +10263,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10042,6 +10336,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10112,6 +10409,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10182,6 +10482,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10252,6 +10555,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10322,6 +10628,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10392,6 +10701,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10462,6 +10774,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10532,6 +10847,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10602,6 +10920,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10672,6 +10993,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10742,6 +11066,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10812,6 +11139,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10882,6 +11212,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -10952,6 +11285,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -11022,6 +11358,9 @@
             "fhrs/id-GB",
             "highchair",
             "indoor_seating",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "microbrewery",
             "min_age",
             "operator",
@@ -11184,7 +11523,9 @@
         "fields": [
             "name",
             "operator",
-            "building_area_yes"
+            "building_area_yes",
+            "fee-DK-SE",
+            "reservation-DK"
         ],
         "moreFields": [
             "access_simple",
@@ -11555,7 +11896,7 @@
         }
     },
     "amenity/social_facility/food_bank": {
-        "icon": "temaki-social_facility",
+        "icon": "pinhead-loaf_of_bread_above_outstretched_hand",
         "geometry": [
             "point",
             "area"
@@ -12558,7 +12899,7 @@
         }
     },
     "amenity/vehicle_inspection": {
-        "icon": "maki-car",
+        "icon": "pinhead-car_under_list_beside_checkmark",
         "fields": [
             "name",
             "operator",
@@ -13494,7 +13835,7 @@
         }
     },
     "amenity/waste/dog_excrement": {
-        "icon": "maki-waste-basket",
+        "icon": "temaki-vending_pet_waste",
         "geometry": [
             "point",
             "vertex",
@@ -13543,6 +13884,7 @@
             "branch_brand",
             "brand",
             "colour",
+            "count",
             "height",
             "manufacturer",
             "material"
@@ -13689,19 +14031,19 @@
             "allowDuplicateMembers": false,
             "members": [
                 {
-                    "role": "inner",
-                    "geometry": [
-                        "line",
-                        "area"
-                    ]
-                },
-                {
                     "role": "outer",
                     "geometry": [
                         "line",
                         "area"
                     ],
                     "min": 1
+                },
+                {
+                    "role": "inner",
+                    "geometry": [
+                        "line",
+                        "area"
+                    ]
                 }
             ]
         }
@@ -14294,6 +14636,11 @@
         "moreFields": [
             "level"
         ],
+        "related": {
+            "expectedVertices": [
+                "barrier"
+            ]
+        },
         "matchScore": 0.4
     },
     "barrier/block": {
@@ -14351,6 +14698,12 @@
         ],
         "tags": {
             "barrier": "bollard"
+        },
+        "related": {
+            "expectedVertices": [
+                "barrier/bollard",
+                "barrier"
+            ]
         }
     },
     "barrier/border_control": {
@@ -14419,6 +14772,11 @@
         ],
         "tags": {
             "barrier": "cable_barrier"
+        },
+        "related": {
+            "expectedVertices": [
+                "barrier"
+            ]
         }
     },
     "barrier/cattle_grid": {
@@ -14449,10 +14807,17 @@
         ],
         "tags": {
             "barrier": "chain"
+        },
+        "related": {
+            "expectedVertices": [
+                "barrier/bollard",
+                "barrier/block",
+                "barrier"
+            ]
         }
     },
     "barrier/city_wall": {
-        "icon": "temaki-wall",
+        "icon": "pinhead-stone_wall_with_battlement",
         "fields": [
             "height",
             "material"
@@ -14467,6 +14832,15 @@
         ],
         "tags": {
             "barrier": "city_wall"
+        },
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier/sally_port",
+                "barrier/wicket_gate",
+                "historic/city_gate",
+                "barrier"
+            ]
         }
     },
     "barrier/cycle_barrier": {
@@ -14535,7 +14909,26 @@
         "tags": {
             "barrier": "fence"
         },
-        "matchScore": 0.25
+        "matchScore": 0.25,
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier/wicket_gate",
+                "barrier/swing_gate",
+                "barrier/kissing_gate",
+                "barrier/bump_gate",
+                "barrier/hampshire_gate",
+                "barrier/lift_gate",
+                "barrier/stile",
+                "barrier/cycle_barrier",
+                "barrier/turnstile",
+                "barrier/full-height_turnstile",
+                "barrier/chain",
+                "barrier/bollard",
+                "barrier/cattle_grid",
+                "barrier"
+            ]
+        }
     },
     "barrier/fence/railing": {
         "icon": "temaki-railing",
@@ -14557,7 +14950,26 @@
             "key": "fence_type",
             "value": "railing"
         },
-        "matchScore": 0.5
+        "matchScore": 0.5,
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier/wicket_gate",
+                "barrier/swing_gate",
+                "barrier/kissing_gate",
+                "barrier/bump_gate",
+                "barrier/hampshire_gate",
+                "barrier/lift_gate",
+                "barrier/stile",
+                "barrier/cycle_barrier",
+                "barrier/turnstile",
+                "barrier/full-height_turnstile",
+                "barrier/chain",
+                "barrier/bollard",
+                "barrier/cattle_grid",
+                "barrier"
+            ]
+        }
     },
     "barrier/full-height_turnstile": {
         "icon": "roentgen-full_height_turnstile",
@@ -14613,7 +15025,13 @@
         "tags": {
             "barrier": "guard_rail"
         },
-        "matchScore": 0.75
+        "matchScore": 0.75,
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier"
+            ]
+        }
     },
     "barrier/hampshire_gate": {
         "icon": "temaki-gate",
@@ -14659,7 +15077,19 @@
         "tags": {
             "barrier": "hedge"
         },
-        "matchScore": 0.25
+        "matchScore": 0.25,
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier/wicket_gate",
+                "barrier/swing_gate",
+                "barrier/kissing_gate",
+                "barrier/hampshire_gate",
+                "barrier/stile",
+                "barrier/bollard",
+                "barrier"
+            ]
+        }
     },
     "barrier/height_restrictor": {
         "icon": "temaki-height_restrictor",
@@ -14711,7 +15141,17 @@
         "tags": {
             "barrier": "kerb"
         },
-        "matchScore": 0.5
+        "matchScore": 0.5,
+        "related": {
+            "expectedVertices": [
+                "barrier/kerb/lowered",
+                "barrier/kerb/flush",
+                "barrier/kerb/rolled",
+                "barrier/kerb/raised",
+                "barrier/kerb",
+                "barrier"
+            ]
+        }
     },
     "barrier/kerb/flush": {
         "icon": "temaki-kerb-flush",
@@ -14735,7 +15175,17 @@
             "key": "kerb",
             "value": "flush"
         },
-        "matchScore": 0.55
+        "matchScore": 0.55,
+        "related": {
+            "expectedVertices": [
+                "barrier/kerb/lowered",
+                "barrier/kerb/flush",
+                "barrier/kerb/rolled",
+                "barrier/kerb/raised",
+                "barrier/kerb",
+                "barrier"
+            ]
+        }
     },
     "barrier/kerb/lowered": {
         "icon": "temaki-kerb-lowered",
@@ -14760,7 +15210,17 @@
             "key": "kerb",
             "value": "lowered"
         },
-        "matchScore": 0.55
+        "matchScore": 0.55,
+        "related": {
+            "expectedVertices": [
+                "barrier/kerb/lowered",
+                "barrier/kerb/flush",
+                "barrier/kerb/rolled",
+                "barrier/kerb/raised",
+                "barrier/kerb",
+                "barrier"
+            ]
+        }
     },
     "barrier/kerb/raised": {
         "icon": "temaki-kerb-raised",
@@ -14785,7 +15245,17 @@
             "key": "kerb",
             "value": "raised"
         },
-        "matchScore": 0.55
+        "matchScore": 0.55,
+        "related": {
+            "expectedVertices": [
+                "barrier/kerb/lowered",
+                "barrier/kerb/flush",
+                "barrier/kerb/rolled",
+                "barrier/kerb/raised",
+                "barrier/kerb",
+                "barrier"
+            ]
+        }
     },
     "barrier/kerb/rolled": {
         "icon": "temaki-kerb-rolled",
@@ -14810,7 +15280,17 @@
             "key": "kerb",
             "value": "rolled"
         },
-        "matchScore": 0.55
+        "matchScore": 0.55,
+        "related": {
+            "expectedVertices": [
+                "barrier/kerb/lowered",
+                "barrier/kerb/flush",
+                "barrier/kerb/rolled",
+                "barrier/kerb/raised",
+                "barrier/kerb",
+                "barrier"
+            ]
+        }
     },
     "barrier/kissing_gate": {
         "icon": "temaki-gate",
@@ -14910,6 +15390,13 @@
         ],
         "tags": {
             "barrier": "retaining_wall"
+        },
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier/wicket_gate",
+                "barrier"
+            ]
         }
     },
     "barrier/rope": {
@@ -14926,6 +15413,12 @@
         ],
         "tags": {
             "barrier": "rope"
+        },
+        "related": {
+            "expectedVertices": [
+                "barrier/bollard",
+                "barrier"
+            ]
         }
     },
     "barrier/sally_port": {
@@ -14963,11 +15456,11 @@
     "barrier/stile": {
         "icon": "temaki-stile_squeezer",
         "fields": [
-            "access",
             "stile",
             "material"
         ],
         "moreFields": [
+            "access",
             "level"
         ],
         "geometry": [
@@ -15061,7 +15554,26 @@
         "tags": {
             "barrier": "wall"
         },
-        "matchScore": 0.25
+        "matchScore": 0.25,
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier/wicket_gate",
+                "barrier/swing_gate",
+                "barrier/kissing_gate",
+                "barrier/bump_gate",
+                "barrier/hampshire_gate",
+                "barrier/lift_gate",
+                "barrier/stile",
+                "barrier/cycle_barrier",
+                "barrier/turnstile",
+                "barrier/full-height_turnstile",
+                "barrier/chain",
+                "barrier/bollard",
+                "barrier/cattle_grid",
+                "barrier"
+            ]
+        }
     },
     "barrier/wall/noise_barrier": {
         "icon": "temaki-wall",
@@ -15084,7 +15596,26 @@
             "key": "wall",
             "value": "noise_barrier"
         },
-        "matchScore": 0.27
+        "matchScore": 0.27,
+        "related": {
+            "expectedVertices": [
+                "barrier/gate",
+                "barrier/wicket_gate",
+                "barrier/swing_gate",
+                "barrier/kissing_gate",
+                "barrier/bump_gate",
+                "barrier/hampshire_gate",
+                "barrier/lift_gate",
+                "barrier/stile",
+                "barrier/cycle_barrier",
+                "barrier/turnstile",
+                "barrier/full-height_turnstile",
+                "barrier/chain",
+                "barrier/bollard",
+                "barrier/cattle_grid",
+                "barrier"
+            ]
+        }
     },
     "barrier/wicket_gate": {
         "icon": "temaki-gate",
@@ -15120,7 +15651,12 @@
             "level"
         ],
         "searchable": false,
-        "matchScore": 0.5
+        "matchScore": 0.5,
+        "related": {
+            "expectedVertices": [
+                "barrier"
+            ]
+        }
     },
     "boundary": {
         "fields": [
@@ -19066,7 +19602,7 @@
         }
     },
     "craft/painter": {
-        "icon": "fas-paint-roller",
+        "icon": "pinhead-paint_roller",
         "geometry": [
             "point",
             "area"
@@ -20106,6 +20642,12 @@
         ],
         "tags": {
             "disc_golf": "hole"
+        },
+        "related": {
+            "expectedVertices": [
+                "disc_golf/tee",
+                "disc_golf/basket"
+            ]
         }
     },
     "disc_golf/tee": {
@@ -20682,7 +21224,7 @@
         "searchable": false
     },
     "emergency/ambulance_station": {
-        "icon": "fas-ambulance",
+        "icon": "pinhead-compact_box_truck_with_heavy_six_point_asterisk",
         "fields": [
             "name",
             "operator",
@@ -21401,6 +21943,11 @@
         ],
         "tags": {
             "golf": "hole"
+        },
+        "related": {
+            "expectedVertices": [
+                "golf/tee"
+            ]
         }
     },
     "golf/lateral_water_hazard": {
@@ -22256,7 +22803,7 @@
         }
     },
     "healthcare/rehabilitation": {
-        "icon": "pinhead-person_squatting_and_person_reaching_up",
+        "icon": "pinhead-person_squatting_beside_person_standing_reaching_up",
         "geometry": [
             "point",
             "area"
@@ -22459,6 +23006,12 @@
             "highway": "bus_guideway",
             "access": "no",
             "bus": "designated"
+        },
+        "related": {
+            "expectedVertices": [
+                "public_transport/stop_position_bus",
+                "barrier/bus_trap"
+            ]
         }
     },
     "highway/bus_stop": {
@@ -22476,6 +23029,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -23897,6 +24453,9 @@
             "distance",
             "ref",
             "direction_vertex"
+        ],
+        "moreFields": [
+            "inscription"
         ],
         "tags": {
             "highway": "milestone"
@@ -26189,7 +26748,8 @@
             "model/wikidata",
             "manufacturer",
             "manufacturer/wikidata",
-            "description"
+            "description",
+            "inscription"
         ],
         "geometry": [
             "point",
@@ -26264,7 +26824,8 @@
             "roof/height",
             "smoking",
             "wheelchair",
-            "access_simple"
+            "access_simple",
+            "inscription"
         ],
         "geometry": [
             "area"
@@ -26347,7 +26908,7 @@
         }
     },
     "historic/castle/palace": {
-        "icon": "fas-crown",
+        "icon": "pinhead-palace",
         "fields": [
             "name",
             "building_area_yes",
@@ -26372,7 +26933,7 @@
         }
     },
     "historic/castle/stately": {
-        "icon": "fas-crown",
+        "icon": "pinhead-palace",
         "fields": [
             "name",
             "building_area_yes",
@@ -26397,7 +26958,7 @@
         }
     },
     "historic/city_gate": {
-        "icon": "maki-castle",
+        "icon": "pinhead-wall_with_battlement_and_sallyport",
         "fields": [
             "name",
             "building_area_yes",
@@ -26409,6 +26970,7 @@
         ],
         "geometry": [
             "point",
+            "vertex",
             "area"
         ],
         "tags": {
@@ -26724,7 +27286,7 @@
         }
     },
     "historic/wreck": {
-        "icon": "roentgen-sinking_ship",
+        "icon": "pinhead-shipwreck_in_water",
         "fields": [
             "name",
             "access_simple",
@@ -27377,6 +27939,7 @@
             "industrial": "brewery"
         },
         "addTags": {
+            "industrial": "brewery",
             "landuse": "industrial"
         },
         "reference": {
@@ -30060,7 +30623,7 @@
         }
     },
     "leisure/pitch/badminton": {
-        "icon": "maki-tennis",
+        "icon": "pinhead-badminton_racket_and_shuttlecock",
         "geometry": [
             "area",
             "point"
@@ -30092,7 +30655,7 @@
         }
     },
     "leisure/pitch/baseball": {
-        "icon": "maki-baseball",
+        "icon": "pinhead-baseball_bat_and_baseball",
         "geometry": [
             "area",
             "point"
@@ -30931,7 +31494,7 @@
         }
     },
     "leisure/pitch/softball": {
-        "icon": "maki-baseball",
+        "icon": "pinhead-baseball_bat_and_baseball",
         "geometry": [
             "area",
             "point"
@@ -31239,7 +31802,7 @@
         }
     },
     "leisure/schoolyard": {
-        "icon": "pinhead-person_running_after_person",
+        "icon": "pinhead-people_running",
         "fields": [
             "name",
             "access_simple",
@@ -31533,7 +32096,7 @@
         }
     },
     "leisure/sports_centre/karting": {
-        "icon": "fas-flag-checkered",
+        "icon": "pinhead-person_wearing_racing_helmet_driving_go_kart",
         "geometry": [
             "area",
             "point"
@@ -32604,7 +33167,7 @@
         }
     },
     "man_made/compass_rose": {
-        "icon": "temaki-compass",
+        "icon": "pinhead-compass_rose_in_circle_outline",
         "geometry": [
             "point",
             "area"
@@ -32739,7 +33302,7 @@
         }
     },
     "man_made/dovecote": {
-        "icon": "fas-dove",
+        "icon": "pinhead-dove",
         "fields": [
             "operator",
             "building_area_yes",
@@ -32902,6 +33465,14 @@
         ],
         "tags": {
             "man_made": "gantry"
+        },
+        "related": {
+            "expectedVertices": [
+                "man_made/surveillance",
+                "traffic_sign/variable_message",
+                "man_made/surveillance/camera",
+                "highway/speed_camera"
+            ]
         }
     },
     "man_made/gasometer": {
@@ -33048,10 +33619,11 @@
         "fields": [
             "manhole",
             "operator",
-            "label",
+            "inscription",
             "ref"
         ],
         "moreFields": [
+            "label",
             "material"
         ],
         "geometry": [
@@ -33069,6 +33641,7 @@
             "ref"
         ],
         "moreFields": [
+            "label",
             "material"
         ],
         "geometry": [
@@ -33090,6 +33663,7 @@
             "ref"
         ],
         "moreFields": [
+            "label",
             "material"
         ],
         "geometry": [
@@ -33111,6 +33685,7 @@
             "ref"
         ],
         "moreFields": [
+            "label",
             "material"
         ],
         "geometry": [
@@ -33132,6 +33707,7 @@
             "ref"
         ],
         "moreFields": [
+            "label",
             "material"
         ],
         "geometry": [
@@ -33153,6 +33729,7 @@
             "ref"
         ],
         "moreFields": [
+            "label",
             "material"
         ],
         "geometry": [
@@ -33174,6 +33751,7 @@
             "ref"
         ],
         "moreFields": [
+            "label",
             "material"
         ],
         "geometry": [
@@ -33713,6 +34291,11 @@
         ],
         "tags": {
             "man_made": "ski_jump"
+        },
+        "related": {
+            "expectedVertices": [
+                "piste/take_off"
+            ]
         }
     },
     "man_made/storage_tank": {
@@ -34011,9 +34594,6 @@
         ],
         "tags": {
             "man_made": "telescope"
-        },
-        "reference": {
-            "key": "man_made"
         }
     },
     "man_made/telescope/optical": {
@@ -34760,6 +35340,7 @@
         ],
         "geometry": [
             "point",
+            "line",
             "area"
         ],
         "tags": {
@@ -34888,6 +35469,11 @@
         ],
         "tags": {
             "natural": "cliff"
+        },
+        "related": {
+            "expectedVertices": [
+                "natural/cave_entrance"
+            ]
         }
     },
     "natural/coastline": {
@@ -35868,6 +36454,7 @@
     "natural/wetland/mangrove": {
         "icon": "maki-wetland",
         "fields": [
+            "name",
             "salt",
             "tidal"
         ],
@@ -36273,7 +36860,7 @@
         }
     },
     "office/advertising_agency": {
-        "icon": "maki-suitcase",
+        "icon": "pinhead-briefcase_with_megaphone",
         "geometry": [
             "point",
             "area"
@@ -38096,7 +38683,7 @@
         }
     },
     "office/telecommunication": {
-        "icon": "maki-suitcase",
+        "icon": "pinhead-briefcase_with_phone_top_right",
         "geometry": [
             "point",
             "area"
@@ -38566,6 +39153,11 @@
         ],
         "tags": {
             "piste:type": "ski_jump"
+        },
+        "related": {
+            "expectedVertices": [
+                "piste/take_off"
+            ]
         }
     },
     "piste/skitour": {
@@ -38992,6 +39584,34 @@
             "playground": "aerialrotator"
         }
     },
+    "playground/baby_swing": {
+        "tags": {
+            "playground": "baby_swing"
+        },
+        "geometry": [
+            "point",
+            "vertex",
+            "line",
+            "area"
+        ],
+        "icon": "temaki-swing",
+        "fields": [
+            "playground/theme",
+            "min_age",
+            "max_age",
+            "wheelchair",
+            "blind",
+            "height",
+            "capacity"
+        ],
+        "moreFields": [
+            "access_simple",
+            "colour",
+            "manufacturer",
+            "material",
+            "ref"
+        ]
+    },
     "playground/balancebeam": {
         "icon": "temaki-balance_beam",
         "geometry": [
@@ -39247,6 +39867,30 @@
             "playground": "horizontal_bar"
         }
     },
+    "playground/ladder": {
+        "tags": {
+            "playground": "ladder"
+        },
+        "geometry": [
+            "vertex"
+        ],
+        "icon": "temaki-crossing_markings-ladder",
+        "fields": [
+            "playground/theme",
+            "min_age",
+            "max_age",
+            "wheelchair",
+            "blind",
+            "height"
+        ],
+        "moreFields": [
+            "access_simple",
+            "colour",
+            "manufacturer",
+            "material",
+            "ref"
+        ]
+    },
     "playground/map": {
         "icon": "pinhead-africa",
         "geometry": [
@@ -39264,6 +39908,33 @@
         "tags": {
             "playground": "map"
         }
+    },
+    "playground/platform": {
+        "tags": {
+            "playground": "platform"
+        },
+        "geometry": [
+            "point",
+            "vertex",
+            "line",
+            "area"
+        ],
+        "icon": "fas-square",
+        "fields": [
+            "playground/theme",
+            "min_age",
+            "max_age",
+            "wheelchair",
+            "blind",
+            "height"
+        ],
+        "moreFields": [
+            "access_simple",
+            "colour",
+            "manufacturer",
+            "material",
+            "ref"
+        ]
     },
     "playground/playhouse": {
         "icon": "temaki-playhouse",
@@ -39313,6 +39984,32 @@
         "tags": {
             "playground": "pump"
         }
+    },
+    "playground/rope_traverse": {
+        "tags": {
+            "playground": "rope_traverse"
+        },
+        "geometry": [
+            "point",
+            "line"
+        ],
+        "icon": "maki-playground",
+        "fields": [
+            "playground/theme",
+            "min_age",
+            "max_age",
+            "wheelchair",
+            "blind",
+            "height"
+        ],
+        "moreFields": [
+            "access_simple",
+            "colour",
+            "manufacturer",
+            "material",
+            "ref",
+            "handrail"
+        ]
     },
     "playground/roundabout": {
         "icon": "maki-stadium",
@@ -39519,10 +40216,14 @@
     "playground/swing": {
         "icon": "temaki-swing",
         "fields": [
-            "capacity",
-            "baby_seat",
+            "playground/theme",
+            "min_age",
+            "max_age",
             "wheelchair",
-            "blind"
+            "blind",
+            "height",
+            "capacity",
+            "baby_seat"
         ],
         "moreFields": [
             "access_simple",
@@ -39533,6 +40234,7 @@
         ],
         "geometry": [
             "point",
+            "vertex",
             "line",
             "area"
         ],
@@ -39665,6 +40367,33 @@
         "tags": {
             "playground": "water"
         }
+    },
+    "playground/wobble_bridge": {
+        "tags": {
+            "playground": "wobble_bridge"
+        },
+        "geometry": [
+            "point",
+            "line",
+            "area"
+        ],
+        "icon": "maki-playground",
+        "fields": [
+            "playground/theme",
+            "min_age",
+            "max_age",
+            "wheelchair",
+            "blind",
+            "height"
+        ],
+        "moreFields": [
+            "access_simple",
+            "colour",
+            "manufacturer",
+            "material",
+            "ref",
+            "handrail"
+        ]
     },
     "playground/zipwire": {
         "icon": "temaki-zip_wire",
@@ -40639,6 +41368,26 @@
             "power": "switchgear"
         }
     },
+    "power/terminal": {
+        "icon": "temaki-power_device",
+        "fields": [
+            "operator"
+        ],
+        "moreFields": [
+            "height",
+            "ref"
+        ],
+        "geometry": [
+            "point",
+            "vertex"
+        ],
+        "tags": {
+            "power": "terminal"
+        },
+        "addTags": {
+            "power": "terminal"
+        }
+    },
     "power/tower": {
         "icon": "temaki-power_tower",
         "fields": [
@@ -40768,6 +41517,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -40833,6 +41585,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -40871,6 +41626,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -40943,6 +41701,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41013,6 +41774,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41083,6 +41847,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41153,6 +41920,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41223,6 +41993,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41293,6 +42066,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41357,6 +42133,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41395,6 +42174,9 @@
             "bench",
             "bin",
             "gnis/feature_id-US",
+            "covered",
+            "indoor",
+            "layer",
             "level",
             "lit",
             "tactile_paving",
@@ -41822,7 +42604,7 @@
         ],
         "geometry": [
             "point",
-            "area"
+            "vertex"
         ],
         "tags": {
             "public_transport": "station",
@@ -41943,6 +42725,71 @@
         "reference": {
             "key": "public_transport",
             "value": "stop_area"
+        },
+        "relation": {
+            "reference": "public_transport",
+            "allowDuplicateMembers": false,
+            "members": [
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "point",
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        }
+                    ]
+                },
+                {
+                    "role": "entrance",
+                    "matchTags": [
+                        {
+                            "railway": "subway_entrance"
+                        },
+                        {
+                            "railway": "train_station_entrance"
+                        },
+                        {
+                            "entrance": "*"
+                        }
+                    ],
+                    "geometry": [
+                        "vertex"
+                    ]
+                },
+                {
+                    "role": "",
+                    "matchTags": [
+                        {
+                            "public_transport": "station"
+                        },
+                        {
+                            "building": "station"
+                        }
+                    ],
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "area"
+                    ]
+                }
+            ]
         }
     },
     "public_transport/stop_position": {
@@ -42263,7 +43110,18 @@
         "tags": {
             "railway": "construction"
         },
-        "matchScore": 0.95
+        "matchScore": 0.95,
+        "related": {
+            "expectedVertices": [
+                "railway/crossing",
+                "railway/level_crossing",
+                "railway/buffer_stop",
+                "railway/switch",
+                "railway/railway_crossing",
+                "railway/signal",
+                "railway/milestone"
+            ]
+        }
     },
     "railway/crossing": {
         "icon": "temaki-crossing_rail_striped",
@@ -42432,6 +43290,17 @@
         ],
         "tags": {
             "railway": "light_rail"
+        },
+        "related": {
+            "expectedVertices": [
+                "railway/crossing",
+                "railway/level_crossing",
+                "railway/buffer_stop",
+                "railway/switch",
+                "railway/railway_crossing",
+                "railway/signal",
+                "railway/milestone"
+            ]
         }
     },
     "railway/milestone": {
@@ -42478,6 +43347,17 @@
         ],
         "tags": {
             "railway": "miniature"
+        },
+        "related": {
+            "expectedVertices": [
+                "railway/crossing",
+                "railway/level_crossing",
+                "railway/buffer_stop",
+                "railway/switch",
+                "railway/railway_crossing",
+                "railway/signal",
+                "railway/milestone"
+            ]
         }
     },
     "railway/monorail": {
@@ -42570,6 +43450,17 @@
         ],
         "tags": {
             "railway": "narrow_gauge"
+        },
+        "related": {
+            "expectedVertices": [
+                "railway/crossing",
+                "railway/level_crossing",
+                "railway/buffer_stop",
+                "railway/switch",
+                "railway/railway_crossing",
+                "railway/signal",
+                "railway/milestone"
+            ]
         }
     },
     "railway/platform": {
@@ -42649,6 +43540,17 @@
         },
         "reference": {
             "key": "railway:preserved"
+        },
+        "related": {
+            "expectedVertices": [
+                "railway/crossing",
+                "railway/level_crossing",
+                "railway/buffer_stop",
+                "railway/switch",
+                "railway/railway_crossing",
+                "railway/signal",
+                "railway/milestone"
+            ]
         }
     },
     "railway/rail": {
@@ -42680,6 +43582,17 @@
         ],
         "tags": {
             "railway": "rail"
+        },
+        "related": {
+            "expectedVertices": [
+                "railway/crossing",
+                "railway/level_crossing",
+                "railway/buffer_stop",
+                "railway/switch",
+                "railway/railway_crossing",
+                "railway/signal",
+                "railway/milestone"
+            ]
         }
     },
     "railway/rail/highspeed": {
@@ -42803,6 +43716,24 @@
         "matchScore": 0.95,
         "searchable": false
     },
+    "railway/stop": {
+        "icon": "temaki-train",
+        "fields": [
+            "name",
+            "ref_stop_position",
+            "network",
+            "operator",
+            "vehicles"
+        ],
+        "moreFields": [],
+        "geometry": [
+            "vertex"
+        ],
+        "tags": {
+            "railway": "stop"
+        },
+        "searchable": false
+    },
     "railway/subway": {
         "icon": "temaki-subway",
         "fields": [
@@ -42830,6 +43761,17 @@
         ],
         "tags": {
             "railway": "subway"
+        },
+        "related": {
+            "expectedVertices": [
+                "railway/switch",
+                "railway/railway_crossing",
+                "railway/signal",
+                "railway/milestone",
+                "railway/buffer_stop",
+                "railway/crossing",
+                "railway/level_crossing"
+            ]
         }
     },
     "railway/subway_entrance": {
@@ -43069,6 +44011,12 @@
         ],
         "tags": {
             "route": "ferry"
+        },
+        "related": {
+            "expectedVertices": [
+                "public_transport/stop_position_ferry",
+                "public_transport/station_ferry"
+            ]
         }
     },
     "seamark": {
@@ -43250,6 +44198,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43301,6 +44252,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43352,6 +44306,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43407,6 +44364,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43456,6 +44416,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43505,6 +44468,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43554,6 +44520,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43603,6 +44572,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43652,6 +44624,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43704,6 +44679,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43755,6 +44733,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43800,6 +44781,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43850,6 +44834,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43904,6 +44891,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -43959,6 +44949,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44013,6 +45006,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44062,6 +45058,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44108,6 +45107,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44161,6 +45163,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44206,6 +45211,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44255,6 +45263,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44307,6 +45318,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44361,6 +45375,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44413,6 +45430,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44460,6 +45480,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44509,6 +45532,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44554,6 +45580,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44606,6 +45635,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "stroller",
             "toilets",
             "toilets/wheelchair",
@@ -44659,6 +45691,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "stroller",
             "toilets",
             "toilets/wheelchair",
@@ -44708,6 +45743,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44754,6 +45792,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44805,6 +45846,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "stroller",
             "toilets",
             "toilets/wheelchair",
@@ -44857,6 +45901,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44906,6 +45953,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -44952,6 +46002,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "stroller",
             "toilets",
             "toilets/wheelchair",
@@ -45007,6 +46060,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45057,6 +46113,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45104,6 +46163,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45115,7 +46177,7 @@
         }
     },
     "shop/clothes": {
-        "icon": "maki-clothing-store",
+        "icon": "fas-tshirt",
         "fields": [
             "name",
             "clothes",
@@ -45150,6 +46212,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45204,6 +46269,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "stroller",
             "toilets",
             "toilets/wheelchair",
@@ -45254,6 +46322,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45309,6 +46380,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45364,6 +46438,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45419,6 +46496,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45473,6 +46553,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45519,6 +46602,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45572,6 +46658,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45624,6 +46713,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45667,6 +46759,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45723,6 +46818,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45772,6 +46870,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45821,6 +46922,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45870,6 +46974,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45919,6 +47026,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45968,6 +47078,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -45979,7 +47092,7 @@
         }
     },
     "shop/deli": {
-        "icon": "fas-jar",
+        "icon": "pinhead-jar",
         "geometry": [
             "point",
             "area"
@@ -46020,6 +47133,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46070,6 +47186,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46117,6 +47236,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46166,6 +47288,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46215,6 +47340,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46260,6 +47388,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46314,6 +47445,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46363,6 +47497,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46409,6 +47546,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46463,6 +47603,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46513,6 +47656,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46562,6 +47708,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46608,6 +47757,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46660,6 +47812,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46711,6 +47866,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46764,6 +47922,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46813,6 +47974,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46862,6 +48026,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46911,6 +48078,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -46960,6 +48130,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47009,6 +48182,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47056,6 +48232,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47108,6 +48287,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47161,6 +48343,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47210,6 +48395,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47259,6 +48447,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47308,6 +48499,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47357,6 +48551,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47406,6 +48603,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47451,6 +48651,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47501,6 +48704,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47555,6 +48761,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47605,6 +48814,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47655,6 +48867,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47709,6 +48924,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47758,6 +48976,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47810,6 +49031,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47857,6 +49081,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47909,6 +49136,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -47956,6 +49186,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48005,6 +49238,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48055,6 +49291,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48104,6 +49343,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48153,6 +49395,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48202,6 +49447,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48252,6 +49500,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "toilets",
             "toilets/wheelchair",
@@ -48275,7 +49526,7 @@
         "searchable": false
     },
     "shop/interior_decoration": {
-        "icon": "maki-shop",
+        "icon": "pinhead-floor_lamp_beside_potted_flower",
         "geometry": [
             "point",
             "area"
@@ -48313,6 +49564,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48362,6 +49616,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48411,6 +49668,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48460,6 +49720,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48506,6 +49769,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48560,6 +49826,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48610,6 +49879,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48659,6 +49931,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48708,6 +49983,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48719,7 +49997,7 @@
         }
     },
     "shop/lottery": {
-        "icon": "fas-ticket-alt",
+        "icon": "fas-ticket",
         "fields": [
             "name",
             "operator",
@@ -48753,6 +50031,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48803,6 +50084,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48857,6 +50141,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48906,6 +50193,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -48955,6 +50245,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49004,6 +50297,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49053,6 +50349,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49102,6 +50401,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49147,6 +50449,9 @@
             "building/levels_building",
             "changing_table",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49196,6 +50501,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49246,6 +50554,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49299,6 +50610,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49348,6 +50662,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49397,6 +50714,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49447,6 +50767,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49491,6 +50814,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49545,6 +50871,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49590,6 +50919,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49645,6 +50977,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49656,7 +50991,7 @@
         }
     },
     "shop/paint": {
-        "icon": "fas-paint-roller",
+        "icon": "pinhead-paint_roller",
         "geometry": [
             "point",
             "area"
@@ -49694,6 +51029,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49743,6 +51081,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49788,6 +51129,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49807,7 +51151,7 @@
         }
     },
     "shop/pastry": {
-        "icon": "maki-bakery",
+        "icon": "pinhead-cupcake_with_cherry",
         "geometry": [
             "point",
             "area"
@@ -49848,6 +51192,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49896,6 +51243,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49945,6 +51295,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -49994,6 +51347,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50043,6 +51399,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50092,6 +51451,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50144,6 +51506,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50191,6 +51556,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50240,6 +51608,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50289,6 +51660,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50338,6 +51712,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50387,6 +51764,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50434,6 +51814,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50487,6 +51870,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50536,6 +51922,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50581,6 +51970,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50635,6 +52027,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50691,6 +52086,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50735,6 +52133,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "stroller",
             "toilets",
             "toilets/wheelchair",
@@ -50787,6 +52188,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50836,6 +52240,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50886,6 +52293,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50935,6 +52345,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50981,6 +52394,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -50997,7 +52413,7 @@
         }
     },
     "shop/stationery": {
-        "icon": "fas-paperclip",
+        "icon": "pinhead-paperclip",
         "geometry": [
             "point",
             "area"
@@ -51035,6 +52451,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51084,6 +52503,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51129,6 +52551,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51186,6 +52611,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51242,6 +52670,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51291,6 +52722,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51337,6 +52771,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51391,6 +52828,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51441,6 +52881,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51452,7 +52895,7 @@
         }
     },
     "shop/ticket": {
-        "icon": "fas-ticket-alt",
+        "icon": "fas-ticket",
         "geometry": [
             "point",
             "area"
@@ -51490,6 +52933,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51539,6 +52985,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51584,6 +53033,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51638,6 +53090,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51687,6 +53142,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51733,6 +53191,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51786,6 +53247,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51835,6 +53299,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51884,6 +53351,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51925,6 +53395,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -51978,6 +53451,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52027,6 +53503,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52073,6 +53552,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52127,6 +53609,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52176,6 +53661,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52225,6 +53713,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52274,6 +53765,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52323,6 +53817,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52369,6 +53866,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52422,6 +53922,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52471,6 +53974,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52516,6 +54022,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -52568,6 +54077,9 @@
             "changing_table",
             "currency_multi",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "second_hand",
             "stroller",
             "toilets",
@@ -53431,6 +54943,9 @@
             "branch_brand",
             "building/levels_building",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "operator",
             "payment_multi",
             "ref/vatin",
@@ -53745,6 +55260,9 @@
             "branch_brand",
             "building/levels_building",
             "height_building",
+            "kids_area",
+            "kids_area/indoor",
+            "kids_area/outdoor",
             "operator",
             "payment_multi",
             "ref/vatin",
@@ -54474,19 +55992,19 @@
             "allowDuplicateMembers": false,
             "members": [
                 {
-                    "role": "inner",
-                    "geometry": [
-                        "line",
-                        "area"
-                    ]
-                },
-                {
                     "role": "outer",
                     "geometry": [
                         "line",
                         "area"
                     ],
                     "min": 1
+                },
+                {
+                    "role": "inner",
+                    "geometry": [
+                        "line",
+                        "area"
+                    ]
                 }
             ]
         }
@@ -54516,19 +56034,19 @@
             "allowDuplicateMembers": false,
             "members": [
                 {
-                    "role": "inner",
-                    "geometry": [
-                        "line",
-                        "area"
-                    ]
-                },
-                {
                     "role": "outer",
                     "geometry": [
                         "line",
                         "area"
                     ],
                     "min": 1
+                },
+                {
+                    "role": "inner",
+                    "geometry": [
+                        "line",
+                        "area"
+                    ]
                 },
                 {
                     "role": "label",
@@ -54694,19 +56212,19 @@
             "allowDuplicateMembers": false,
             "members": [
                 {
-                    "role": "inner",
-                    "geometry": [
-                        "line",
-                        "area"
-                    ]
-                },
-                {
                     "role": "outer",
                     "geometry": [
                         "line",
                         "area"
                     ],
                     "min": 1
+                },
+                {
+                    "role": "inner",
+                    "geometry": [
+                        "line",
+                        "area"
+                    ]
                 }
             ]
         }
@@ -54729,6 +56247,24 @@
         "reference": {
             "key": "public_transport",
             "value": "stop_area_group"
+        },
+        "relation": {
+            "reference": "public_transport",
+            "allowDuplicateMembers": false,
+            "members": [
+                {
+                    "role": "",
+                    "matchTags": [
+                        {
+                            "type": "public_transport",
+                            "public_transport": "stop_area"
+                        }
+                    ],
+                    "geometry": [
+                        "relation"
+                    ]
+                }
+            ]
         }
     },
     "type/restriction": {
@@ -55372,6 +56908,30 @@
         ],
         "tags": {
             "type": "route"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                }
+            ]
         }
     },
     "type/route/aerialway": {
@@ -55405,6 +56965,114 @@
         "reference": {
             "key": "route",
             "value": "aerialway"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/bicycle": {
@@ -55425,7 +57093,8 @@
             "descent",
             "direction_cardinal-US-CA-NZ",
             "distance",
-            "roundtrip"
+            "roundtrip",
+            "operator"
         ],
         "geometry": [
             "relation"
@@ -55470,6 +57139,114 @@
         "reference": {
             "key": "route",
             "value": "bus"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/climbing": {
@@ -55516,7 +57293,9 @@
             "to"
         ],
         "moreFields": [
-            "distance"
+            "distance",
+            "operator",
+            "colour"
         ],
         "geometry": [
             "relation"
@@ -55572,6 +57351,114 @@
         "reference": {
             "key": "route",
             "value": "ferry"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/foot": {
@@ -55699,6 +57586,114 @@
         "reference": {
             "key": "route",
             "value": "light_rail"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/monorail": {
@@ -55732,6 +57727,114 @@
         "reference": {
             "key": "route",
             "value": "monorail"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/mtb": {
@@ -55752,7 +57855,8 @@
             "descent",
             "direction_cardinal-US-CA-NZ",
             "distance",
-            "roundtrip"
+            "roundtrip",
+            "operator"
         ],
         "geometry": [
             "relation"
@@ -55858,6 +57962,7 @@
             "via"
         ],
         "moreFields": [
+            "operator",
             "colour",
             "distance",
             "roundtrip"
@@ -55905,6 +58010,114 @@
         "reference": {
             "key": "route",
             "value": "subway"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/train": {
@@ -55938,6 +58151,114 @@
         "reference": {
             "key": "route",
             "value": "train"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/tram": {
@@ -55971,6 +58292,114 @@
         "reference": {
             "key": "route",
             "value": "tram"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route/trolleybus": {
@@ -56004,6 +58433,114 @@
         "reference": {
             "key": "route",
             "value": "trolleybus"
+        },
+        "relation": {
+            "reference": "route",
+            "allowDuplicateMembers": true,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "forward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "backward",
+                    "geometry": [
+                        "line"
+                    ]
+                },
+                {
+                    "role": "stop",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_exit_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "stop_entry_only",
+                    "geometry": [
+                        "vertex"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "stop_position"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_exit_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                },
+                {
+                    "role": "platform_entry_only",
+                    "geometry": [
+                        "point",
+                        "vertex",
+                        "line",
+                        "area"
+                    ],
+                    "matchTags": [
+                        {
+                            "public_transport": "platform"
+                        },
+                        {
+                            "highway": "bus_stop"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/route_master": {
@@ -56026,6 +58563,23 @@
         ],
         "tags": {
             "type": "route_master"
+        },
+        "relation": {
+            "reference": "route_master",
+            "allowDuplicateMembers": false,
+            "members": [
+                {
+                    "role": "",
+                    "geometry": [
+                        "relation"
+                    ],
+                    "matchTags": [
+                        {
+                            "type": "route"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "type/site": {
@@ -56128,7 +58682,7 @@
         "icon": "iD-waterway-stream",
         "fields": [
             "name",
-            "waterway",
+            "waterway_relation",
             "destination_waterway",
             "ref"
         ],
@@ -56315,6 +58869,12 @@
         ],
         "tags": {
             "waterway": "canal"
+        },
+        "related": {
+            "expectedVertices": [
+                "waterway/lock_gate",
+                "waterway/weir"
+            ]
         }
     },
     "waterway/canal/lock": {
@@ -56336,6 +58896,11 @@
         "tags": {
             "waterway": "canal",
             "lock": "yes"
+        },
+        "related": {
+            "expectedVertices": [
+                "waterway/lock_gate"
+            ]
         }
     },
     "waterway/dam": {
@@ -56375,6 +58940,12 @@
         ],
         "tags": {
             "waterway": "ditch"
+        },
+        "related": {
+            "expectedVertices": [
+                "ford",
+                "waterway/weir"
+            ]
         }
     },
     "waterway/dock": {
@@ -56408,6 +58979,12 @@
         ],
         "tags": {
             "waterway": "drain"
+        },
+        "related": {
+            "expectedVertices": [
+                "ford",
+                "waterway/weir"
+            ]
         }
     },
     "waterway/fish_pass": {
@@ -56523,6 +59100,18 @@
         ],
         "tags": {
             "waterway": "river"
+        },
+        "related": {
+            "expectedVertices": [
+                "natural/spring",
+                "waterway/weir",
+                "waterway/waterfall",
+                "ford",
+                "waterway/dam",
+                "emergency/water_reservoir",
+                "power/generator/source/hydro",
+                "waterway/lock_gate"
+            ]
         }
     },
     "waterway/sanitary_dump_station": {
@@ -56574,6 +59163,17 @@
         ],
         "tags": {
             "waterway": "stream"
+        },
+        "related": {
+            "expectedVertices": [
+                "natural/spring",
+                "waterway/weir",
+                "waterway/waterfall",
+                "ford",
+                "waterway/dam",
+                "emergency/water_reservoir",
+                "power/generator/source/hydro"
+            ]
         }
     },
     "waterway/stream_intermittent": {
@@ -56601,6 +59201,17 @@
         "reference": {
             "key": "waterway",
             "value": "stream"
+        },
+        "related": {
+            "expectedVertices": [
+                "natural/spring",
+                "waterway/weir",
+                "waterway/waterfall",
+                "ford",
+                "waterway/dam",
+                "emergency/water_reservoir",
+                "power/generator/source/hydro"
+            ]
         }
     },
     "waterway/tidal_channel": {
