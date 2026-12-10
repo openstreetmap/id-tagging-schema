@@ -3,10 +3,6 @@
  */
 export interface FieldGroup {
   /**
-   * The title of this group in US English
-   */
-  name: string
-  /**
    * The IDs of the fields in this group
    *
    * @minItems 2

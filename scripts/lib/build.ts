@@ -123,7 +123,7 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
   let categories = generateCategories(dataDir, tstrings);
   if (options.processCategories) options.processCategories(categories);
 
-  let fieldGroups = generateFieldGroups(dataDir, tstrings);
+  let fieldGroups = generateFieldGroups(dataDir);
   if (options.processFieldGroups) options.processFieldGroups(fieldGroups);
 
   const references: References = { fields: {}, presets: {} };
@@ -276,7 +276,7 @@ function generateCategories(dataDir: string, tstrings: TStrings) {
 }
 
 
-function generateFieldGroups(dataDir: string, tstrings: TStrings) {
+function generateFieldGroups(dataDir: string) {
   let groups: AllFieldGroups = {};
 
   const groupsDir = path.posix.join(dataDir, 'field_groups');
@@ -285,10 +285,6 @@ function generateFieldGroups(dataDir: string, tstrings: TStrings) {
     const id = 'field_group-' + extractIdFromPath(groupsDir, file);
 
     validateSchema(file, group, fieldGroupSchema);
-
-    tstrings.field_groups[id] = { name: group.name };
-    // @ts-expect-error -- deleting a non-optional property
-    delete group.name;
 
     groups[id] = group;
   });
