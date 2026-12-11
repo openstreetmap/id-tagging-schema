@@ -1,0 +1,23 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://github.com/openstreetmap/id-tagging-schema/raw/main/schemas/field_group.json",
+    "title": "Field group",
+    "description": "An ordered grouping of fields",
+    "type": "object",
+    "properties": {
+        "members": {
+            "description": "The IDs of the fields in this group",
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        }
+    },
+    "required": [
+        "members"
+    ],
+    "additionalProperties": false
+}
