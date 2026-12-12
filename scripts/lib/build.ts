@@ -222,7 +222,15 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
 
 
 function read<T>(f: string): T {
-  return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (!fs.existsSync(f)) {
+    return false as T;
+  }
+  try {
+    return JSON.parse(fs.readFileSync(f, 'utf8'));
+  } catch (err) {
+    process.stderr.write(`Failed to parse JSON in ${f}: ${(err as Error).message}\n\n`)
+    throw err;
+  }
 }
 
 
