@@ -228,7 +228,7 @@ function read<T>(f: string): T {
   try {
     return JSON.parse(fs.readFileSync(f, 'utf8'));
   } catch (err) {
-    process.stderr.write(`Failed to parse JSON in ${f}: ${(err as Error).message}\n\n`)
+    throw new Error(`Failed to parse JSON in ${f}`, { cause: err });
     throw err;
   }
 }
