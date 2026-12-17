@@ -834,3 +834,5 @@ To update a specific tag to a specific new tag
 [data/field_groups](data/field_groups) defines fields that should be grouped in editors. For example `name`, `alt_name` and `old_name` should be shown next to each other, even if some are coming from `fields` and some from `moreFields`.
 
 Note that the order of the (non-optional) fields of a group may remain as defined in the respective preset's `fields` property, or handled in other way depending on data consumer.
+
+Given field may apear in at most one group.

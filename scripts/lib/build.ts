@@ -1028,6 +1028,7 @@ function validateCategoryPresets(categories: AllCategories, presets: AllPresets)
 }
 
 function validateFieldGroups(fieldGroups: AllFieldGroups, fields: AllFields) {
+  const fieldGroupIdByFieldId = new Map<string, string>();
   Object.keys(fieldGroups).forEach(id => {
     const fieldGroup = fieldGroups[id];
     if (!fieldGroup.members) return;
@@ -1037,6 +1038,12 @@ function validateFieldGroups(fieldGroups: AllFieldGroups, fields: AllFields) {
         process.stdout.write('\n');
         process.exit(1);
       }
+      if (fieldGroupIdByFieldId.has(field)) {
+        process.stderr.write(`Field ${field} is in more than one field group: ${fieldGroupIdByFieldId.get(field)} and ${id}\n`);
+        process.stdout.write('\n');
+        process.exit(1);
+      }
+      fieldGroupIdByFieldId.set(field, id);
     });
   });
 }
