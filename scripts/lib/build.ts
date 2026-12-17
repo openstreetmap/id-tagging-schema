@@ -102,7 +102,6 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
   // Translation strings
   let tstrings: TStrings = {
     categories: {},
-    field_groups: {},
     fields: {},
     presets: {}
   };

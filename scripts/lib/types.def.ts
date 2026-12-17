@@ -109,11 +109,6 @@ export interface TStrings {
             name: string;
         };
     };
-    field_groups: {
-        [fieldGroupId: string]: {
-            name: string;
-        };
-    };
 }
 
 export interface SourceStrings {
