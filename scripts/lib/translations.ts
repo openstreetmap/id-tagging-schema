@@ -3,6 +3,7 @@ import { setTimeout } from 'node:timers/promises';
 import fs from 'fs';
 import { load as loadYaml } from 'js-yaml';
 import { transifexApi, type Collection } from '@transifex/api';
+import { printErrorsForCI } from './ci.ts';
 import { dereferencedTranslatableContent } from './references.ts';
 import type { Options, References, ResourceInfo, SourceStrings, TStrings } from './types.def.ts';
 
@@ -68,6 +69,11 @@ export function expandTStrings(localeCode: string, tstrings: TStrings, sourceLan
   const fields = tstrings.fields || {};
   for (const key of Object.keys(fields)) {
     let field = fields[key];
+
+    if (field.options) {
+      disambiguateDuplicateTranslations(localeCode, key, field.options);
+    }
+
     // remove duplicates
     const rawTerms = typeof field.terms === 'string'
       // remove translation message if it was included somehow
@@ -103,6 +109,51 @@ export function expandTStrings(localeCode: string, tstrings: TStrings, sourceLan
       delete field.terms;
       if (!Object.keys(field).length) {
         delete fields[key];
+      }
+    }
+  }
+}
+
+
+/**
+ * If a translator accidentally uses the same translation for multiple
+ * tag values, it'll cause bizzare bugs in iD. So we modify the string
+ * to append the raw tag value.
+ * See https://github.com/openstreetmap/iD/issues/13404
+ */
+function disambiguateDuplicateTranslations(localeCode: string, fieldId: string, options: TStrings['fields'][string][string]) {
+  const reverse: Record<string, string[]> = {};
+  for (const tagValue in options) {
+    const label = typeof options[tagValue] === 'string'
+      ? options[tagValue]
+      : options[tagValue].title;
+
+    if (!label) continue;
+    reverse[label] ||= [];
+    reverse[label].push(tagValue);
+  }
+
+  for (const label in reverse) {
+    const tagValues = reverse[label];
+    if (tagValues.length < 2) continue;
+
+    const error = new SyntaxError(`${localeCode} translations for “${fieldId}” re-use the same label for multiple tag values: ${tagValues.join(', ')}`);
+    console.error(error);
+    printErrorsForCI([{
+      file: `data/fields/${fieldId}.json`,
+      error: {
+        path: '',
+        error: error.message,
+        start: { line: 0, column: 0, offset: 0 }
+      },
+    }]);
+
+    for (const tagValue of tagValues) {
+      const label = options[tagValue];
+      if (typeof label === 'string') {
+        options[tagValue] = `${label} (${tagValue})`;
+      } else {
+        label.title = `${label.title} (${tagValue})`;
       }
     }
   }
