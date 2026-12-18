@@ -144,12 +144,15 @@ For example [`landuse=vineyard`](https://github.com/openstreetmap/id-tagging-sch
 
 Editors may additionally remove other tags such as tags of the old preset's fields.
 
-##### `fields`/`moreFields`
+##### `fields`/`moreFields`/`nonSearchableMoreFields`
 
-Both these properties are arrays of field paths (e.g. `description` or `generator/type`).
+These properties are arrays of field paths (e.g. `description` or `generator/type`).
 `fields` are shown by default and `moreFields` are shown if manually added by the
-user or if a matching tag is present. Note that some fields have a [`prerequisiteTag`](#prerequisitetag)
-property that limits when they will be shown.
+user or if a matching tag is present. `nonSearchableMoreFields` are shown only if a matching
+tag is present: editors should not suggest them when the user is adding a new field.
+Use it for fields that are valid but too niche to be promoted.
+
+Note that some fields have a [`prerequisiteTag`](#prerequisitetag) property that limits when they will be shown.
 
 A preset can reference the fields of another by using that preset's identifier contained in
 brackets, like `{preset}`. For example, `{shop}` in `presets/shop/books.json` references and extends the fields
@@ -173,6 +176,9 @@ of `presets/shop.json`. When subfolders are used, the format is `{shop/books}` t
 Fields for keys that define the preset via `tags` will be inherited only when it is useful (fields allowing multiple values such as `multiCombo` and checkboxes, see `shouldInherit` function).
 E.g. in the case above `shop` field is not inherited despite being one of `fields` in `{shop}` preset.
 This can be overwritten by adding the field explicitly like `"fields": [ "shop", "{shop}" ],`
+
+A field listed directly in any of these properties is not inherited for other. For example, a preset can list a field in
+`moreFields` to stop it inheriting into `fields`.
 
 See [here](#Fields) for documentation how fields are defined.
 

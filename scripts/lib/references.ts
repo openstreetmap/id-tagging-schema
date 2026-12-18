@@ -83,8 +83,8 @@ export function dereferenceUntranslatedContent(presets: AllPresets, fields: AllF
   for (const presetID in presets) {
     const preset = presets[presetID];
 
-    // fields and moreFields can reference other presets
-    for (const prop of ['fields', 'moreFields'] as const) {
+    // these can reference other presets
+    for (const prop of ['fields', 'moreFields', 'nonSearchableMoreFields'] as const) {
       if (!preset[prop]) continue;
       for (let i = 0; i < preset[prop].length; i++) {
         const otherPresetID = preset[prop][i];
@@ -131,7 +131,8 @@ export function dereferenceUntranslatedContent(presets: AllPresets, fields: AllF
 
             if (
               preset.fields?.some(originalField => field.key === fields[originalField]?.key) ||
-              preset.moreFields?.some(originalField => field.key === fields[originalField]?.key)
+              preset.moreFields?.some(originalField => field.key === fields[originalField]?.key) ||
+              preset.nonSearchableMoreFields?.some(originalField => field.key === fields[originalField]?.key)
             ) {
               // current preset already has a field for this field
               return false;
