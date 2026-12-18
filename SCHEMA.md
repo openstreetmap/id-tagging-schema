@@ -835,4 +835,4 @@ To update a specific tag to a specific new tag
 
 Note that the order of the (non-optional) fields of a group may remain as defined in the respective preset's `fields` property, or handled in other way depending on data consumer.
 
-Given field may apear in at most one group.
+Given field may appear in at most one group.
