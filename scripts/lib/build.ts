@@ -144,7 +144,7 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
 
   // Additional consistency checks
   validateCategoryPresets(categories, presets);
-  validateFieldGroups(fieldGroups, fields)
+  validateFieldGroups(fieldGroups, fields);
   validatePresetFields(presets, fields);
 
   dereferenceUntranslatedContent(presets, fields, references);
