@@ -89,6 +89,20 @@ describe('schema-builder', () => {
     })).rejects.toThrow('Field "surface": optionsLocationSet references unknown option "clay"');
   });
 
+  it('rejects an invalid location on a known option', async () => {
+    writeSourceData({
+      'data/fields/surface.json': {
+        key: 'surface', label: 'Surface', type: 'combo',
+        options: ['sand'],
+        optionsLocationSet: { sand: { include: ['invalid-region'] } }
+      }
+    });
+    await expect(schemaBuilder.buildDev({
+      inDirectory: _workspace + '/data',
+      interimDirectory: _workspace + '/interim'
+    })).rejects.toThrow('Invalid location: "invalid-region"');
+  });
+
   it('runs buildDev', () => {
     writeSourceData({
       'data/presets/natural.json': {
@@ -133,6 +147,7 @@ describe('schema-builder', () => {
         key: 'water_quality',
         type: 'combo',
         label: 'Water Quality',
+        optionsLocationSet: { excellent: { include: ['TH'] } },
         strings: {
           options: {
             terrible: 'Terrible',
@@ -269,6 +284,11 @@ describe('schema-builder', () => {
       listReusedIcons: true
     });
     expect(fs.existsSync(_workspace + '/interim/source_strings.yaml')).toBe(true);
-    expect(fs.existsSync(_workspace + '/dist')).toBe(true);
+    for (const file of ['fields.json', 'fields.min.json']) {
+      const fields = JSON.parse(fs.readFileSync(_workspace + '/dist/' + file, 'utf8'));
+      expect(fields.water_quality.optionsLocationSet).toEqual({ excellent: { include: ['TH'] } });
+      expect(fields.water_quality.options).toContain('good');
+      expect(fields.description).not.toHaveProperty('optionsLocationSet');
+    }
   });
 });
