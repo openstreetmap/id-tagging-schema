@@ -1,4 +1,5 @@
 import fs from 'fs';
+import Ajv from 'ajv';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import schemaBuilder from '../index.js';
 
@@ -33,6 +34,59 @@ describe('schema-builder', () => {
   it('accesses modules without error', () => {
     expect(schemaBuilder && schemaBuilder.buildDist).not.toBeUndefined();
     expect(schemaBuilder && schemaBuilder.buildDev).not.toBeUndefined();
+  });
+
+  it('limits option restrictions to combo fields with valid location sets', () => {
+    const schema = JSON.parse(fs.readFileSync('schemas/field.json', 'utf8'));
+    const validate = new Ajv({ strict: false }).compile(schema);
+    const field = {
+      key: 'surface', label: 'Surface', type: 'combo',
+      options: ['sand'],
+      optionsLocationSet: { sand: { include: ['TH'] } }
+    };
+    expect(validate(field)).toBe(true);
+    expect(validate({ ...field, type: 'text' })).toBe(false);
+    expect(validate({ ...field, optionsLocationSet: {} })).toBe(false);
+    expect(validate({ ...field, optionsLocationSet: { sand: { include: [] } } })).toBe(false);
+    expect(validate({ ...field, optionsLocationSet: { sand: { typo: ['TH'] } } })).toBe(false);
+  });
+
+  it('preserves location sets for explicit and translated options', async () => {
+    const field = { key: 'surface', label: 'Surface', type: 'combo' };
+    writeSourceData({
+      'data/fields/explicit.json': {
+        ...field,
+        options: ['sand', 'clay'],
+        optionsLocationSet: { clay: { include: ['TH'] } }
+      },
+      'data/fields/translated.json': {
+        ...field,
+        strings: { options: { sand: 'Sand', clay: 'Clay' } },
+        optionsLocationSet: { sand: { exclude: ['TH'] } }
+      }
+    });
+    let result;
+    await schemaBuilder.buildDev({
+      inDirectory: _workspace + '/data',
+      interimDirectory: _workspace + '/interim',
+      processFields: fields => { result = fields; }
+    });
+    expect(result.explicit.optionsLocationSet).toEqual({ clay: { include: ['TH'] } });
+    expect(result.translated.optionsLocationSet).toEqual({ sand: { include: ['Planet'], exclude: ['TH'] } });
+  });
+
+  it('rejects location sets for unknown options', async () => {
+    writeSourceData({
+      'data/fields/surface.json': {
+        key: 'surface', label: 'Surface', type: 'combo',
+        options: ['sand'],
+        optionsLocationSet: { clay: { include: ['TH'] } }
+      }
+    });
+    await expect(schemaBuilder.buildDev({
+      inDirectory: _workspace + '/data',
+      interimDirectory: _workspace + '/interim'
+    })).rejects.toThrow('Field "surface": optionsLocationSet references unknown option "clay"');
   });
 
   it('runs buildDev', () => {

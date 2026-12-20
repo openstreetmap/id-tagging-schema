@@ -407,6 +407,14 @@
             },
             "additionalProperties": false
         },
+        "optionsLocationSet": {
+            "description": "Location restrictions on individual dropdown suggestions, keyed by option value.",
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+                "$ref": "#/properties/locationSet"
+            }
+        },
         "locationSetCrossReference": {
             "type": "string",
             "minLength": 1,
@@ -453,6 +461,22 @@
         "type",
         "label"
     ],
+    "dependencies": {
+        "optionsLocationSet": {
+            "properties": {
+                "type": {
+                    "enum": [
+                        "combo",
+                        "directionalCombo",
+                        "multiCombo",
+                        "networkCombo",
+                        "semiCombo",
+                        "typeCombo"
+                    ]
+                }
+            }
+        }
+    },
     "anyOf": [
         {
             "$id": "field-type-without-key-nor-keys",

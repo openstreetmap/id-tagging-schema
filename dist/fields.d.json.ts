@@ -142,18 +142,12 @@ export interface Field {
    * @minItems 1
    */
   terms?: string[]
+  locationSet?: LocationSet
   /**
-   * An object specifying the IDs of regions where this field is or isn't valid. See: https://github.com/ideditor/location-conflation
+   * Location restrictions on individual dropdown suggestions, keyed by option value.
    */
-  locationSet?: {
-    /**
-     * @minItems 1
-     */
-    include?: string[]
-    /**
-     * @minItems 1
-     */
-    exclude?: string[]
+  optionsLocationSet?: {
+    [k: string]: LocationSet
   }
   /**
    * A string referencing another preset or field which has a locationSet
@@ -237,6 +231,19 @@ export interface RequiresNotKey {
    * A key that must not be present
    */
   keyNot: string
+}
+/**
+ * An object specifying the IDs of regions where this field is or isn't valid. See: https://github.com/ideditor/location-conflation
+ */
+export interface LocationSet {
+  /**
+   * @minItems 1
+   */
+  include?: string[]
+  /**
+   * @minItems 1
+   */
+  exclude?: string[]
 }
 
 

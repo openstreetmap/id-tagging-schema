@@ -548,6 +548,27 @@ The text which should be shown in a field's input box when no value has been ent
 
 A field can optionally reference the placeholder text of another by using that field's identifier contained in brackets, like `{field}`. This is for example useful when there are multiple variants of fields for the same tag, which should all have the same labels.
 
+##### `optionsLocationSet`
+
+Use this optional map to limit where a combo field suggests individual values.
+Each key must be a value in `options` or, when that array is omitted, a key in
+`strings.options`. Each entry follows the same rules as the field's `locationSet`.
+
+```json
+{
+    "key": "example",
+    "type": "combo",
+    "label": "Example",
+    "options": ["a", "b"],
+    "optionsLocationSet": {
+        "b": { "include": ["TH"] }
+    }
+}
+```
+
+Wherever the field is available, suggest `a`. Suggest `b` only in Thailand.
+Editors should still display existing values outside the suggested region.
+
 ##### `options`
 
 Combo field types can provide dropdown values in an `options` array.
