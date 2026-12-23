@@ -2,6 +2,9 @@
     "ja": {
         "presets": {
             "categories": {
+                "category-advertising": {
+                    "name": "広告の地物"
+                },
                 "category-barrier": {
                     "name": "障害物の地物"
                 },
@@ -203,7 +206,15 @@
                     "label": "Admin Level"
                 },
                 "advertising": {
-                    "label": "広告機器の種類"
+                    "label": "広告機器の種類",
+                    "options": {
+                        "billboard": "広告(大看板)",
+                        "column": "広告(円柱)",
+                        "board": "広告(掲示板)",
+                        "poster_box": "広告(ポスター掲示ボックス)",
+                        "totem": "広告(トーテム)",
+                        "sign": "広告看板"
+                    }
                 },
                 "aerialway": {
                     "label": "種類"
@@ -215,7 +226,19 @@
                         "entry": "入口",
                         "exit": "出口",
                         "no": "どちらでもない"
-                    }
+                    },
+                    "terms": [
+                        "乗降場所",
+                        "乗降口",
+                        "搭乗口",
+                        "出入口",
+                        "出口",
+                        "入口",
+                        "のりば",
+                        "乗り場",
+                        "おりば",
+                        "降り場"
+                    ]
                 },
                 "aerialway/bubble": {
                     "label": "フード"
@@ -237,6 +260,18 @@
                 },
                 "aerialway/summer/access": {
                     "label": "乗降場所（夏季）",
+                    "terms": [
+                        "乗降場所",
+                        "乗降口",
+                        "搭乗口",
+                        "出入口",
+                        "出口",
+                        "入口",
+                        "のりば",
+                        "乗り場",
+                        "おりば",
+                        "降り場"
+                    ],
                     "options": {
                         "both": "両方",
                         "entry": "入口",
@@ -455,6 +490,7 @@
                         "hedge": "生垣",
                         "kerb": "縁石",
                         "bollard": "車止め杭",
+                        "lift_gate": "遮断機",
                         "retaining_wall": "擁壁",
                         "block": "車止めブロック",
                         "guard_rail": "ガードレール（車両用、方向あり）",
@@ -616,12 +652,32 @@
                         "ボートアクセス"
                     ]
                 },
+                "boat_rental_types": {
+                    "label": "貸しボートの種類",
+                    "options": {
+                        "canoe_rental": "カヌー",
+                        "dinghy_rental": "ディンギー",
+                        "houseboat_rental": "ハウスボート",
+                        "jetski_rental": "ジェットスキー",
+                        "kayak_rental": "カヤック",
+                        "motorboat_rental": "モーターボート",
+                        "pedalboat_rental": "ペダルボート",
+                        "rowboat_rental": "手漕ぎボート",
+                        "sailboat_rental": "セールボート",
+                        "standup_paddleboard_rental": "スタンドアップパドルボード (SUP)",
+                        "yacht_rental": "ヨット"
+                    }
+                },
                 "bollard": {
                     "label": "車止め杭の種類",
                     "options": {
                         "fixed": "車止め(固定式)",
                         "flexible": "車止め(柔軟式)",
                         "foldable": "車止め(折畳み式)",
+                        "removable": {
+                            "description": "鍵無しで取り外し可能",
+                            "title": "車止め(可動式)"
+                        },
                         "rising": "車止め(隆起式)"
                     }
                 },
@@ -649,7 +705,12 @@
                     "label": "種類"
                 },
                 "boundary": {
-                    "label": "種類"
+                    "label": "種類",
+                    "options": {
+                        "administrative": "行政境界",
+                        "protected_area": "保護区域",
+                        "hazard": "危険区域"
+                    }
                 },
                 "branch_brand": {
                     "label": "支店名",
@@ -848,14 +909,74 @@
                     "label": "建物（該当する場合）",
                     "terms": [
                         "建物",
-                        "建築物",
-                        "建造物",
-                        "構造物",
-                        "施設",
-                        "ビル",
-                        "ビルディング",
-                        "建屋"
-                    ]
+                        "ビル"
+                    ],
+                    "options": {
+                        "barracks": "兵舎の建物",
+                        "container": "コンテナ",
+                        "riding_hall": "屋内馬場",
+                        "supermarket": "スーパーマーケット（建物）",
+                        "yes": "未指定の建物タイプ",
+                        "house": "住宅全般",
+                        "residential": "住居全般（建物）",
+                        "detached": "一戸建て住宅",
+                        "garage": "車庫（建物、小）",
+                        "apartments": "集合住宅（個々の建物）",
+                        "shed": "物置",
+                        "industrial": "工場（建物）",
+                        "hut": "小屋",
+                        "roof": "屋根",
+                        "farm_auxiliary": "農業補助施設全般（非居住用）",
+                        "semidetached_house": "二戸長屋",
+                        "terrace": "連続住宅",
+                        "commercial": "商業全般用の建物",
+                        "school": "学校（建物）",
+                        "retail": "店舗用の建物",
+                        "construction": "建設中の建物",
+                        "outbuilding": "別棟",
+                        "garages": "集合車庫（建物、大）",
+                        "greenhouse": "温室（建物）",
+                        "barn": "納屋",
+                        "cabin": "ログハウス（建物）",
+                        "static_caravan": "トレーラーハウス",
+                        "service": "機械室（建物）",
+                        "warehouse": "倉庫",
+                        "church": "教会（建物）",
+                        "bungalow": "バンガロー（建物）",
+                        "farm": "農家（居住用）",
+                        "allotment_house": "分譲住宅",
+                        "carport": "簡易車庫",
+                        "office": "オフィスビル",
+                        "ruins": "廃墟（建物）",
+                        "civic": "市民向け施設（建物）",
+                        "public": "公共施設（建物）",
+                        "university": "大学（建物）",
+                        "hospital": "病院（建物）",
+                        "hotel": "ホテル（建物）",
+                        "kindergarten": "幼稚園/保育園（建物）",
+                        "chapel": "礼拝堂（建物）",
+                        "boathouse": "ボートハウス",
+                        "mosque": "モスク（建物）",
+                        "ger": "ゲル",
+                        "manufacture": "工業生産棟",
+                        "hangar": "ハンガー",
+                        "bunker": "掩体壕",
+                        "dormitory": "寮",
+                        "train_station": "駅舎",
+                        "college": "短大・高専・専門学校（建物）",
+                        "stable": "厩",
+                        "transportation": "公共交通機関（建物）",
+                        "cowshed": "牛小屋",
+                        "fire_station": "消防署の建物",
+                        "temple": "寺院（建物）",
+                        "sty": "豚小屋",
+                        "grandstand": "メインスタンド",
+                        "houseboat": "ハウスボート",
+                        "pavilion": "競技場付属施設",
+                        "stadium": "スタジアム（建物）",
+                        "cathedral": "聖堂（建物）",
+                        "synagogue": "シナゴーグ（建物）"
+                    }
                 },
                 "bunker_type": {
                     "label": "種類"
@@ -1177,6 +1298,8 @@
                     "options": {
                         "club_home": "親睦団体の施設",
                         "community_hall": "集会所",
+                        "cultural_centre": "文化活動施設",
+                        "family_centre": "親子活動施設",
                         "parish_hall": "信徒集会所",
                         "village_hall": "農村集会所",
                         "youth_centre": "青少年センター"
@@ -1222,7 +1345,15 @@
                 },
                 "contact/mastodon": {
                     "label": "MastodonのハンドルまたはURL",
-                    "placeholder": "https://en.osm.town/@openstreetmap"
+                    "placeholder": "https://en.osm.town/@openstreetmap",
+                    "terms": [
+                        "mastodon",
+                        "マストドン",
+                        "sns",
+                        "ソーシャルメディア",
+                        "アカウント",
+                        "ハンドル"
+                    ]
                 },
                 "contact/webcam": {
                     "label": "ウェブカメラのURL",
@@ -1245,11 +1376,15 @@
                     }
                 },
                 "content_bulk": {
+                    "label": "内容物",
                     "options": {
                         "cement": "セメント",
                         "crop": "作物",
+                        "grain": "穀物",
+                        "manure": "肥料",
                         "salt": "塩",
-                        "sand": "砂"
+                        "sand": "砂",
+                        "silage": "牧草サイレージ"
                     }
                 },
                 "conveying": {
@@ -1264,7 +1399,13 @@
                     "label": "エスカレーター"
                 },
                 "count": {
-                    "label": "地物の数"
+                    "label": "地物の数",
+                    "terms": [
+                        "地物の数",
+                        "地物数",
+                        "数量",
+                        "個数"
+                    ]
                 },
                 "country": {
                     "label": "国"
@@ -1300,7 +1441,6 @@
                 "craft": {
                     "label": "種類",
                     "options": {
-                        "brewery": "醸造所",
                         "builder": "建設業者",
                         "grinding_mill": "粉砕機",
                         "jeweller": "宝石加工",
@@ -1313,6 +1453,7 @@
                         "electrician": "電気工事店",
                         "hvac": "空調施工業",
                         "plumber": "配管工",
+                        "brewery": "ビール醸造所",
                         "tailor": "仕立屋",
                         "caterer": "仕出し料理店",
                         "shoemaker": "製靴",
@@ -1397,13 +1538,19 @@
                         "tobacco": "タバコ",
                         "vegetable": "野菜",
                         "wheat": "小麦"
-                    }
+                    },
+                    "terms": [
+                        "収穫物",
+                        "作物",
+                        "農作物"
+                    ]
                 },
                 "crossing": {
                     "label": "種類",
                     "options": {
                         "uncontrolled": "横断歩道(信号なしマークあり)",
-                        "unmarked": "横断歩道(マークなし)"
+                        "unmarked": "横断歩道(マークなし)",
+                        "traffic_signals": "横断歩道(信号あり)"
                     }
                 },
                 "crossing/barrier": {
@@ -1479,6 +1626,7 @@
                         "bavarian": "バイエルン料理",
                         "beef_bowl": "牛丼",
                         "bistro": "ビストロ",
+                        "bolivian": "ボリビア料理",
                         "brazilian": "ブラジル料理",
                         "breakfast": "朝食",
                         "british": "イギリス料理",
@@ -1491,6 +1639,8 @@
                         "chinese": "中華料理",
                         "coffee_shop": "コーヒー店",
                         "crepe": "クレープ",
+                        "croatian": "クロアチア料理",
+                        "cuban": "キューバ料理",
                         "curry": "カレー",
                         "dessert": "デザート",
                         "diner": "ダイナー",
@@ -1516,19 +1666,24 @@
                         "ice_cream": "アイスクリーム",
                         "indian": "インド料理",
                         "indonesian": "インドネシア料理",
+                        "irish": "アイルランド料理",
                         "italian": "イタリア料理",
+                        "jamaican": "ジャマイカ料理",
                         "japanese": "日本料理",
                         "juice": "ジュース",
                         "kebab": "ケバブ",
                         "korean": "韓国料理",
+                        "lao": "ラオス料理",
                         "lebanese": "レバノン料理",
                         "malaysian": "マレーシア料理",
                         "mediterranean": "地中海料理",
                         "mexican": "メキシコ料理",
                         "middle_eastern": "中東料理",
                         "moroccan": "モロッコ料理",
+                        "nepalese": "ネパール料理",
                         "noodle": "麺",
                         "oriental": "アジア料理",
+                        "pakistani": "パキスタン料理",
                         "pancake": "パンケーキ",
                         "pasta": "パスタ",
                         "pastry": "ペイストリー",
@@ -1550,6 +1705,7 @@
                         "spanish": "スペイン料理",
                         "steak_house": "ステーキハウス",
                         "sushi": "寿司",
+                        "syrian": "シリア料理",
                         "taiwanese": "台湾料理",
                         "tapas": "タパス",
                         "tea": "茶",
@@ -1559,6 +1715,7 @@
                         "udon": "うどん",
                         "ukrainian": "ウクライナ料理",
                         "vietnamese": "ベトナム料理",
+                        "waffle": "ワッフル",
                         "western": "西洋料理",
                         "wings": "鶏手羽"
                     },
@@ -1599,7 +1756,12 @@
                         "fixed": "固定式",
                         "openable": "開閉可能",
                         "removable": "取り外し可能"
-                    }
+                    },
+                    "terms": [
+                        "据付方法",
+                        "固定方法",
+                        "配置方法"
+                    ]
                 },
                 "cycle_network": {
                     "label": "ネットワーク"
@@ -1632,8 +1794,8 @@
                             "title": "自転車通行帯(バスと共用)"
                         },
                         "shared_lane": {
-                            "description": "自動車交通と隔てられていない自転車通行帯",
-                            "title": "自転車通行帯(共用)"
+                            "description": "自転車との共用を示す標識がある車線",
+                            "title": "共用車線"
                         },
                         "track": {
                             "description": "物理的な障害物で隔てられた自転車通行帯",
@@ -1723,6 +1885,49 @@
                     ]
                 },
                 "design": {
+                    "label": "塔のデザイン"
+                },
+                "design_power_pole": {
+                    "options": {
+                        "armless_asymmetric": "腕金なし非対称",
+                        "armless_three-level": "腕金なし三段式",
+                        "armless_triangle": "腕金なし三角形",
+                        "asymmetric": "非対称",
+                        "delta": "デルタ配置",
+                        "flag": "旗竿型",
+                        "four-level": "四段式",
+                        "monopolar": "単独柱",
+                        "one-level": "一段式",
+                        "three-level": "三段式",
+                        "triangle": "三角形",
+                        "two-level": "二段式"
+                    },
+                    "label": "塔のデザイン"
+                },
+                "design_power_tower": {
+                    "options": {
+                        "asymmetric": "非対称",
+                        "barrel": "樽型",
+                        "delta": "デルタ配置",
+                        "delta_three-level": "三段式デルタ配置",
+                        "delta_two-level": "二段式デルタ配置",
+                        "donau": "ドナウマスト",
+                        "flag": "旗竿型",
+                        "four-level": "四段式",
+                        "guyed_h-frame": "支柱付きH型",
+                        "h-frame": "H型",
+                        "h-frame_two-level": "二段式H型",
+                        "monopolar": "単独柱",
+                        "one-level": "一段式",
+                        "portal": "ポータル型",
+                        "portal_three-level": "三段式ポータル型",
+                        "portal_two-level": "二段式ポータル型",
+                        "three-level": "三段式",
+                        "triangle": "三角形",
+                        "two-level": "二段式",
+                        "x-frame": "X型",
+                        "y-frame": "Y型"
+                    },
                     "label": "塔のデザイン"
                 },
                 "destination": {
@@ -2218,7 +2423,10 @@
                     "label": "種類"
                 },
                 "enforcement": {
-                    "label": "交通取締の種類"
+                    "label": "交通取締の種類",
+                    "options": {
+                        "maxspeed": "速度制限"
+                    }
                 },
                 "entrance": {
                     "label": "種類",
@@ -2262,6 +2470,7 @@
                 },
                 "fax": {
                     "label": "FAX",
+                    "placeholder": "+000 0000 0000 0000",
                     "terms": [
                         "ファックス",
                         "ファクシミリ"
@@ -2362,7 +2571,20 @@
                     ]
                 },
                 "fitness_station": {
-                    "label": "設備の種類"
+                    "label": "設備の種類",
+                    "options": {
+                        "horizontal_bar": "鉄棒",
+                        "horizontal_ladder": "うんてい",
+                        "parallel_bars": "平行棒",
+                        "box": "トレーニング台",
+                        "sign": "運動の説明標識",
+                        "sit-up": "腹筋台",
+                        "balance_beam": "平均台",
+                        "push-up": "腕立て伏せ",
+                        "stairs": "階段（トレーニング用）",
+                        "rings": "吊り輪",
+                        "hyperextension": "トレーニングベンチ"
+                    }
                 },
                 "fixme": {
                     "label": "要修正",
@@ -2649,6 +2871,7 @@
                         "curve": "曲がり角",
                         "curves": "複数の曲がり角",
                         "cyclists": "自転車",
+                        "damaged_road": "損傷した道路",
                         "dangerous_junction": "危険な交差点",
                         "dip": "ディップ（凹部）",
                         "falling_rocks": "落石",
@@ -2686,11 +2909,13 @@
                         "doctor": "診療所（個人・小規模）",
                         "clinic": "医療センター（通院のみ）",
                         "dentist": "歯医者",
+                        "physiotherapist": "理学療法士",
                         "laboratory": "衛生検査所",
                         "psychotherapist": "心理療法士",
                         "optometrist": "検眼医",
                         "rehabilitation": "リハビリ施設",
                         "podiatrist": "足病医",
+                        "counselling": "カウンセリングセンター",
                         "speech_therapist": "スピーチセラピスト",
                         "blood_donation": "献血ルーム",
                         "hospice": "ホスピス",
@@ -2927,11 +3152,12 @@
                     "label": "住居の種類",
                     "options": {
                         "bungalow": {
-                            "title": "バンガロー"
+                            "title": "バンガロー（建物）",
+                            "description": "平屋の小さな住居"
                         },
                         "detached": {
-                            "description": "他の住居とつながっていない住居",
-                            "title": "一戸建て"
+                            "title": "一戸建て住宅",
+                            "description": "他の住居とつながっていない住居"
                         },
                         "link-detached": {
                             "description": "ガレージなど非居住区画で他の住居とつながった住居"
@@ -2941,8 +3167,8 @@
                             "title": "メゾネット"
                         },
                         "semi-detached": {
-                            "description": "1面で他の住居とつながった2戸1組の住居",
-                            "title": "二戸長屋"
+                            "title": "二戸長屋",
+                            "description": "1面で他の住居とつながった2戸1組の住居"
                         },
                         "terraced": {
                             "description": "連続住宅の各戸",
@@ -3106,9 +3332,15 @@
                 "junction_line": {
                     "label": "ジャンクション",
                     "options": {
-                        "circular": "ロータリー交差点(優先権なし)",
+                        "circular": {
+                            "description": "現代的な環状交差点ではない円形の交差点",
+                            "title": "その他の円形交差点"
+                        },
                         "jughandle": "連絡用ランプ",
-                        "roundabout": "ラウンドアバウト(優先権あり)"
+                        "roundabout": {
+                            "description": "交差点内の車両が優先権を持ち、他の車両は譲らなければならない",
+                            "title": "環状交差点"
+                        }
                     },
                     "terms": [
                         "交差点",
@@ -3210,7 +3442,40 @@
                     "label": "種類"
                 },
                 "landuse": {
-                    "label": "土地の種類"
+                    "label": "土地の種類",
+                    "options": {
+                        "retail": "店舗用地",
+                        "residential": "住宅地全般（区画）",
+                        "commercial": "事務所用地",
+                        "recreation_ground": "レクリエーション用のグラウンド",
+                        "religious": "宗教施設（敷地）",
+                        "railway": "鉄道用地",
+                        "education": "教育機関の敷地",
+                        "military": "軍用地",
+                        "industrial": "工業用地",
+                        "quarry": "露天掘り",
+                        "salt_pond": "塩田",
+                        "construction": "建設用地",
+                        "landfill": "最終処分場",
+                        "brownfield": "再開発予定区画（整備済）",
+                        "cemetery": "霊園（土地区画、大）",
+                        "garages": "車庫（土地区画）",
+                        "harbour": "港湾地域（土地区画）",
+                        "allotments": "市民農園",
+                        "winter_sports": "冬季スポーツ区域",
+                        "farmyard": "農家（敷地）",
+                        "forest": "森林（人工林）",
+                        "farmland": "耕作地",
+                        "orchard": "果樹園",
+                        "vineyard": "ぶどう畑",
+                        "plant_nursery": "植物育成場",
+                        "greenhouse_horticulture": "温室（土地区画）",
+                        "aquaculture": "養殖場（水域）",
+                        "grass": "芝生",
+                        "meadow": "牧草地",
+                        "flowerbed": "公共の花壇",
+                        "greenfield": "開発予定区画（未開発）"
+                    }
                 },
                 "lane_markings": {
                     "label": "車線",
@@ -3485,6 +3750,7 @@
                         "brass": "真鍮",
                         "brick": "レンガ",
                         "bronze": "青銅",
+                        "ceramic": "セラミック",
                         "concrete": "コンクリート",
                         "dry_stone": "石積み",
                         "glass": "ガラス",
@@ -3683,6 +3949,7 @@
                 },
                 "mobile": {
                     "label": "携帯電話",
+                    "placeholder": "+000 0000 0000 0000",
                     "terms": [
                         "携帯電話",
                         "携帯",
@@ -3812,8 +4079,7 @@
                         "lcn": "地域",
                         "ncn": "国",
                         "rcn": "地方"
-                    },
-                    "placeholder": "地域、地方、国、国際"
+                    }
                 },
                 "network_foot": {
                     "label": "ネットワーク",
@@ -3822,8 +4088,7 @@
                         "lwn": "地域",
                         "nwn": "国",
                         "rwn": "地方"
-                    },
-                    "placeholder": "地域、地方、国、国際"
+                    }
                 },
                 "network_horse": {
                     "label": "ネットワーク",
@@ -3832,8 +4097,7 @@
                         "lhn": "地域",
                         "nhn": "国",
                         "rhn": "地方"
-                    },
-                    "placeholder": "地域、地方、国、国際"
+                    }
                 },
                 "network_road": {
                     "label": "ネットワーク"
@@ -3984,6 +4248,7 @@
                 },
                 "opening_hours": {
                     "label": "営業時間",
+                    "placeholder": "Mo-Fr 09:00-18:00",
                     "terms": [
                         "時間",
                         "時刻"
@@ -4088,7 +4353,8 @@
                             "title": "箱型ガレージ"
                         },
                         "half_on_kerb": {
-                            "description": "歩道縁石へ半分乗り上げての駐車。"
+                            "description": "歩道縁石へ半分乗り上げての駐車。",
+                            "title": "片輪乗り上げ"
                         },
                         "lane": {
                             "description": "道路上にある駐車施設（容易に通行用レーンに転換できるようなもの）。",
@@ -4103,7 +4369,8 @@
                             "title": "立体"
                         },
                         "on_kerb": {
-                            "description": "歩道縁石上への駐車。"
+                            "description": "歩道縁石上への駐車。",
+                            "title": "歩道縁石上"
                         },
                         "rooftop": {
                             "description": "建物の屋上にある駐車デッキ。",
@@ -4149,8 +4416,10 @@
                 "parking/side/parking": {
                     "label": "駐車場所",
                     "options": {
+                        "half_on_kerb": "片輪乗り上げ",
                         "lane": "駐車帯",
                         "no": "駐車不可",
+                        "on_kerb": "歩道縁石上",
                         "separate": "別個にマップされた駐車場所",
                         "shoulder": "路肩",
                         "street_side": "道路脇",
@@ -4176,7 +4445,8 @@
                             "title": "箱型ガレージ"
                         },
                         "half_on_kerb": {
-                            "description": "歩道縁石へ半分乗り上げての駐車。"
+                            "description": "歩道縁石へ半分乗り上げての駐車。",
+                            "title": "片輪乗り上げ"
                         },
                         "lane": {
                             "description": "道路上にある駐車施設（容易に通行用レーンに転換できるようなもの）。",
@@ -4191,7 +4461,8 @@
                             "title": "立体"
                         },
                         "on_kerb": {
-                            "description": "歩道縁石上への駐車。"
+                            "description": "歩道縁石上への駐車。",
+                            "title": "歩道縁石上"
                         },
                         "rooftop": {
                             "description": "建物の屋上にある駐車デッキ。",
@@ -4273,6 +4544,19 @@
                         "紙幣",
                         "キャッシュ",
                         "支払"
+                    ]
+                },
+                "pedagogy": {
+                    "label": "教育法",
+                    "options": {
+                        "dalton": "ドルトン",
+                        "mainstream": "主流",
+                        "montessori": "モンテッソーリ",
+                        "waldorf": "ヴァルドルフ / シュタイナー"
+                    },
+                    "terms": [
+                        "教育法",
+                        "教育学"
                     ]
                 },
                 "phases": {
@@ -4404,7 +4688,24 @@
                     }
                 },
                 "place": {
-                    "label": "種類"
+                    "label": "種類",
+                    "options": {
+                        "square": "広場（都心部）",
+                        "city_block": "街区(日本では未定義)",
+                        "isolated_dwelling": "孤立した(2世帯以下の)居住区",
+                        "plot": "小区画",
+                        "hamlet": "集落・通称地名",
+                        "village": "村制の地方自治体",
+                        "neighbourhood": "小字",
+                        "quarter": "大字 / (市内の)町",
+                        "suburb": "区",
+                        "town": "町制地方自治体",
+                        "city": "市制地方自治体",
+                        "islet": "小島",
+                        "island": "島",
+                        "locality": "無居住地域・通称地名",
+                        "farm": "農場"
+                    }
                 },
                 "plant": {
                     "label": "植物"
@@ -4530,6 +4831,7 @@
                         "wobble_bridge": "揺れる橋",
                         "youth_bench": "多目的ベンチ",
                         "swing": "ブランコ",
+                        "basketswing": "かごブランコ",
                         "structure": "コンビネーション遊具",
                         "slide": "滑り台",
                         "sandpit": "砂場",
@@ -4537,7 +4839,6 @@
                         "climbingframe": "ジャングルジム",
                         "seesaw": "シーソー",
                         "playhouse": "おもちゃの家",
-                        "basketswing": "かごブランコ",
                         "roundabout": "メリーゴーランド（小）",
                         "trampoline": "トランポリン",
                         "zipwire": "ジップライン",
@@ -4596,7 +4897,7 @@
                     "label": "郵便ポストの種類",
                     "options": {
                         "lamp": "柱上",
-                        "pillar": "箱形自立",
+                        "pillar": "丸形/箱形自立",
                         "wall": "壁面設置"
                     },
                     "terms": [
@@ -4773,8 +5074,7 @@
                     "options": {
                         "centre": "センター",
                         "container": "コンテナ"
-                    },
-                    "placeholder": "コンテナ, センター"
+                    }
                 },
                 "ref": {
                     "label": "参照コード",
@@ -4958,6 +5258,19 @@
                         "予約可否"
                     ]
                 },
+                "reservation_booking": {
+                    "label": "予約",
+                    "options": {
+                        "no": "予約不可",
+                        "recommended": "予約推奨",
+                        "required": "予約必須",
+                        "yes": "予約可能"
+                    },
+                    "terms": [
+                        "予約",
+                        "予約可否"
+                    ]
+                },
                 "residential": {
                     "label": "住宅地の種類"
                 },
@@ -4970,16 +5283,29 @@
                         "aggregate": "骨材",
                         "clay": "粘土",
                         "coal": "石炭",
+                        "copper": "銅",
                         "gold": "金",
                         "gravel": "砕石",
                         "iron_ore": "鉄",
+                        "lead": "鉛",
                         "limestone": "石灰岩",
                         "peat": "泥炭",
-                        "sand": "砂"
+                        "sand": "砂",
+                        "silver": "銀"
                     }
                 },
                 "restriction": {
-                    "label": "種類"
+                    "label": "種類",
+                    "options": {
+                        "no_left_turn": "左折禁止",
+                        "no_right_turn": "右折禁止",
+                        "no_u_turn": "Uターン禁止",
+                        "no_straight_on": "直進禁止",
+                        "only_left_turn": "左折専用",
+                        "only_right_turn": "右折専用",
+                        "only_u_turn": "Uターン専用",
+                        "only_straight_on": "直進専用"
+                    }
                 },
                 "restrictions": {
                     "label": "進行方向制限"
@@ -5078,10 +5404,54 @@
                     ]
                 },
                 "route": {
-                    "label": "種類"
+                    "label": "種類",
+                    "options": {
+                        "bus": "バスルート",
+                        "hiking": "ハイキングルート",
+                        "road": "道路ルート",
+                        "bicycle": "自転車ルート",
+                        "foot": "ウォーキングルート",
+                        "train": "列車ルート",
+                        "tram": "路面電車系統",
+                        "subway": "地下鉄路線",
+                        "light_rail": "ライトレール・ルート",
+                        "trolleybus": "トロリーバス路線",
+                        "monorail": "モノレールルート",
+                        "ferry": "フェリーのルート",
+                        "railway": "鉄道路線ルート",
+                        "mtb": "マウンテンバイクのルート",
+                        "horse": "乗馬ルート",
+                        "piste": "スキールート",
+                        "aerialway": "索道",
+                        "detour": "迂回ルート",
+                        "pipeline": "パイプラインルート",
+                        "climbing": "クライミングルート"
+                    }
                 },
                 "route_master": {
-                    "label": "種類"
+                    "label": "種類",
+                    "options": {
+                        "bus": "バスルート",
+                        "hiking": "ハイキングルート",
+                        "road": "道路ルート",
+                        "bicycle": "自転車ルート",
+                        "foot": "ウォーキングルート",
+                        "train": "列車ルート",
+                        "tram": "路面電車系統",
+                        "subway": "地下鉄路線",
+                        "light_rail": "ライトレール・ルート",
+                        "trolleybus": "トロリーバス路線",
+                        "monorail": "モノレールルート",
+                        "ferry": "フェリーのルート",
+                        "railway": "鉄道路線ルート",
+                        "mtb": "マウンテンバイクのルート",
+                        "horse": "乗馬ルート",
+                        "piste": "スキールート",
+                        "aerialway": "索道",
+                        "detour": "迂回ルート",
+                        "pipeline": "パイプラインルート",
+                        "climbing": "クライミングルート"
+                    }
                 },
                 "royal_cypher-GB": {
                     "label": "ロイヤル・サイファー",
@@ -5352,6 +5722,7 @@
                         "picnic_shelter": "休憩所（ピクニック用）",
                         "gazebo": "西洋風あずまや（ガゼボ、見晴台）",
                         "lean_to": "差し掛け小屋",
+                        "sun_shelter": "日除け",
                         "field_shelter": "野外シェルター"
                     }
                 },
@@ -5571,7 +5942,6 @@
                             "title": "あり"
                         }
                     },
-                    "placeholder": "あり, なし, 別個にマッピングされている",
                     "terms": [
                         "歩道",
                         "歩行者専用道路",
@@ -6539,6 +6909,15 @@
                         "pitlatrine": "汲み取り式トイレ"
                     }
                 },
+                "toilets/hands_drying": {
+                    "label": "手の乾かし方",
+                    "options": {
+                        "electric_hand_dryer": "ハンドドライヤー",
+                        "no": "設備なし",
+                        "paper_towel": "ペーパータオル",
+                        "towel": "タオル"
+                    }
+                },
                 "toilets/handwashing": {
                     "label": "手洗い場",
                     "terms": [
@@ -6604,7 +6983,31 @@
                     }
                 },
                 "tourism": {
-                    "label": "種類"
+                    "label": "種類",
+                    "options": {
+                        "information": "観光案内（全般）",
+                        "artwork": "パブリックアート",
+                        "viewpoint": "展望台",
+                        "picnic_site": "ピクニック場",
+                        "wilderness_hut": "避難小屋",
+                        "alpine_hut": "山小屋",
+                        "camp_site": "キャンプ場",
+                        "camp_pitch": "キャンプ区画(キャンプ場内)",
+                        "caravan_site": "オートキャンプ場",
+                        "guest_house": "民宿",
+                        "chalet": "貸別荘（戸建て）",
+                        "hostel": "簡易宿泊所",
+                        "motel": "モーテル",
+                        "apartment": "リゾートマンション",
+                        "hotel": "ホテル",
+                        "museum": "博物館・美術館",
+                        "gallery": "アートギャラリー",
+                        "theme_park": "テーマパーク",
+                        "zoo": "動物園",
+                        "aquarium": "水族館",
+                        "trail_riding_station": "乗馬トレール乗り場",
+                        "attraction": "観光地"
+                    }
                 },
                 "tower/construction": {
                     "label": "建築様式",
@@ -6902,6 +7305,7 @@
                         "pizza": "ピザ",
                         "public_transport_tickets": "乗車券",
                         "stamps": "切手",
+                        "sweets": "キャンディー",
                         "water": "飲用水"
                     }
                 },
@@ -6984,7 +7388,19 @@
                     }
                 },
                 "water": {
-                    "label": "種類"
+                    "label": "種類",
+                    "options": {
+                        "pond": "池",
+                        "lake": "湖",
+                        "reservoir": "貯水池",
+                        "basin": "遊水池",
+                        "wastewater": "下水沈殿池",
+                        "river": "河川（エリア）",
+                        "stream": "小川（エリア）",
+                        "canal": "運河（エリア）",
+                        "oxbow": "三日月湖",
+                        "moat": "お堀"
+                    }
                 },
                 "water_point": {
                     "label": "給水所の場所"
@@ -7055,6 +7471,9 @@
                         "車椅子利用可否",
                         "車椅子アクセス"
                     ]
+                },
+                "wheelchair/description": {
+                    "label": "車椅子でのアクセスに関する説明"
                 },
                 "wholesale": {
                     "label": "卸売商品"
@@ -7131,7 +7550,73 @@
                     "terms": [
                         "建物",
                         "ビル"
-                    ]
+                    ],
+                    "options": {
+                        "barracks": "兵舎の建物",
+                        "container": "コンテナ",
+                        "riding_hall": "屋内馬場",
+                        "supermarket": "スーパーマーケット（建物）",
+                        "yes": "未指定の建物タイプ",
+                        "house": "住宅全般",
+                        "residential": "住居全般（建物）",
+                        "detached": "一戸建て住宅",
+                        "garage": "車庫（建物、小）",
+                        "apartments": "集合住宅（個々の建物）",
+                        "shed": "物置",
+                        "industrial": "工場（建物）",
+                        "hut": "小屋",
+                        "roof": "屋根",
+                        "farm_auxiliary": "農業補助施設全般（非居住用）",
+                        "semidetached_house": "二戸長屋",
+                        "terrace": "連続住宅",
+                        "commercial": "商業全般用の建物",
+                        "school": "学校（建物）",
+                        "retail": "店舗用の建物",
+                        "construction": "建設中の建物",
+                        "outbuilding": "別棟",
+                        "garages": "集合車庫（建物、大）",
+                        "greenhouse": "温室（建物）",
+                        "barn": "納屋",
+                        "cabin": "ログハウス（建物）",
+                        "static_caravan": "トレーラーハウス",
+                        "service": "機械室（建物）",
+                        "warehouse": "倉庫",
+                        "church": "教会（建物）",
+                        "bungalow": "バンガロー（建物）",
+                        "farm": "農家（居住用）",
+                        "allotment_house": "分譲住宅",
+                        "carport": "簡易車庫",
+                        "office": "オフィスビル",
+                        "ruins": "廃墟（建物）",
+                        "civic": "市民向け施設（建物）",
+                        "public": "公共施設（建物）",
+                        "university": "大学（建物）",
+                        "hospital": "病院（建物）",
+                        "hotel": "ホテル（建物）",
+                        "kindergarten": "幼稚園/保育園（建物）",
+                        "chapel": "礼拝堂（建物）",
+                        "boathouse": "ボートハウス",
+                        "mosque": "モスク（建物）",
+                        "ger": "ゲル",
+                        "manufacture": "工業生産棟",
+                        "hangar": "ハンガー",
+                        "bunker": "掩体壕",
+                        "dormitory": "寮",
+                        "train_station": "駅舎",
+                        "college": "短大・高専・専門学校（建物）",
+                        "stable": "厩",
+                        "transportation": "公共交通機関（建物）",
+                        "cowshed": "牛小屋",
+                        "fire_station": "消防署の建物",
+                        "temple": "寺院（建物）",
+                        "sty": "豚小屋",
+                        "grandstand": "メインスタンド",
+                        "houseboat": "ハウスボート",
+                        "pavilion": "競技場付属施設",
+                        "stadium": "スタジアム（建物）",
+                        "cathedral": "聖堂（建物）",
+                        "synagogue": "シナゴーグ（建物）"
+                    }
                 },
                 "construction_highway": {
                     "label": "種類",
@@ -7150,6 +7635,7 @@
                         "secondary": "一般都道府県道",
                         "secondary_link": "一般都道府県道の接続路",
                         "service": "敷地内道路（全般）",
+                        "busway": "バス専用路",
                         "steps": "階段",
                         "tertiary": "一般道（2車線以上）",
                         "tertiary_link": "一般道（2車線以上）の接続路",
@@ -7170,12 +7656,6 @@
                         "undefined": "No",
                         "yes": "Yes"
                     }
-                },
-                "design_power_pole": {
-                    "label": "塔のデザイン"
-                },
-                "design_power_tower": {
-                    "label": "塔のデザイン"
                 },
                 "destination_oneway": {
                     "label": "行き先"
@@ -7241,6 +7721,14 @@
                         "高度"
                     ]
                 },
+                "fee-DK-SE": {
+                    "label": "利用料金",
+                    "terms": [
+                        "料金",
+                        "値段",
+                        "価格"
+                    ]
+                },
                 "frequency_electrified": {
                     "label": "周波数 (直流は0)",
                     "terms": [
@@ -7273,11 +7761,13 @@
                         "doctor": "診療所（個人・小規模）",
                         "clinic": "医療センター（通院のみ）",
                         "dentist": "歯医者",
+                        "physiotherapist": "理学療法士",
                         "laboratory": "衛生検査所",
                         "psychotherapist": "心理療法士",
                         "optometrist": "検眼医",
                         "rehabilitation": "リハビリ施設",
                         "podiatrist": "足病医",
+                        "counselling": "カウンセリングセンター",
                         "speech_therapist": "スピーチセラピスト",
                         "blood_donation": "献血ルーム",
                         "hospice": "ホスピス",
@@ -7378,17 +7868,18 @@
                         "橋の番号"
                     ]
                 },
-                "reservation_booking": {
+                "reservation-DK": {
+                    "label": "予約",
+                    "terms": [
+                        "予約",
+                        "予約可否"
+                    ],
                     "options": {
                         "no": "予約不可",
                         "recommended": "予約推奨",
                         "required": "予約必須",
                         "yes": "予約可能"
-                    },
-                    "terms": [
-                        "予約",
-                        "予約可否"
-                    ]
+                    }
                 },
                 "surface_sport_pitch": {
                     "label": "表面の材質",
@@ -7429,6 +7920,16 @@
                 "voltage_electrified": {
                     "label": "電圧"
                 },
+                "waterway_relation": {
+                    "label": "水路の種類",
+                    "options": {
+                        "stream": "小川",
+                        "ditch": "排水路",
+                        "river": "河川",
+                        "drain": "放水路",
+                        "canal": "運河"
+                    }
+                },
                 "toilets/menstrual_products_poi": {
                     "label": "生理用品の無償提供",
                     "terms": [
@@ -7456,7 +7957,7 @@
                     ],
                     "options": {
                         "lamp": "柱上",
-                        "pillar": "箱形自立",
+                        "pillar": "丸形/箱形自立",
                         "wall": "壁面設置"
                     }
                 },
@@ -8593,6 +9094,19 @@
                     "name": "集会所",
                     "terms": [
                         "集会所"
+                    ]
+                },
+                "amenity/community_centre/cultural_centre": {
+                    "name": "文化活動施設",
+                    "terms": [
+                        "文化活動施設",
+                        "公民館"
+                    ]
+                },
+                "amenity/community_centre/family_centre": {
+                    "name": "親子活動施設",
+                    "terms": [
+                        "親子活動施設"
                     ]
                 },
                 "amenity/community_centre/lgbtq": {
@@ -9963,6 +10477,15 @@
                         "教会"
                     ]
                 },
+                "amenity/place_of_worship/multifaith": {
+                    "name": "多宗教礼拝所",
+                    "terms": [
+                        "多宗教礼拝所",
+                        "教会",
+                        "寺院",
+                        "神社"
+                    ]
+                },
                 "amenity/place_of_worship/muslim": {
                     "name": "イスラム教のモスク",
                     "terms": [
@@ -10719,6 +11242,15 @@
                         "公共交通"
                     ]
                 },
+                "amenity/shelter/sun_shelter": {
+                    "name": "日除け",
+                    "terms": [
+                        "日除け",
+                        "日よけ",
+                        "屋根",
+                        "シェルター"
+                    ]
+                },
                 "amenity/shower": {
                     "name": "シャワー室",
                     "terms": [
@@ -11058,7 +11590,12 @@
                     ]
                 },
                 "amenity/traffic_park": {
-                    "name": "交通公園"
+                    "name": "交通公園",
+                    "terms": [
+                        "交通公園",
+                        "交通広場",
+                        "交通遊園"
+                    ]
                 },
                 "amenity/trolley_bay": {
                     "name": "カート置き場",
@@ -11449,6 +11986,12 @@
                 },
                 "area": {
                     "name": "エリア",
+                    "relation": {
+                        "role_labels": {
+                            "inner": "内縁",
+                            "outer": "外縁"
+                        }
+                    },
                     "terms": [
                         "エリア",
                         "領域",
@@ -11915,6 +12458,15 @@
                         "キッシングゲート",
                         "v字形自在門",
                         "u字形自在門",
+                        "障害物",
+                        "バリア"
+                    ]
+                },
+                "barrier/lift_gate": {
+                    "name": "遮断機",
+                    "terms": [
+                        "遮断機",
+                        "門",
                         "障害物",
                         "バリア"
                     ]
@@ -13913,7 +14465,23 @@
                     ]
                 },
                 "healthcare/blood_donation": {
-                    "name": "献血ルーム"
+                    "name": "献血ルーム",
+                    "terms": [
+                        "血液センター",
+                        "健康",
+                        "医療",
+                        "輸血"
+                    ]
+                },
+                "healthcare/counselling": {
+                    "name": "カウンセリングセンター",
+                    "terms": [
+                        "カウンセリングセンター",
+                        "カウンセリング",
+                        "メンタルケア",
+                        "医療",
+                        "健康"
+                    ]
                 },
                 "healthcare/dentist/orthodontics": {
                     "name": "矯正歯科",
@@ -13973,6 +14541,14 @@
                         "視力測定医",
                         "医療",
                         "眼科"
+                    ]
+                },
+                "healthcare/physiotherapist": {
+                    "name": "理学療法士",
+                    "terms": [
+                        "理学療法士",
+                        "医療",
+                        "福祉"
                     ]
                 },
                 "healthcare/podiatrist": {
@@ -14071,6 +14647,17 @@
                 },
                 "highway/crossing/informal": {
                     "name": "横断多し"
+                },
+                "highway/crossing/traffic_signals": {
+                    "name": "横断歩道(信号あり)",
+                    "terms": [
+                        "横断歩道(信号あり)",
+                        "横断歩道",
+                        "信号機",
+                        "信号",
+                        "歩行者信号機",
+                        "歩行者用信号機"
+                    ]
                 },
                 "highway/crossing/uncontrolled": {
                     "name": "横断歩道(信号なし)",
@@ -17412,6 +17999,15 @@
                     "terms": [
                         "サイロ",
                         "貯蔵タンク"
+                    ]
+                },
+                "man_made/silo/crop": {
+                    "name": "作物サイロ",
+                    "terms": [
+                        "作物サイロ",
+                        "穀物サイロ",
+                        "サイロ",
+                        "カントリーエレベーター"
                     ]
                 },
                 "man_made/ski_jump": {
@@ -23258,15 +23854,32 @@
                         "案内板"
                     ]
                 },
+                "type/associatedStreet": {
+                    "name": "関連する通り"
+                },
                 "type/boundary": {
                     "name": "境界",
                     "terms": [
                         "境界",
                         "境界線"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "inner": "内縁",
+                            "outer": "外縁"
+                        }
+                    }
                 },
                 "type/boundary/administrative": {
                     "name": "行政境界",
+                    "relation": {
+                        "role_labels": {
+                            "admin_centre": "首都 / 政庁所在地",
+                            "label": "ラベル",
+                            "inner": "内縁",
+                            "outer": "外縁"
+                        }
+                    },
                     "terms": [
                         "行政境界",
                         "都道府県境",
@@ -23298,6 +23911,14 @@
                 },
                 "type/destination_sign": {
                     "name": "行き先",
+                    "relation": {
+                        "role_labels": {
+                            "intersection": "交差点",
+                            "sign": "物理的な看板",
+                            "from": "起点",
+                            "to": "終点"
+                        }
+                    },
                     "terms": [
                         "行き先",
                         "出口サイン"
@@ -23327,7 +23948,13 @@
                     "name": "マルチポリゴン",
                     "terms": [
                         "マルチポリゴン"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "inner": "内縁",
+                            "outer": "外縁"
+                        }
+                    }
                 },
                 "type/public_transport/stop_area_group": {
                     "name": "公共交通の停車エリアグループ",
@@ -23338,57 +23965,140 @@
                 },
                 "type/restriction": {
                     "name": "進行方向制限",
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    },
                     "terms": [
                         "進行方向制限"
                     ]
+                },
+                "type/restriction/no_entry": {
+                    "name": "進入禁止",
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
+                },
+                "type/restriction/no_exit": {
+                    "name": "行き止まり",
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/no_left_turn": {
                     "name": "左折禁止",
                     "terms": [
                         "左折禁止"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/no_right_turn": {
                     "name": "右折禁止",
                     "terms": [
                         "右折禁止"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/no_straight_on": {
                     "name": "直進禁止",
                     "terms": [
                         "直進禁止"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/no_u_turn": {
                     "name": "Uターン禁止",
                     "terms": [
                         "uターン禁止"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/only_left_turn": {
                     "name": "左折専用",
                     "terms": [
                         "左折専用"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/only_right_turn": {
                     "name": "右折専用",
                     "terms": [
                         "右折専用"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/only_straight_on": {
                     "name": "直進専用",
                     "terms": [
                         "直進専用"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/restriction/only_u_turn": {
                     "name": "Uターン専用",
                     "terms": [
                         "uターン専用"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "from": "起点",
+                            "to": "終点",
+                            "via": "経由地"
+                        }
+                    }
                 },
                 "type/route": {
                     "name": "ルート",
@@ -23567,6 +24277,14 @@
                 },
                 "type/waterway": {
                     "name": "水路",
+                    "relation": {
+                        "role_labels": {
+                            "main_stream": "本流",
+                            "mouth": "河口",
+                            "side_stream": "支流",
+                            "spring": "源泉"
+                        }
+                    },
                     "terms": [
                         "水路"
                     ]
@@ -23829,6 +24547,15 @@
                         "駅",
                         "電車",
                         "列車"
+                    ]
+                },
+                "railway/stop": {
+                    "name": "鉄道（停止位置）",
+                    "terms": [
+                        "鉄道停止位置",
+                        "電車",
+                        "列車",
+                        "鉄道"
                     ]
                 },
                 "office/travel_agent": {

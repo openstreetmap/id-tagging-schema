@@ -117,7 +117,7 @@ export interface Preset {
 }
 export interface RelationSchema {
   /**
-   * The “permanent relation type ID”, this should match the value of https://osm.wiki/Property:P41 in the OSM wiki’s wikibase system.
+   * The “permanent relation type ID”, this must match the value of https://osm.wiki/Property:P41 in the OSM wiki’s wikibase system.
    */
   reference: string
   /**

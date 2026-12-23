@@ -205,7 +205,15 @@
                     "label": "Verwaltungsebene"
                 },
                 "advertising": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "billboard": "Plakatwand",
+                        "column": "Litfaßsäule",
+                        "board": "Anschlagbrett",
+                        "poster_box": "Plakatbox",
+                        "totem": "Werbemast",
+                        "sign": "Werbeschild"
+                    }
                 },
                 "aerialway": {
                     "label": "Typ"
@@ -694,7 +702,12 @@
                     "label": "Typ"
                 },
                 "boundary": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "administrative": "Administrative Grenze",
+                        "protected_area": "Schutzgebiet",
+                        "hazard": "Gefahrenbereich"
+                    }
                 },
                 "branch_brand": {
                     "label": "Filiale",
@@ -908,8 +921,76 @@
                     "label": "Gebäude, falls zutreffend",
                     "terms": [
                         "gebäude",
-                        "falls zutreffend"
-                    ]
+                        "haus",
+                        "bauwerk"
+                    ],
+                    "options": {
+                        "barracks": "Kasernengebäude",
+                        "container": "Container",
+                        "riding_hall": "Reithalle",
+                        "supermarket": "Supermarktgebäude",
+                        "yes": "Unbestimmter Gebäudetyp",
+                        "house": "Einfamilienhaus",
+                        "residential": "Allgemeines Wohngebäude",
+                        "detached": "Freistehendes Einfamilienhaus",
+                        "garage": "Einzelgarage",
+                        "apartments": "Mehrfamilienhaus",
+                        "shed": "Schuppen",
+                        "industrial": "Fabrikgebäude",
+                        "hut": "Hütte",
+                        "roof": "Dach",
+                        "farm_auxiliary": "Landwirtschaftliches Nutzgebäude",
+                        "semidetached_house": "Doppelhaushälfte",
+                        "terrace": "Häuserreihe",
+                        "commercial": "Gewerbegebäude",
+                        "school": "Schulgebäude",
+                        "retail": "Geschäftsgebäude",
+                        "construction": "im Bau befindliches Gebäude",
+                        "outbuilding": "Nebengebäude",
+                        "garages": "Mehrfach-/Blockgaragen",
+                        "greenhouse": "Gewächshaus",
+                        "barn": "Scheune",
+                        "cabin": "Hütte",
+                        "static_caravan": "Mobilheim",
+                        "service": "Versorgungsgebäude",
+                        "warehouse": "Lagerhalle",
+                        "church": "Kirchengebäude",
+                        "bungalow": "Bungalow",
+                        "farm": "Bauernhaus",
+                        "allotment_house": "Kleingartenhaus",
+                        "carport": "Carport",
+                        "office": "Bürogebäude",
+                        "ruins": "Künstliche Ruine",
+                        "civic": "Öffentliches Gebäude",
+                        "public": "Öffentliches Amtsgebäude",
+                        "university": "Universitätsgebäude",
+                        "hospital": "Krankenhausgebäude",
+                        "hotel": "Hotelgebäude",
+                        "kindergarten": "Kindergartengebäude",
+                        "chapel": "Kapellenbau",
+                        "boathouse": "Bootshaus",
+                        "mosque": "Moscheegebäude",
+                        "ger": "Jurte",
+                        "manufacture": "Industrielles Produktionsgebäude",
+                        "hangar": "Hangargebäude",
+                        "bunker": "Bunker",
+                        "dormitory": "Wohnheim",
+                        "train_station": "Bahnhofsgebäude",
+                        "college": "Hochschulgebäude",
+                        "stable": "Pferdestall",
+                        "transportation": "Gebäude für den öffentlichen Verkehr",
+                        "cowshed": "Kuhstall",
+                        "fire_station": "Feuerwehrgebäude",
+                        "temple": "Tempelgebäude",
+                        "sty": "Schweinestall",
+                        "grandstand": "Tribüne",
+                        "houseboat": "Hausboot",
+                        "pavilion": "Sportpavillon",
+                        "stadium": "Stadiongebäude",
+                        "cathedral": "Kathedrale",
+                        "synagogue": "Synagogengebäude",
+                        "tent": "Festinstalliertes Zelt"
+                    }
                 },
                 "bunker_type": {
                     "label": "Typ"
@@ -1325,7 +1406,12 @@
                     "label": "Lift"
                 },
                 "count": {
-                    "label": "Anzahl der Objekte"
+                    "label": "Anzahl der Objekte",
+                    "terms": [
+                        "anzahl",
+                        "zahl",
+                        "objekte"
+                    ]
                 },
                 "country": {
                     "label": "Land"
@@ -1359,7 +1445,6 @@
                 "craft": {
                     "label": "Typ",
                     "options": {
-                        "brewery": "Handwerksbrauerei",
                         "builder": "Bauunternehmer",
                         "grinding_mill": "Getreidemühle",
                         "jeweller": "Juwelier",
@@ -1372,6 +1457,7 @@
                         "electrician": "Elektriker",
                         "hvac": "Heizungs-, Lüftungs- und Klimatechnik",
                         "plumber": "Sanitärbetrieb",
+                        "brewery": "Handwerksbrauerei",
                         "tailor": "Schneider",
                         "caterer": "Catering",
                         "shoemaker": "Schuster",
@@ -1724,14 +1810,14 @@
                         },
                         "separate": {
                             "description": "Gibt an, dass der Radweg als separate Geometrie kartiert wurde",
-                            "title": "Radinfrastruktur separat eingezeichnet"
+                            "title": "Separat kartiert"
                         },
                         "share_busway": {
                             "description": "Bussonderfahrstreifen, der von Radfahrenden mitbenutzt werden darf",
                             "title": "Busspur mit Radfreigabe"
                         },
                         "shared_lane": {
-                            "description": "Fahrradstreifen ohne Trennung vom Autoverkehr",
+                            "description": "Eine Fahrspur für Autos mit Markierungen, die darauf hinweisen, dass die Fahrspur gemeinsam mit dem Fahrradverkehr genutzt wird",
                             "title": "Anteilig genutzter Fahrstreifen"
                         },
                         "track": {
@@ -1825,6 +1911,49 @@
                     ]
                 },
                 "design": {
+                    "label": "Design"
+                },
+                "design_power_pole": {
+                    "options": {
+                        "armless_asymmetric": "Asymmetrisch ohne Querträger",
+                        "armless_three-level": "Dreiebenenmast ohne Querträger",
+                        "armless_triangle": "Dreiecksanordnung ohne Querträger",
+                        "asymmetric": "Asymmetrischer Mast",
+                        "delta": "Deltamast",
+                        "flag": "Fahne",
+                        "four-level": "Vierebenenmast",
+                        "monopolar": "Monopolarmast",
+                        "one-level": "Einebenenmast",
+                        "three-level": "Dreiebenenmast",
+                        "triangle": "Triangelmast",
+                        "two-level": "Zweiebenenmast"
+                    },
+                    "label": "Design"
+                },
+                "design_power_tower": {
+                    "options": {
+                        "asymmetric": "Asymmetrischer Mast",
+                        "barrel": "Tonnenmast",
+                        "delta": "Deltamast",
+                        "delta_three-level": "Dreiebenen-Deltamast",
+                        "delta_two-level": "Zweiebenen-Deltamast",
+                        "donau": "Donaumast",
+                        "flag": "Fahne",
+                        "four-level": "Vierebenenmast",
+                        "guyed_h-frame": "Abgespannter Portalmast (H-Frame)",
+                        "h-frame": "Portalmast (H-Frame)",
+                        "h-frame_two-level": "Zweiebenen-Portalmast (H-Frame)",
+                        "monopolar": "Monopolarmast",
+                        "one-level": "Einebenenmast",
+                        "portal": "Portalmast",
+                        "portal_three-level": "Dreiebenen-Portalmast",
+                        "portal_two-level": "Zweiebenen-Portalmast",
+                        "three-level": "Dreiebenenmast",
+                        "triangle": "Triangelmast",
+                        "two-level": "Zweiebenenmast",
+                        "x-frame": "X-Rahmen (2 Beine)",
+                        "y-frame": "Y-Mast (Lyramast)"
+                    },
                     "label": "Design"
                 },
                 "destination": {
@@ -2331,7 +2460,10 @@
                     "label": "Typ"
                 },
                 "enforcement": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "maxspeed": "Geschwindigkeitskontrolle"
+                    }
                 },
                 "entrance": {
                     "label": "Typ",
@@ -2472,7 +2604,20 @@
                     ]
                 },
                 "fitness_station": {
-                    "label": "Geräteausstattung"
+                    "label": "Geräteausstattung",
+                    "options": {
+                        "horizontal_bar": "Reck",
+                        "horizontal_ladder": "Hangelleiter",
+                        "parallel_bars": "Parallelbarren",
+                        "box": "Sprungbox",
+                        "sign": "Übungsanleitungstafel",
+                        "sit-up": "Sit-Up-Station",
+                        "balance_beam": "Schwebebalken",
+                        "push-up": "Liegestützstation",
+                        "stairs": "Übungsstiege",
+                        "rings": "Ringe",
+                        "hyperextension": "Hyperextension-Bank"
+                    }
                 },
                 "fixme": {
                     "label": "Korrigiere mich („fixme\")",
@@ -2763,6 +2908,7 @@
                         "curve": "Kurve",
                         "curves": "Doppelkurve",
                         "cyclists": "Radverkehr",
+                        "damaged_road": "Beschädigte Straße",
                         "dangerous_junction": "Gefährliche Kreuzung",
                         "dip": "Bodensenke",
                         "falling_rocks": "Steinschlag",
@@ -3054,12 +3200,12 @@
                     "label": "Haustyp",
                     "options": {
                         "bungalow": {
-                            "description": "Ein kleines Haus mit nur einem Stockwerk",
-                            "title": "Bungalow"
+                            "title": "Bungalow",
+                            "description": "Ein kleines Haus mit nur einem Stockwerk"
                         },
                         "detached": {
-                            "description": "Ein freistehendes Einfamilienhaus, das mit keinem anderen Haus verbunden ist",
-                            "title": "Einfamilienhaus"
+                            "title": "Freistehendes Einfamilienhaus",
+                            "description": "Ein freistehendes Einfamilienhaus, das mit keinem anderen Haus verbunden ist"
                         },
                         "link-detached": {
                             "description": "Ein Haus, das durch eine Garage oder einen anderen Nichtwohnbereich mit einem anderen Haus verbunden ist.",
@@ -3070,8 +3216,8 @@
                             "title": "Maisonette"
                         },
                         "semi-detached": {
-                            "description": "Ein Einfamilienhaus, das an einer Seite mit einem anderen Haus verbunden ist",
-                            "title": "Doppelhaushälfte"
+                            "title": "Doppelhaushälfte",
+                            "description": "Ein Einfamilienhaus, das an einer Seite mit einem anderen Haus verbunden ist"
                         },
                         "terraced": {
                             "description": "Einzelnes Haus in einer Reihe von Reihenhäusern",
@@ -3230,9 +3376,15 @@
                 "junction_line": {
                     "label": "Kreuzung",
                     "options": {
-                        "circular": "Kreisverkehr ohne Vorrang",
+                        "circular": {
+                            "description": "Straßenkreuzung, an der der Verkehr um eine nicht befahrbare Insel verläuft, aber nicht immer Vorfahrt hat",
+                            "title": "Rondell-Kreuzung"
+                        },
                         "jughandle": "Anschlussstelle/Kreuzung",
-                        "roundabout": "Kreisverkehr"
+                        "roundabout": {
+                            "description": "Kreisverkehr mit nicht befahrbarer Mitte und Vorrang",
+                            "title": "Kreisverkehr"
+                        }
                     },
                     "terms": [
                         "kreuzung"
@@ -3311,6 +3463,38 @@
                         "bordsteinkante"
                     ]
                 },
+                "kids_area": {
+                    "label": "Spielbereich für Kinder",
+                    "options": {
+                        "no": "Nein",
+                        "yes": "Ja"
+                    },
+                    "terms": [
+                        "kinderecke",
+                        "spielecke",
+                        "kinderspielecke",
+                        "kinderbereich",
+                        "spielbereich",
+                        "kinderspielbereich"
+                    ]
+                },
+                "kids_area/indoor": {
+                    "label": "Spielbereich im Innenraum",
+                    "terms": [
+                        "spielbereich im innenraum",
+                        "kinderspielbereich",
+                        "innenspielbereich"
+                    ]
+                },
+                "kids_area/outdoor": {
+                    "label": "Spielbereich im Außenraum",
+                    "terms": [
+                        "spielbereich im außenraum",
+                        "kinderspielbereich",
+                        "außenspielbereich",
+                        "spielbereich im freien"
+                    ]
+                },
                 "kitchen": {
                     "label": "Küche",
                     "terms": [
@@ -3328,7 +3512,13 @@
                     }
                 },
                 "label": {
-                    "label": "Label"
+                    "label": "Label",
+                    "terms": [
+                        "bezeichnung",
+                        "label",
+                        "etikett",
+                        "abzeichen"
+                    ]
                 },
                 "lamp_mount": {
                     "label": "Befestigungsstelle"
@@ -3337,7 +3527,40 @@
                     "label": "Typ"
                 },
                 "landuse": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "retail": "Einzelhandel",
+                        "residential": "Wohngebiet",
+                        "commercial": "Gewerbegebiet",
+                        "recreation_ground": "Freizeitgelände",
+                        "religious": "Gelände mit religiöser Nutzung",
+                        "railway": "Bahngelände",
+                        "education": "Bildungsbereich",
+                        "military": "Militärgelände",
+                        "industrial": "Industriegebiet",
+                        "quarry": "Steinbruch",
+                        "salt_pond": "Salzverdunstungsteich",
+                        "construction": "Baustelle",
+                        "landfill": "Deponie",
+                        "brownfield": "Brachfläche (vormals bebaut)",
+                        "cemetery": "Friedhof",
+                        "garages": "Garagenhof",
+                        "harbour": "Hafen",
+                        "allotments": "Kleingartengebiet",
+                        "winter_sports": "Wintersportgebiet",
+                        "farmyard": "Landwirtschaftlicher Betrieb",
+                        "forest": "Bewirtschafteter Wald",
+                        "farmland": "Ackerfläche",
+                        "orchard": "Obstplantage",
+                        "vineyard": "Weinberg",
+                        "plant_nursery": "Baumschule, Anzucht von Pflanzen",
+                        "greenhouse_horticulture": "Gewächshäuser",
+                        "aquaculture": "Aquakultur",
+                        "grass": "Gras",
+                        "meadow": "Wiese / Weide",
+                        "flowerbed": "Blumenbeet",
+                        "greenfield": "Bauland"
+                    }
                 },
                 "lane_markings": {
                     "label": "Spurmarkierungen",
@@ -3968,8 +4191,7 @@
                         "lcn": "Lokal",
                         "ncn": "National",
                         "rcn": "Regional"
-                    },
-                    "placeholder": "Lokal, Regional, National, International"
+                    }
                 },
                 "network_foot": {
                     "label": "Netzwerk/Verkehrsverbund",
@@ -3978,8 +4200,7 @@
                         "lwn": "Lokal",
                         "nwn": "National",
                         "rwn": "Regional"
-                    },
-                    "placeholder": "Lokal, Regional, National, International"
+                    }
                 },
                 "network_horse": {
                     "label": "Netzwerk/Verkehrsverbund",
@@ -3988,8 +4209,7 @@
                         "lhn": "Lokal",
                         "nhn": "National",
                         "rhn": "Regional"
-                    },
-                    "placeholder": "Lokal, Regional, National, International"
+                    }
                 },
                 "network_road": {
                     "label": "Netzwerk"
@@ -4609,7 +4829,24 @@
                     }
                 },
                 "place": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "square": "Platz",
+                        "city_block": "Häuserblock",
+                        "isolated_dwelling": "Einzelsiedlung",
+                        "plot": "Grundstück",
+                        "hamlet": "Weiler",
+                        "village": "Dorf",
+                        "neighbourhood": "Wohngegend",
+                        "quarter": "Gegend / Quartier",
+                        "suburb": "Stadtteil / Vorort",
+                        "town": "Kleinstadt",
+                        "city": "Großstadt",
+                        "islet": "Kleine Insel",
+                        "island": "Insel",
+                        "locality": "Örtlichkeit",
+                        "farm": "Bauernhof"
+                    }
                 },
                 "plant": {
                     "label": "Pflanze"
@@ -4739,6 +4976,7 @@
                         "wobble_bridge": "Wackelbrücke",
                         "youth_bench": "Sitzbank für Jugendliche",
                         "swing": "Schaukel",
+                        "basketswing": "Korbschaukel",
                         "structure": "Spielgebäude",
                         "slide": "Rutsche",
                         "sandpit": "Sandkasten",
@@ -4746,7 +4984,6 @@
                         "climbingframe": "Klettergerüst",
                         "seesaw": "Wippe",
                         "playhouse": "Spielhaus",
-                        "basketswing": "Korbschaukel",
                         "roundabout": "Kinderkarussell",
                         "trampoline": "Trampolin",
                         "zipwire": "Spiel-Seilrutsche",
@@ -4978,8 +5215,7 @@
                     "options": {
                         "centre": "Zentrum",
                         "container": "Container"
-                    },
-                    "placeholder": "Container, Zentrum"
+                    }
                 },
                 "ref": {
                     "label": "Referenzcode",
@@ -5207,7 +5443,17 @@
                     }
                 },
                 "restriction": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "no_left_turn": "Kein Linksabbiegen",
+                        "no_right_turn": "Kein Rechtsabbiegen",
+                        "no_u_turn": "Kehrtwendeverbot",
+                        "no_straight_on": "Geradeausfahrverbot",
+                        "only_left_turn": "Nur Linksabbiegen",
+                        "only_right_turn": "Nur Rechtsabbiegen",
+                        "only_u_turn": "Nur Kehrtwende",
+                        "only_straight_on": "Nur geradeaus"
+                    }
                 },
                 "restrictions": {
                     "label": "Abbiegebeschränkungen"
@@ -5274,6 +5520,7 @@
                         "hipped": "Walmdach",
                         "hipped-and-gabled": "Fußwalmdach",
                         "mansard": "Mansardwalmdach",
+                        "many": "Verschiedene",
                         "onion": "Zwiebelhaube",
                         "pyramidal": "Zeltdach",
                         "round": "Tonnendach",
@@ -5307,10 +5554,54 @@
                     ]
                 },
                 "route": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "bus": "Buslinie",
+                        "hiking": "Wanderweg",
+                        "road": "Straßennetz",
+                        "bicycle": "Radroute",
+                        "foot": "Fußwegroute",
+                        "train": "Bahnlinie",
+                        "tram": "Straßenbahnlinie",
+                        "subway": "U-Bahnlinie",
+                        "light_rail": "Stadtbahnlinie",
+                        "trolleybus": "Obuslinie",
+                        "monorail": "Einschienenbahn-Linie",
+                        "ferry": "Fährstrecke",
+                        "railway": "Kursbuchstrecke",
+                        "mtb": "Mountain Biking Route",
+                        "horse": "Reitroute",
+                        "piste": "Wintersportroute",
+                        "aerialway": "Seilbahnroute",
+                        "detour": "Umleitungsstrecke",
+                        "pipeline": "Pipelinenetz",
+                        "climbing": "Kletterroute"
+                    }
                 },
                 "route_master": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "bus": "Buslinie",
+                        "hiking": "Wanderweg",
+                        "road": "Straßennetz",
+                        "bicycle": "Radroute",
+                        "foot": "Fußwegroute",
+                        "train": "Bahnlinie",
+                        "tram": "Straßenbahnlinie",
+                        "subway": "U-Bahnlinie",
+                        "light_rail": "Stadtbahnlinie",
+                        "trolleybus": "Obuslinie",
+                        "monorail": "Einschienenbahn-Linie",
+                        "ferry": "Fährstrecke",
+                        "railway": "Kursbuchstrecke",
+                        "mtb": "Mountain Biking Route",
+                        "horse": "Reitroute",
+                        "piste": "Wintersportroute",
+                        "aerialway": "Seilbahnroute",
+                        "detour": "Umleitungsstrecke",
+                        "pipeline": "Pipelinenetz",
+                        "climbing": "Kletterroute"
+                    }
                 },
                 "royal_cypher-GB": {
                     "label": "Monogramm",
@@ -5847,7 +6138,6 @@
                             "title": "Ja"
                         }
                     },
-                    "placeholder": "Ja, Nein, Separat Kartiert",
                     "terms": [
                         "bürgersteige",
                         "gehsteige",
@@ -6439,6 +6729,12 @@
                         "typ"
                     ]
                 },
+                "street_vendor": {
+                    "label": "Straßenverkauf",
+                    "terms": [
+                        "straßenverkäufer"
+                    ]
+                },
                 "stroller": {
                     "label": "Kinderwagenzugang",
                     "options": {
@@ -6914,7 +7210,31 @@
                     }
                 },
                 "tourism": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "information": "Information",
+                        "artwork": "Kunst",
+                        "viewpoint": "Aussichtspunkt",
+                        "picnic_site": "Picknickplatz",
+                        "wilderness_hut": "unbewirtschaftete Schutzhütte",
+                        "alpine_hut": "Berghütte",
+                        "camp_site": "Campingplatz",
+                        "camp_pitch": "Zeltplatz/Wohnwagenplatz",
+                        "caravan_site": "Wohnmobil-Stellplatz",
+                        "guest_house": "Pension",
+                        "chalet": "Ferienhaus",
+                        "hostel": "Hostel",
+                        "motel": "Motel",
+                        "apartment": "Ferienwohnung",
+                        "hotel": "Hotel",
+                        "museum": "Museum",
+                        "gallery": "Kunstgalerie",
+                        "theme_park": "Themenpark",
+                        "zoo": "Zoo",
+                        "aquarium": "Aquarium",
+                        "trail_riding_station": "Wanderreitstation",
+                        "attraction": "Sehenswürdigkeit"
+                    }
                 },
                 "tower/construction": {
                     "label": "Konstruktionstyp",
@@ -7302,7 +7622,19 @@
                     }
                 },
                 "water": {
-                    "label": "Typ"
+                    "label": "Typ",
+                    "options": {
+                        "pond": "Teich",
+                        "lake": "See",
+                        "reservoir": "Speicherbecken",
+                        "basin": "Rückhaltebecken",
+                        "wastewater": "Abwasserbecken",
+                        "river": "Flussfläche",
+                        "stream": "Bachfläche",
+                        "canal": "Kanalfläche",
+                        "oxbow": "Altgewässer",
+                        "moat": "Burggraben"
+                    }
                 },
                 "water_point": {
                     "label": "Wasserentnahmestelle"
@@ -7373,6 +7705,12 @@
                     },
                     "terms": [
                         "rollstuhlzugang"
+                    ]
+                },
+                "wheelchair/description": {
+                    "label": "Beschreibung des Rollstuhlzugangs",
+                    "terms": [
+                        "beschreibung des rollstuhlzugangs"
                     ]
                 },
                 "wholesale": {
@@ -7451,7 +7789,74 @@
                         "gebäude",
                         "haus",
                         "bauwerk"
-                    ]
+                    ],
+                    "options": {
+                        "barracks": "Kasernengebäude",
+                        "container": "Container",
+                        "riding_hall": "Reithalle",
+                        "supermarket": "Supermarktgebäude",
+                        "yes": "Unbestimmter Gebäudetyp",
+                        "house": "Einfamilienhaus",
+                        "residential": "Allgemeines Wohngebäude",
+                        "detached": "Freistehendes Einfamilienhaus",
+                        "garage": "Einzelgarage",
+                        "apartments": "Mehrfamilienhaus",
+                        "shed": "Schuppen",
+                        "industrial": "Fabrikgebäude",
+                        "hut": "Hütte",
+                        "roof": "Dach",
+                        "farm_auxiliary": "Landwirtschaftliches Nutzgebäude",
+                        "semidetached_house": "Doppelhaushälfte",
+                        "terrace": "Häuserreihe",
+                        "commercial": "Gewerbegebäude",
+                        "school": "Schulgebäude",
+                        "retail": "Geschäftsgebäude",
+                        "construction": "im Bau befindliches Gebäude",
+                        "outbuilding": "Nebengebäude",
+                        "garages": "Mehrfach-/Blockgaragen",
+                        "greenhouse": "Gewächshaus",
+                        "barn": "Scheune",
+                        "cabin": "Hütte",
+                        "static_caravan": "Mobilheim",
+                        "service": "Versorgungsgebäude",
+                        "warehouse": "Lagerhalle",
+                        "church": "Kirchengebäude",
+                        "bungalow": "Bungalow",
+                        "farm": "Bauernhaus",
+                        "allotment_house": "Kleingartenhaus",
+                        "carport": "Carport",
+                        "office": "Bürogebäude",
+                        "ruins": "Künstliche Ruine",
+                        "civic": "Öffentliches Gebäude",
+                        "public": "Öffentliches Amtsgebäude",
+                        "university": "Universitätsgebäude",
+                        "hospital": "Krankenhausgebäude",
+                        "hotel": "Hotelgebäude",
+                        "kindergarten": "Kindergartengebäude",
+                        "chapel": "Kapellenbau",
+                        "boathouse": "Bootshaus",
+                        "mosque": "Moscheegebäude",
+                        "ger": "Jurte",
+                        "manufacture": "Industrielles Produktionsgebäude",
+                        "hangar": "Hangargebäude",
+                        "bunker": "Bunker",
+                        "dormitory": "Wohnheim",
+                        "train_station": "Bahnhofsgebäude",
+                        "college": "Hochschulgebäude",
+                        "stable": "Pferdestall",
+                        "transportation": "Gebäude für den öffentlichen Verkehr",
+                        "cowshed": "Kuhstall",
+                        "fire_station": "Feuerwehrgebäude",
+                        "temple": "Tempelgebäude",
+                        "sty": "Schweinestall",
+                        "grandstand": "Tribüne",
+                        "houseboat": "Hausboot",
+                        "pavilion": "Sportpavillon",
+                        "stadium": "Stadiongebäude",
+                        "cathedral": "Kathedrale",
+                        "synagogue": "Synagogengebäude",
+                        "tent": "Festinstalliertes Zelt"
+                    }
                 },
                 "construction_highway": {
                     "label": "Typ",
@@ -7470,6 +7875,7 @@
                         "secondary": "Landesstraße",
                         "secondary_link": "Landesstraßenanschluss",
                         "service": "Zufahrtsweg",
+                        "busway": "Busstraße",
                         "steps": "Treppe",
                         "tertiary": "Verbindungsstraße",
                         "tertiary_link": "Verbindungsstraßenanschluss",
@@ -7492,12 +7898,6 @@
                         "undefined": "Nein",
                         "yes": "Ja"
                     }
-                },
-                "design_power_pole": {
-                    "label": "Design"
-                },
-                "design_power_tower": {
-                    "label": "Design"
                 },
                 "destination_oneway": {
                     "label": "Ziel"
@@ -7557,6 +7957,12 @@
                         "höhenlage",
                         "normalhöhe",
                         "meter über meereshöhe"
+                    ]
+                },
+                "fee-DK-SE": {
+                    "label": "Gebühr",
+                    "terms": [
+                        "gebühr"
                     ]
                 },
                 "frequency_electrified": {
@@ -7699,6 +8105,19 @@
                         "bauwerknummer"
                     ]
                 },
+                "reservation-DK": {
+                    "label": "Reservierungen",
+                    "terms": [
+                        "reservierung",
+                        "buchung"
+                    ],
+                    "options": {
+                        "no": "nicht möglich",
+                        "recommended": "empfohlen",
+                        "required": "verpflichtend",
+                        "yes": "möglich"
+                    }
+                },
                 "surface_sport_pitch": {
                     "label": "Oberfläche",
                     "terms": [
@@ -7737,6 +8156,16 @@
                 },
                 "voltage_electrified": {
                     "label": "Spannung"
+                },
+                "waterway_relation": {
+                    "label": "Typ",
+                    "options": {
+                        "stream": "Bach",
+                        "ditch": "Wassergraben",
+                        "river": "Fluss",
+                        "drain": "Entwässerungsgraben",
+                        "canal": "Kanal"
+                    }
                 },
                 "toilets/menstrual_products_poi": {
                     "label": "Kostenlose Menstruationsprodukte verfügbar",
@@ -10269,7 +10698,7 @@
                     ]
                 },
                 "amenity/parking_surface": {
-                    "name": "Parkplatz im Freien",
+                    "name": "Parkplatz",
                     "terms": [
                         "parkplätze auf straßenebene",
                         "parkplätze im erdgeschoss",
@@ -19735,6 +20164,13 @@
                         "stromschaltanlage"
                     ]
                 },
+                "power/terminal": {
+                    "name": "Anschlusspunkt an Gebäude",
+                    "terms": [
+                        "verbindungspunkt",
+                        "terminal"
+                    ]
+                },
                 "power/tower": {
                     "name": "Hochspannungsmast",
                     "terms": [
@@ -19951,6 +20387,14 @@
                 },
                 "public_transport/stop_area": {
                     "name": "Haltestellen-Relation",
+                    "relation": {
+                        "role_labels": {
+                            "entrance": "Eingang",
+                            "subway_entrance": "U-Bahn-Eingang",
+                            "stop": "Bus-Haltepunkt",
+                            "platform": "Passagier-Wartestelle"
+                        }
+                    },
                     "terms": [
                         "haltestellen-relation"
                     ]
@@ -22755,13 +23199,33 @@
                         "strecke",
                         "weg",
                         "reiseroute"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "backward": "Wegsegment (Rückwärts)"
+                        }
+                    }
                 },
                 "type/route/aerialway": {
                     "name": "Seilbahnroute",
                     "terms": [
                         "seilbahnroute"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route/bicycle": {
                     "name": "Radroute",
@@ -22771,6 +23235,19 @@
                 },
                 "type/route/bus": {
                     "name": "Buslinie",
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    },
                     "terms": [
                         "buslinie",
                         "stadtbuslinie",
@@ -22797,7 +23274,20 @@
                     "name": "Fährstrecke",
                     "terms": [
                         "fährlinie"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route/foot": {
                     "name": "Fußwegroute",
@@ -22825,13 +23315,39 @@
                     "name": "Stadtbahnlinie",
                     "terms": [
                         "stadtbahnlinie"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route/monorail": {
                     "name": "Einschienenbahn-Linie",
                     "terms": [
                         "monorail route"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route/mtb": {
                     "name": "Mountain Biking Route",
@@ -22881,13 +23397,39 @@
                     "name": "U-Bahnlinie",
                     "terms": [
                         "u-bahnlinie"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route/train": {
                     "name": "Bahnlinie",
                     "terms": [
                         "eisenbahn-linie"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route/tram": {
                     "name": "Straßenbahnlinie",
@@ -22896,14 +23438,40 @@
                         "trambahnlinie",
                         "bimlinie",
                         "tramlinie"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route/trolleybus": {
                     "name": "Obuslinie",
                     "terms": [
                         "oberleitungsbuslinie",
                         "obuslinie"
-                    ]
+                    ],
+                    "relation": {
+                        "role_labels": {
+                            "": "Wegsegment",
+                            "backward": "Wegsegment (Rückwärts)",
+                            "forward": "Wegsegment (Vorwärts)",
+                            "platform": "Passagier-Wartestelle",
+                            "platform_entry_only": "Passagier-Wartestelle (nur Einstieg)",
+                            "platform_exit_only": "Passagier-Wartestelle (nur Ausstieg)",
+                            "stop": "Bus-Haltepunkt",
+                            "stop_entry_only": "Bus-Haltepunkt (nur Einstieg)",
+                            "stop_exit_only": "Bus-Haltepunkt (nur Ausstieg)"
+                        }
+                    }
                 },
                 "type/route_master": {
                     "name": "Hauptroute",
@@ -23171,6 +23739,12 @@
                     "name": "Eisenbahn-Station",
                     "terms": [
                         "eisenbahn-station"
+                    ]
+                },
+                "railway/stop": {
+                    "name": "Eisenbahn-Halteplatz",
+                    "terms": [
+                        "eisenbahn-halteplatz"
                     ]
                 },
                 "office/travel_agent": {

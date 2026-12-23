@@ -15,7 +15,7 @@ jobs:
     if: ${{github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'}}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -31,13 +31,11 @@ jobs:
         id: pull-request-number
         run: echo "result=$(cat ./tmp-pr-artifact/pr_number)" >> "$GITHUB_OUTPUT"
 
-      - uses: dawidd6/action-download-artifact@eab87c9830c39eff17e5a6eadb20bfb4bc880477 # v27
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          github_token: ${{secrets.GITHUB_TOKEN}}
-          workflow: build-preview.yml
-          pr: ${{steps.pull-request-number.outputs.result}}
+          github-token: ${{secrets.GITHUB_TOKEN}}
           name: preview
-          allow_forks: true
+          run-id: ${{github.event.workflow_run.id}}
 
       - name: Deploy to Netlify
         env:
