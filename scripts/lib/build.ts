@@ -1032,7 +1032,7 @@ function validatePresetFields(presets: AllPresets, fields: AllFields) {
     }
 
     // the keys for properties that contain arrays of field ids
-    let fieldKeys = ['fields', 'moreFields'] as const;
+    let fieldKeys = ['fields', 'moreFields', 'nonSearchableMoreFields'] as const;
     for (let fieldsKeyIndex in fieldKeys) {
       let fieldsKey = fieldKeys[fieldsKeyIndex];
       if (!preset[fieldsKey]) continue; // no fields are referenced, okay
