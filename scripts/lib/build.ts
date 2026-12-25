@@ -347,6 +347,14 @@ function generateFields(dataDir: string, tstrings: TStrings, searchableFieldIDs:
       delete field.stringsCrossReference;
     }
 
+    for (const [value, locationSet] of Object.entries(field.optionsLocationSet ?? {})) {
+      if (!field.options?.includes(value)) {
+        throw new Error(`Field "${id}": optionsLocationSet references unknown option "${value}"`);
+      }
+      locationSet.include ??= ['Planet'];
+      locationConflation.validateLocationSet(locationSet);
+    }
+
     if (field.locationSet) {
       if (!field.locationSet.include) {
         field.locationSet.include = [
