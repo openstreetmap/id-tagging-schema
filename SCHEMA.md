@@ -180,6 +180,10 @@ See [here](#Fields) for documentation how fields are defined.
 
 An icon representing a preset, e.g. `"icon": "temaki-power_tower"` ([Example](https://github.com/openstreetmap/id-tagging-schema/blob/main/data/presets/power/tower.json)). More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
 
+You may set `"icon": "{presets/<preset-id>}"`, e.g. `{presets/shop/books}`. The reference must point to a preset, rather than a field. Chains are allowed and are resolved during the build. The same syntax works for the `icon` of a [category](#categories).
+
+For icons on each combo or radio option, see [`icons`](#icons).
+
 ##### `imageURL`
 
 The URL of a remote image file. This does not fully replace `icon`—both may be shown in the UI.
@@ -748,16 +752,20 @@ For `identifier` fields, the regular expression that valid values are expected t
 
 ##### `icons`
 
-For combo and radio fields, the `icons` object might contain the name of icons which represent the different values of the field. More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
+On [combo / dropdown](#combodropdown-fields) and [radio](#radio-buttons) fields, the `icons` object maps each option key to an icon id shown beside that value in the editor, e.g. `"billboard": "temaki-billboard"` in the snippet below. More information about available icon sets and usage of icons can be found on the [icons subpage](ICONS.md).
+
+Individual values may also use `"{presets/<preset-id>}"` instead of a literal identifier, with the same syntax as [preset `icon`](#icon).
+
+To copy an entire `icons` map from another field, use [`iconsCrossReference`](#iconscrossreference).
 
 ```js
 {
-    "key": "crossing:markings",
-    "type": "combo",
-    "label": "Crossing Markings",
+    "key": "advertising",
+    "type": "typeCombo",
+    "label": "Type",
     "icons": {
-        "zebra": "iD-crossing_markings-zebra",
-        "lines": "iD-crossing_markings-lines",
+        "billboard": "temaki-billboard",
+        "column": "{presets/advertising/column}",
         …
     }
 }
@@ -765,7 +773,9 @@ For combo and radio fields, the `icons` object might contain the name of icons w
 
 ##### `iconsCrossReference`
 
-An optional property to reference to the icons of another field, indicated  by using that field's identifier contained in brackets, like `{field}`. This is for example useful when there are multiple variants of fields for the same tag, which should all use the same icons.
+An optional property to reference the `icons` object of another field, indicated by that field's identifier contained in brackets, like `{field}`. The `presets/` prefix is not used; for example `{kerb}` copies the field whose identifier is `kerb`. This is useful when multiple field variants for the same tag should share the same icons.
+
+The whole `icons` map is copied first. If its values contain `{presets/…}` references, each one is then resolved to the icon of that preset, the same as in a field's own [`icons`](#icons).
 
 ##### `reference`
 
@@ -828,3 +838,5 @@ To update a specific tag to a specific new tag
 ### Categories
 
 [data/preset_categories](data/preset_categories) defines categories. Each category has name, icon and an ordered list of presets. Categories can be displayed in search results when the user is looking for a preset, can be entry in default list. As categories group similar presets together could be also potentially used by editors in other contexts.
+
+The category `icon` may reference the icon of a preset with `"{presets/<preset-id>}"`, the same as [preset `icon`](#icon).
