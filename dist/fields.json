@@ -109,7 +109,23 @@
     },
     "advertising": {
         "key": "advertising",
-        "type": "typeCombo"
+        "type": "typeCombo",
+        "icons": {
+            "billboard": "temaki-billboard",
+            "column": "roentgen-advertising_column",
+            "board": "temaki-bulletin_board",
+            "poster_box": "temaki-poster_box",
+            "totem": "roentgen-advertising_totem",
+            "sign": "fas-sign-hanging"
+        },
+        "options": [
+            "billboard",
+            "column",
+            "board",
+            "poster_box",
+            "totem",
+            "sign"
+        ]
     },
     "aerialway": {
         "key": "aerialway",
@@ -145,7 +161,7 @@
     },
     "aerialway/occupancy": {
         "key": "aerialway:occupancy",
-        "type": "number",
+        "type": "integer",
         "minValue": 0
     },
     "aerialway/summer/access": {
@@ -581,7 +597,12 @@
     },
     "boundary": {
         "key": "boundary",
-        "type": "combo"
+        "type": "combo",
+        "options": [
+            "administrative",
+            "protected_area",
+            "hazard"
+        ]
     },
     "branch_brand": {
         "key": "branch",
@@ -767,6 +788,73 @@
         "type": "combo",
         "geometry": [
             "area"
+        ],
+        "options": [
+            "yes",
+            "house",
+            "residential",
+            "detached",
+            "garage",
+            "apartments",
+            "shed",
+            "industrial",
+            "hut",
+            "roof",
+            "farm_auxiliary",
+            "semidetached_house",
+            "terrace",
+            "commercial",
+            "school",
+            "retail",
+            "construction",
+            "outbuilding",
+            "garages",
+            "greenhouse",
+            "barn",
+            "cabin",
+            "static_caravan",
+            "service",
+            "warehouse",
+            "church",
+            "bungalow",
+            "farm",
+            "allotment_house",
+            "carport",
+            "office",
+            "ruins",
+            "civic",
+            "public",
+            "university",
+            "hospital",
+            "hotel",
+            "kindergarten",
+            "chapel",
+            "boathouse",
+            "mosque",
+            "ger",
+            "manufacture",
+            "hangar",
+            "bunker",
+            "dormitory",
+            "train_station",
+            "college",
+            "stable",
+            "transportation",
+            "cowshed",
+            "fire_station",
+            "temple",
+            "sty",
+            "grandstand",
+            "houseboat",
+            "pavilion",
+            "container",
+            "supermarket",
+            "stadium",
+            "cathedral",
+            "riding_hall",
+            "barracks",
+            "synagogue",
+            "tent"
         ]
     },
     "building_area_yes": {
@@ -775,6 +863,73 @@
         "default": "yes",
         "geometry": [
             "area"
+        ],
+        "options": [
+            "yes",
+            "house",
+            "residential",
+            "detached",
+            "garage",
+            "apartments",
+            "shed",
+            "industrial",
+            "hut",
+            "roof",
+            "farm_auxiliary",
+            "semidetached_house",
+            "terrace",
+            "commercial",
+            "school",
+            "retail",
+            "construction",
+            "outbuilding",
+            "garages",
+            "greenhouse",
+            "barn",
+            "cabin",
+            "static_caravan",
+            "service",
+            "warehouse",
+            "church",
+            "bungalow",
+            "farm",
+            "allotment_house",
+            "carport",
+            "office",
+            "ruins",
+            "civic",
+            "public",
+            "university",
+            "hospital",
+            "hotel",
+            "kindergarten",
+            "chapel",
+            "boathouse",
+            "mosque",
+            "ger",
+            "manufacture",
+            "hangar",
+            "bunker",
+            "dormitory",
+            "train_station",
+            "college",
+            "stable",
+            "transportation",
+            "cowshed",
+            "fire_station",
+            "temple",
+            "sty",
+            "grandstand",
+            "houseboat",
+            "pavilion",
+            "container",
+            "supermarket",
+            "stadium",
+            "cathedral",
+            "riding_hall",
+            "barracks",
+            "synagogue",
+            "tent"
         ]
     },
     "bunker_type": {
@@ -874,12 +1029,12 @@
     },
     "capacity/persons": {
         "key": "capacity:persons",
-        "type": "number",
+        "type": "integer",
         "minValue": 0
     },
     "capacity/tents": {
         "key": "capacity:tents",
-        "type": "number",
+        "type": "integer",
         "minValue": 0,
         "prerequisiteTag": {
             "key": "tents",
@@ -1237,28 +1392,29 @@
         "autoSuggestions": false,
         "customValues": false,
         "options": [
+            "motorway",
+            "motorway_link",
+            "trunk",
+            "trunk_link",
+            "primary",
+            "primary_link",
+            "secondary",
+            "secondary_link",
+            "tertiary",
+            "tertiary_link",
+            "unclassified",
+            "residential",
+            "pedestrian",
+            "living_street",
+            "service",
+            "busway",
             "path",
             "footway",
             "steps",
             "cycleway",
             "bridleway",
-            "pedestrian",
             "track",
             "raceway",
-            "service",
-            "living_street",
-            "residential",
-            "unclassified",
-            "tertiary",
-            "tertiary_link",
-            "secondary_link",
-            "secondary",
-            "primary_link",
-            "primary",
-            "trunk_link",
-            "trunk",
-            "motorway_link",
-            "motorway",
             "road"
         ]
     },
@@ -1412,7 +1568,7 @@
             "jeweller": "maki-jewelry-store",
             "joiner": "fas-hammer",
             "key_cutter": "fas-key",
-            "painter": "fas-paint-roller",
+            "painter": "pinhead-paint_roller",
             "parquet_layer": "temaki-brick_trowel",
             "photographer": "maki-attraction",
             "photographic_laboratory": "fas-film",
@@ -2166,10 +2322,23 @@
             "triangle": "roentgen-power_pole_triangle",
             "flag": "roentgen-power_pole_flag",
             "delta": "roentgen-power_pole_delta",
-            "armless": "roentgen-power_pole_armless",
             "armless_asymmetric": "roentgen-power_pole_asymmetric_armless",
             "armless_triangle": "roentgen-power_pole_triangle_armless"
-        }
+        },
+        "options": [
+            "one-level",
+            "two-level",
+            "three-level",
+            "four-level",
+            "asymmetric",
+            "triangle",
+            "flag",
+            "delta",
+            "monopolar",
+            "armless_asymmetric",
+            "armless_triangle",
+            "armless_three-level"
+        ]
     },
     "design_power_tower": {
         "key": "design",
@@ -2184,7 +2353,7 @@
             "flag": "roentgen-power_tower_flag",
             "delta": "roentgen-power_tower_delta",
             "delta_two-level": "roentgen-power_tower_delta_2_level",
-            "delta_tree-level": "roentgen-power_tower_delta_3_level",
+            "delta_three-level": "roentgen-power_tower_delta_3_level",
             "donau": "roentgen-power_tower_donau",
             "barrel": "roentgen-power_tower_barrel",
             "x-frame": "roentgen-power_tower_x_frame",
@@ -2195,7 +2364,30 @@
             "portal": "roentgen-power_tower_portal",
             "portal_two-level": "roentgen-power_tower_portal_2_level",
             "portal_three-level": "roentgen-power_tower_portal_3_level"
-        }
+        },
+        "options": [
+            "one-level",
+            "two-level",
+            "three-level",
+            "four-level",
+            "asymmetric",
+            "triangle",
+            "flag",
+            "delta",
+            "delta_two-level",
+            "delta_three-level",
+            "monopolar",
+            "donau",
+            "barrel",
+            "x-frame",
+            "y-frame",
+            "h-frame",
+            "h-frame_two-level",
+            "guyed_h-frame",
+            "portal",
+            "portal_two-level",
+            "portal_three-level"
+        ]
     },
     "destination": {
         "key": "destination",
@@ -2390,7 +2582,7 @@
         "icons": {
             "convenience": "fas-shopping-basket",
             "supermarket": "maki-grocery",
-            "clothes": "maki-clothing-store",
+            "clothes": "fas-tshirt",
             "hairdresser": "temaki-beauty_salon",
             "car_repair": "maki-car-repair",
             "bakery": "maki-bakery",
@@ -2420,7 +2612,7 @@
             "bicycle": "maki-bicycle",
             "pet": "fas-cat",
             "travel_agency": "fas-suitcase",
-            "stationery": "fas-paperclip",
+            "stationery": "pinhead-paperclip",
             "sports": "fas-futbol",
             "confectionery": "maki-confectionery",
             "tyres": "temaki-tire",
@@ -2433,22 +2625,23 @@
             "computer": "fas-laptop",
             "funeral_directors": "maki-cemetery",
             "copyshop": "fas-print",
-            "pastry": "maki-bakery",
+            "pastry": "pinhead-cupcake_with_cherry",
             "motorcycle": "fas-motorcycle",
             "dry_cleaning": "temaki-clothes_hanger",
             "farm": "fas-apple-alt",
             "garden_centre": "maki-garden-centre",
             "beverages": "temaki-bottles",
             "newsagent": "fas-newspaper",
-            "ticket": "fas-ticket-alt",
-            "deli": "fas-jar",
+            "ticket": "fas-ticket",
+            "interior_decoration": "pinhead-floor_lamp_beside_potted_flower",
+            "deli": "pinhead-jar",
             "houseware": "fas-blender",
             "toys": "fas-rocket",
             "seafood": "temaki-fish_cleaning",
             "wine": "maki-alcohol-shop",
             "tattoo": "temaki-tattoo_machine",
             "wholesale": "maki-warehouse",
-            "paint": "fas-paint-roller",
+            "paint": "pinhead-paint_roller",
             "second_hand": "pinhead-shopping_bag_with_arrows_recirculating",
             "pawnbroker": "temaki-money_hand",
             "medical_supply": "fas-crutch",
@@ -2458,7 +2651,7 @@
             "kitchen": "temaki-kitchen_sink",
             "bookmaker": "temaki-money_hand",
             "art": "maki-art-gallery",
-            "lottery": "fas-ticket-alt",
+            "lottery": "fas-ticket",
             "agrarian": "fas-tractor",
             "outdoor": "temaki-compass",
             "antiques": "temaki-furniture",
@@ -2728,6 +2921,7 @@
     "dock": {
         "key": "dock",
         "type": "combo",
+        "autoSuggestions": false,
         "options": [
             "drydock",
             "floating",
@@ -2963,7 +3157,10 @@
     },
     "enforcement": {
         "key": "enforcement",
-        "type": "combo"
+        "type": "combo",
+        "options": [
+            "maxspeed"
+        ]
     },
     "entrance": {
         "key": "entrance",
@@ -2988,11 +3185,13 @@
     },
     "expected_rcn_route_relations": {
         "key": "expected_rcn_route_relations",
-        "type": "number"
+        "type": "integer",
+        "minValue": 0
     },
     "expected_rwn_route_relations": {
         "key": "expected_rwn_route_relations",
-        "type": "number"
+        "type": "integer",
+        "minValue": 0
     },
     "expressway-US": {
         "key": "expressway",
@@ -3019,6 +3218,16 @@
     "fee": {
         "key": "fee",
         "type": "check"
+    },
+    "fee-DK-SE": {
+        "key": "fee",
+        "type": "check",
+        "locationSet": {
+            "include": [
+                "DK",
+                "SE"
+            ]
+        }
     },
     "fence_type": {
         "key": "fence_type",
@@ -3117,7 +3326,20 @@
     },
     "fitness_station": {
         "key": "fitness_station",
-        "type": "combo"
+        "type": "combo",
+        "options": [
+            "horizontal_bar",
+            "horizontal_ladder",
+            "parallel_bars",
+            "box",
+            "sign",
+            "sit-up",
+            "balance_beam",
+            "push-up",
+            "stairs",
+            "rings",
+            "hyperextension"
+        ]
     },
     "fixme": {
         "key": "fixme",
@@ -3481,6 +3703,7 @@
             "slippery",
             "falling_rocks",
             "bump",
+            "damaged_road",
             "turn",
             "queues_likely",
             "ice",
@@ -3519,7 +3742,7 @@
             "physiotherapist": "temaki-physiotherapist",
             "podiatrist": "pinhead-foot",
             "psychotherapist": "maki-hospital",
-            "rehabilitation": "pinhead-person_squatting_and_person_reaching_up",
+            "rehabilitation": "pinhead-person_squatting_beside_person_standing_reaching_up",
             "sample_collection": "fas-vial",
             "speech_therapist": "fas-comment",
             "vaccination_centre": "fas-syringe"
@@ -3677,7 +3900,7 @@
             "physiotherapist": "temaki-physiotherapist",
             "podiatrist": "pinhead-foot",
             "psychotherapist": "maki-hospital",
-            "rehabilitation": "pinhead-person_squatting_and_person_reaching_up",
+            "rehabilitation": "pinhead-person_squatting_beside_person_standing_reaching_up",
             "sample_collection": "fas-vial",
             "speech_therapist": "fas-comment",
             "vaccination_centre": "fas-syringe"
@@ -3789,7 +4012,7 @@
     },
     "hoops": {
         "key": "hoops",
-        "type": "number",
+        "type": "integer",
         "minValue": 0
     },
     "horse_riding": {
@@ -4002,6 +4225,30 @@
             "rolled": "temaki-kerb-rolled"
         }
     },
+    "kids_area": {
+        "key": "kids_area",
+        "type": "radio",
+        "options": [
+            "yes",
+            "no"
+        ]
+    },
+    "kids_area/indoor": {
+        "key": "kids_area:indoor",
+        "type": "check",
+        "prerequisiteTag": {
+            "key": "kids_area",
+            "valueNot": "no"
+        }
+    },
+    "kids_area/outdoor": {
+        "key": "kids_area:outdoor",
+        "type": "check",
+        "prerequisiteTag": {
+            "key": "kids_area",
+            "valueNot": "no"
+        }
+    },
     "kitchen": {
         "key": "kitchen",
         "type": "check"
@@ -4029,7 +4276,40 @@
     },
     "landuse": {
         "key": "landuse",
-        "type": "typeCombo"
+        "type": "typeCombo",
+        "options": [
+            "retail",
+            "residential",
+            "commercial",
+            "recreation_ground",
+            "religious",
+            "railway",
+            "education",
+            "military",
+            "industrial",
+            "quarry",
+            "salt_pond",
+            "construction",
+            "landfill",
+            "brownfield",
+            "cemetery",
+            "garages",
+            "harbour",
+            "allotments",
+            "winter_sports",
+            "farmyard",
+            "forest",
+            "farmland",
+            "orchard",
+            "vineyard",
+            "plant_nursery",
+            "greenhouse_horticulture",
+            "aquaculture",
+            "grass",
+            "meadow",
+            "flowerbed",
+            "greenfield"
+        ]
     },
     "lane_markings": {
         "key": "lane_markings",
@@ -4084,7 +4364,7 @@
         "icons": {
             "broadleaved": "maki-park",
             "needleleaved": "roentgen-needleleaved_tree",
-            "mixed": "pinhead-conifer_tree_and_oval_broadleaved_tree",
+            "mixed": "pinhead-conifer_tree_beside_oval_broadleaved_tree",
             "leafless": "temaki-tree_cactus"
         },
         "autoSuggestions": false,
@@ -4109,7 +4389,7 @@
         "icons": {
             "broadleaved": "maki-park",
             "needleleaved": "roentgen-needleleaved_tree",
-            "mixed": "pinhead-conifer_tree_and_oval_broadleaved_tree",
+            "mixed": "pinhead-conifer_tree_beside_oval_broadleaved_tree",
             "leafless": "temaki-tree_cactus"
         }
     },
@@ -4779,6 +5059,7 @@
     "opening": {
         "key": "opening",
         "type": "number",
+        "minValue": 0,
         "snake_case": false,
         "prerequisiteTag": {
             "key": "cycle_barrier",
@@ -5221,7 +5502,32 @@
     },
     "place": {
         "key": "place",
-        "type": "typeCombo"
+        "type": "typeCombo",
+        "icons": {
+            "isolated_dwelling": "maki-home",
+            "village": "maki-village",
+            "town": "maki-town",
+            "city": "maki-city",
+            "islet": "temaki-islet_tree",
+            "island": "temaki-island_trees_building"
+        },
+        "options": [
+            "square",
+            "city_block",
+            "isolated_dwelling",
+            "plot",
+            "hamlet",
+            "village",
+            "neighbourhood",
+            "quarter",
+            "suburb",
+            "town",
+            "city",
+            "islet",
+            "island",
+            "locality",
+            "farm"
+        ]
     },
     "plant": {
         "key": "plant",
@@ -5338,12 +5644,13 @@
         "icons": {
             "activitypanel": "temaki-activity_panel",
             "balancebeam": "temaki-balance_beam",
-            "basketswing": "temaki-basketswing",
             "climbingframe": "temaki-climbing_frame",
             "climbingwall": "temaki-climbing_wall",
             "cushion": "temaki-cushion",
+            "ladder": "temaki-crossing_markings-ladder",
             "map": "pinhead-africa",
             "maze": "roentgen-maze",
+            "platform": "fas-square",
             "playhouse": "temaki-playhouse",
             "pump": "temaki-well_pump_manual",
             "roundabout": "maki-stadium",
@@ -5354,6 +5661,8 @@
             "splash_pad": "temaki-splash_pad",
             "springy": "temaki-spring_rider",
             "swing": "temaki-swing",
+            "baby_swing": "temaki-swing",
+            "basketswing": "temaki-basketswing",
             "structure": "temaki-play_structure",
             "trampoline": "temaki-trampoline",
             "tunnel_tube": "maki-tunnel",
@@ -5362,6 +5671,10 @@
         },
         "options": [
             "swing",
+            "baby_swing",
+            "basketswing",
+            "rope_swing",
+            "tire_swing",
             "structure",
             "slide",
             "sandpit",
@@ -5369,7 +5682,6 @@
             "climbingframe",
             "seesaw",
             "playhouse",
-            "basketswing",
             "roundabout",
             "trampoline",
             "zipwire",
@@ -5402,7 +5714,6 @@
             "rope_traverse",
             "climbing_pole",
             "hammock",
-            "baby_swing",
             "climbing",
             "climbing_slope",
             "spinning_circle",
@@ -5421,11 +5732,9 @@
             "spinner_bowl",
             "sand_pulley",
             "balance",
-            "rope_swing",
             "stepping_post",
             "seat",
             "dome",
-            "tire_swing",
             "water_basin",
             "water_barrier",
             "water_stream",
@@ -5991,6 +6300,23 @@
             "recommended"
         ]
     },
+    "reservation-DK": {
+        "key": "reservation",
+        "type": "combo",
+        "locationSet": {
+            "include": [
+                "DK"
+            ]
+        },
+        "autoSuggestions": false,
+        "customValues": false,
+        "options": [
+            "yes",
+            "no",
+            "required",
+            "recommended"
+        ]
+    },
     "reservation_booking": {
         "key": "reservation",
         "type": "combo",
@@ -6031,7 +6357,17 @@
     },
     "restriction": {
         "key": "restriction",
-        "type": "combo"
+        "type": "combo",
+        "options": [
+            "no_left_turn",
+            "no_right_turn",
+            "no_u_turn",
+            "no_straight_on",
+            "only_left_turn",
+            "only_right_turn",
+            "only_u_turn",
+            "only_straight_on"
+        ]
     },
     "restrictions": {
         "type": "restrictions",
@@ -6089,7 +6425,8 @@
             "cone",
             "dome",
             "onion",
-            "round"
+            "round",
+            "many"
         ]
     },
     "room": {
@@ -6112,11 +6449,44 @@
     },
     "route": {
         "key": "route",
-        "type": "combo"
+        "type": "combo",
+        "options": [
+            "bus",
+            "hiking",
+            "road",
+            "bicycle",
+            "foot",
+            "train",
+            "tram",
+            "subway",
+            "light_rail",
+            "trolleybus",
+            "monorail",
+            "ferry",
+            "railway",
+            "mtb",
+            "horse",
+            "piste",
+            "aerialway",
+            "detour",
+            "pipeline",
+            "climbing"
+        ]
     },
     "route_master": {
         "key": "route_master",
-        "type": "combo"
+        "type": "combo",
+        "options": [
+            "bus",
+            "train",
+            "tram",
+            "subway",
+            "light_rail",
+            "trolleybus",
+            "monorail",
+            "ferry",
+            "aerialway"
+        ]
     },
     "royal_cypher-GB": {
         "key": "royal_cypher",
@@ -6466,7 +6836,7 @@
         "icons": {
             "convenience": "fas-shopping-basket",
             "supermarket": "maki-grocery",
-            "clothes": "maki-clothing-store",
+            "clothes": "fas-tshirt",
             "hairdresser": "temaki-beauty_salon",
             "car_repair": "maki-car-repair",
             "bakery": "maki-bakery",
@@ -6496,7 +6866,7 @@
             "bicycle": "maki-bicycle",
             "pet": "fas-cat",
             "travel_agency": "fas-suitcase",
-            "stationery": "fas-paperclip",
+            "stationery": "pinhead-paperclip",
             "sports": "fas-futbol",
             "confectionery": "maki-confectionery",
             "tyres": "temaki-tire",
@@ -6509,22 +6879,23 @@
             "computer": "fas-laptop",
             "funeral_directors": "maki-cemetery",
             "copyshop": "fas-print",
-            "pastry": "maki-bakery",
+            "pastry": "pinhead-cupcake_with_cherry",
             "motorcycle": "fas-motorcycle",
             "dry_cleaning": "temaki-clothes_hanger",
             "farm": "fas-apple-alt",
             "garden_centre": "maki-garden-centre",
             "beverages": "temaki-bottles",
             "newsagent": "fas-newspaper",
-            "ticket": "fas-ticket-alt",
-            "deli": "fas-jar",
+            "ticket": "fas-ticket",
+            "interior_decoration": "pinhead-floor_lamp_beside_potted_flower",
+            "deli": "pinhead-jar",
             "houseware": "fas-blender",
             "toys": "fas-rocket",
             "seafood": "temaki-fish_cleaning",
             "wine": "maki-alcohol-shop",
             "tattoo": "temaki-tattoo_machine",
             "wholesale": "maki-warehouse",
-            "paint": "fas-paint-roller",
+            "paint": "pinhead-paint_roller",
             "second_hand": "pinhead-shopping_bag_with_arrows_recirculating",
             "pawnbroker": "temaki-money_hand",
             "medical_supply": "fas-crutch",
@@ -6534,7 +6905,7 @@
             "kitchen": "temaki-kitchen_sink",
             "bookmaker": "temaki-money_hand",
             "art": "maki-art-gallery",
-            "lottery": "fas-ticket-alt",
+            "lottery": "fas-ticket",
             "agrarian": "fas-tractor",
             "outdoor": "temaki-compass",
             "antiques": "temaki-furniture",
@@ -7153,6 +7524,14 @@
         "key": "street_cabinet",
         "type": "combo"
     },
+    "street_vendor": {
+        "key": "street_vendor",
+        "type": "defaultCheck",
+        "reference": {
+            "key": "street_vendor",
+            "value": "yes"
+        }
+    },
     "stroller": {
         "key": "stroller",
         "type": "radio",
@@ -7469,11 +7848,7 @@
     },
     "tee": {
         "key": "tee",
-        "type": "semiCombo",
-        "reference": {
-            "key": "golf",
-            "value": "tee"
-        }
+        "type": "semiCombo"
     },
     "tee_disc_golf": {
         "key": "tee",
@@ -7626,7 +8001,31 @@
     },
     "tourism": {
         "key": "tourism",
-        "type": "typeCombo"
+        "type": "typeCombo",
+        "options": [
+            "information",
+            "artwork",
+            "viewpoint",
+            "picnic_site",
+            "wilderness_hut",
+            "alpine_hut",
+            "camp_site",
+            "camp_pitch",
+            "caravan_site",
+            "guest_house",
+            "chalet",
+            "hostel",
+            "motel",
+            "apartment",
+            "hotel",
+            "museum",
+            "gallery",
+            "theme_park",
+            "zoo",
+            "aquarium",
+            "trail_riding_station",
+            "attraction"
+        ]
     },
     "tower/construction": {
         "key": "tower:construction",
@@ -8080,7 +8479,19 @@
     },
     "water": {
         "key": "water",
-        "type": "combo"
+        "type": "combo",
+        "options": [
+            "pond",
+            "lake",
+            "reservoir",
+            "basin",
+            "wastewater",
+            "river",
+            "stream",
+            "canal",
+            "oxbow",
+            "moat"
+        ]
     },
     "water_point": {
         "key": "water_point",
@@ -8105,6 +8516,18 @@
     "waterway": {
         "key": "waterway",
         "type": "typeCombo"
+    },
+    "waterway_relation": {
+        "key": "waterway",
+        "type": "typeCombo",
+        "autoSuggestions": false,
+        "options": [
+            "stream",
+            "ditch",
+            "river",
+            "drain",
+            "canal"
+        ]
     },
     "website": {
         "key": "website",
@@ -8144,6 +8567,14 @@
             "limited",
             "no"
         ]
+    },
+    "wheelchair/description": {
+        "key": "wheelchair:description",
+        "type": "textarea",
+        "universal": true,
+        "prerequisiteTag": {
+            "key": "wheelchair"
+        }
     },
     "wholesale": {
         "key": "wholesale",

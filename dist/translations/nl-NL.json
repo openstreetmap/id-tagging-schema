@@ -208,7 +208,14 @@
                     "label": "Bestuurlijk niveau"
                 },
                 "advertising": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "billboard": "Reclamebord",
+                        "column": "Reclamezuil",
+                        "board": "Publicatiebord",
+                        "poster_box": "Posterbox",
+                        "totem": "Advertentiezuil"
+                    }
                 },
                 "aerialway": {
                     "label": "Type"
@@ -459,7 +466,7 @@
                         "entrance": "Ingang",
                         "swing_gate": "Draaipoort",
                         "cattle_grid": "Wildrooster",
-                        "toll_booth": "Tolhuisje",
+                        "toll_booth": "Tolpoortje",
                         "city_wall": "Stadsmuur",
                         "kissing_gate": "Kissing gate",
                         "chain": "Ketting",
@@ -633,10 +640,15 @@
                     ]
                 },
                 "booth": {
-                    "label": "Balie",
+                    "label": "Telefooncel",
                     "terms": [
                         "hokje",
-                        "kotje"
+                        "kotje",
+                        "cel",
+                        "telefoonhok",
+                        "hok",
+                        "telefoonbox",
+                        "box"
                     ]
                 },
                 "bottle": {
@@ -653,7 +665,11 @@
                     "label": "Type"
                 },
                 "boundary": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "administrative": "Bestuurlijke grens",
+                        "hazard": "Gevaarlijk gebied"
+                    }
                 },
                 "branch_brand": {
                     "label": "Filiaal",
@@ -845,7 +861,73 @@
                     ]
                 },
                 "building_area": {
-                    "label": "Gebouw, indien van toepassing"
+                    "label": "Gebouw, indien van toepassing",
+                    "options": {
+                        "riding_hall": "Paardenpiste",
+                        "house": "Huis",
+                        "residential": "Residentieel gebouw",
+                        "detached": "Alleenstaand huis",
+                        "garage": "Garage",
+                        "apartments": "Appartementencomplex",
+                        "shed": "Schuurtje",
+                        "industrial": "Industrieel gebouw",
+                        "hut": "Hut",
+                        "roof": "Dak",
+                        "farm_auxiliary": "Boederijgebouw",
+                        "semidetached_house": "Twee-onder-een-kap/Koppelwoning",
+                        "terrace": "Blok van rijtjeshuizen",
+                        "commercial": "Commercieel gebouw",
+                        "school": "Schoolgebouw",
+                        "retail": "Winkelpand",
+                        "construction": "Gebouw in aanbouw",
+                        "outbuilding": "Bijgebouw",
+                        "garages": "Garages",
+                        "greenhouse": "Broeikas",
+                        "barn": "Schuur",
+                        "cabin": "Blokhut",
+                        "static_caravan": "Stacaravan",
+                        "service": "Dienstgebouw",
+                        "warehouse": "Magazijn",
+                        "church": "Kerk",
+                        "bungalow": "Bungalow",
+                        "farm": "Boerderijhuis",
+                        "allotment_house": "Volkstuinhuis",
+                        "carport": "Carport",
+                        "office": "Kantoorgebouw",
+                        "ruins": "Ruïne van een gebouw",
+                        "civic": "Openbaar gebouw",
+                        "public": "Openbaar gebouw",
+                        "university": "Universiteitsgebouw",
+                        "hospital": "Ziekenhuisgebouw",
+                        "hotel": "Hotelgebouw",
+                        "kindergarten": "Kleuterschoolgebouw",
+                        "chapel": "Kapel",
+                        "boathouse": "Boothuis",
+                        "mosque": "Moskee",
+                        "ger": "Joert",
+                        "manufacture": "Gebouw voor industriële productie",
+                        "hangar": "Hangaar",
+                        "bunker": "Bunker",
+                        "dormitory": "Studentenhuisvesting",
+                        "train_station": "Treinstation",
+                        "college": "Middelbare schoolgebouw",
+                        "stable": "Stal",
+                        "transportation": "Openbaar vervoersgebouw",
+                        "cowshed": "Koeienstal",
+                        "fire_station": "Brandweergebouw",
+                        "temple": "Tempel",
+                        "sty": "Varkensstal",
+                        "grandstand": "Tribune",
+                        "houseboat": "Woonboot",
+                        "pavilion": "Paviljoen",
+                        "stadium": "Stadiongebouw",
+                        "cathedral": "Kathedraal",
+                        "synagogue": "Synagoge"
+                    },
+                    "terms": [
+                        "gebouw",
+                        "structuur"
+                    ]
                 },
                 "bunker_type": {
                     "label": "Type"
@@ -1224,7 +1306,6 @@
                 "craft": {
                     "label": "Type",
                     "options": {
-                        "brewery": "Brouwerij",
                         "builder": "Bouwer",
                         "grinding_mill": "Molen",
                         "jeweller": "Juwelier",
@@ -1237,6 +1318,7 @@
                         "electrician": "Elektricien",
                         "hvac": "Werklplaats van een HVAC ontwerper",
                         "plumber": "Loodgieter",
+                        "brewery": "Microbrouwerij",
                         "tailor": "Kleermaker",
                         "caterer": "Cateraar",
                         "shoemaker": "Schoenmaker",
@@ -1327,7 +1409,8 @@
                     "label": "Type",
                     "options": {
                         "uncontrolled": "Alleen markeringen op de weg",
-                        "unmarked": "Geen markeringen op de weg en geen verkeerslichten"
+                        "unmarked": "Geen markeringen op de weg en geen verkeerslichten",
+                        "traffic_signals": "Oversteekplaats met verkeerslichten"
                     }
                 },
                 "crossing/barrier": {
@@ -1554,10 +1637,6 @@
                         "share_busway": {
                             "description": "Een rijstrook voor bussen en fietsers",
                             "title": "Gedeelde bus-fietsbaan"
-                        },
-                        "shared_lane": {
-                            "description": "Overrijdbare aanduidingen om auto's attent te maken op fietsers",
-                            "title": "Gedeelde fietsstrook"
                         },
                         "track": {
                             "description": "Een fietspad dat fysiek is afgescheiden van het verkeer. Niet op de hoofdweg aanduiden als het fietspad al afzonderlijk getekend is.",
@@ -2128,7 +2207,10 @@
                     "label": "Type"
                 },
                 "enforcement": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "maxspeed": "Controle op de snelheidslimiet"
+                    }
                 },
                 "entrance": {
                     "label": "Type",
@@ -2273,7 +2355,20 @@
                     ]
                 },
                 "fitness_station": {
-                    "label": "Toesteltype"
+                    "label": "Toesteltype",
+                    "options": {
+                        "horizontal_bar": "Rekstok als fitnesstoestel",
+                        "horizontal_ladder": "Apenrek",
+                        "parallel_bars": "Gymnastische brug",
+                        "box": "Opstapje als fitnesstoestel",
+                        "sign": "Instructiebord voor fitnessoefeningen",
+                        "sit-up": "Sit-upstation",
+                        "balance_beam": "Evenwichtsbalk als fitnesstoestel",
+                        "push-up": "Push-upstation",
+                        "stairs": "Fitnesstrappen",
+                        "rings": "Gymnastiekringen",
+                        "hyperextension": "Hyperextensiebank"
+                    }
                 },
                 "fixme": {
                     "label": "Repareer me",
@@ -2528,6 +2623,7 @@
                 },
                 "hazard_highway": {
                     "options": {
+                        "animal_crossing": "Oversteekplaats van dieren",
                         "children": "Kinderen",
                         "school_zone": "Schoolzone"
                     }
@@ -2779,7 +2875,18 @@
                     "label": "Heet water"
                 },
                 "house": {
-                    "label": "Soort huis"
+                    "label": "Soort huis",
+                    "options": {
+                        "detached": {
+                            "title": "Alleenstaand huis"
+                        },
+                        "semi-detached": {
+                            "title": "Twee-onder-een-kap/Koppelwoning"
+                        },
+                        "bungalow": {
+                            "title": "Bungalow"
+                        }
+                    }
                 },
                 "iata": {
                     "label": "IATA-luchthavencode"
@@ -2921,9 +3028,7 @@
                 "junction_line": {
                     "label": "Kruising",
                     "options": {
-                        "circular": "Rondpunt, verkeer erop niet steeds voorrang",
-                        "jughandle": "Jughandle",
-                        "roundabout": "Rotonde"
+                        "jughandle": "Jughandle"
                     },
                     "terms": [
                         "kruising",
@@ -3029,7 +3134,38 @@
                     "label": "Type"
                 },
                 "landuse": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "retail": "Handelsgebied",
+                        "residential": "Woongebied",
+                        "commercial": "Commercieel gebied",
+                        "recreation_ground": "Recreatiegebied",
+                        "religious": "Religieus gebied",
+                        "railway": "Spoorweggebied",
+                        "military": "Militair gebied",
+                        "industrial": "Industriegebied",
+                        "quarry": "Groeve",
+                        "salt_pond": "Zoutpan",
+                        "construction": "Bouwterrein",
+                        "landfill": "Stort",
+                        "brownfield": "Braakliggend terrein (voorheen bebouwd)",
+                        "cemetery": "Begraafplaats",
+                        "harbour": "Natuurlijke haven",
+                        "allotments": "Volkstuinen",
+                        "winter_sports": "Gebied voor wintersport",
+                        "farmyard": "Boerenerf",
+                        "forest": "Beheerd bos",
+                        "farmland": "Landbouwgrond",
+                        "orchard": "Boomgaard",
+                        "vineyard": "Wijngaard",
+                        "plant_nursery": "Plantenkwekerij",
+                        "greenhouse_horticulture": "Glastuinbouw",
+                        "aquaculture": "Aquacultuur",
+                        "grass": "Gras",
+                        "meadow": "Weiland",
+                        "flowerbed": "Bloemenbed",
+                        "greenfield": "Braakliggende bouwgrond (nooit bebouwd)"
+                    }
                 },
                 "lane_markings": {
                     "label": "Rijstrookmarkering",
@@ -3609,8 +3745,7 @@
                         "lcn": "Lokaal",
                         "ncn": "Nationaal",
                         "rcn": "Regionaal"
-                    },
-                    "placeholder": "Lokaal, Regionaal, Nationaal, Internationaal"
+                    }
                 },
                 "network_foot": {
                     "label": "Netwerkklasse",
@@ -3619,8 +3754,7 @@
                         "lwn": "Lokaal",
                         "nwn": "Nationaal",
                         "rwn": "Regionaal"
-                    },
-                    "placeholder": "Lokaal, Regionaal, Nationaal, Internationaal"
+                    }
                 },
                 "network_horse": {
                     "label": "Netwerkklasse",
@@ -3629,8 +3763,7 @@
                         "lhn": "Lokaal",
                         "nhn": "Nationaal",
                         "rhn": "Regionaal"
-                    },
-                    "placeholder": "Lokaal, Regionaal, Nationaal, Internationaal"
+                    }
                 },
                 "network_road": {
                     "label": "Netwerk"
@@ -4208,7 +4341,24 @@
                     }
                 },
                 "place": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "square": "Plein",
+                        "city_block": "Huizenblok",
+                        "isolated_dwelling": "Afgelegen woning(en)",
+                        "plot": "Perceel",
+                        "hamlet": "Dorp/gehucht/buurtschap",
+                        "village": "Dorp",
+                        "neighbourhood": "Buurt",
+                        "quarter": "Wijk",
+                        "suburb": "Stadsdeel",
+                        "town": "Plaats",
+                        "city": "Stad",
+                        "islet": "Eilandje < 1 km²",
+                        "island": "Eiland",
+                        "locality": "Veldnaam (onbewoonde plaats)",
+                        "farm": "Boerderij"
+                    }
                 },
                 "plant": {
                     "label": "Plant"
@@ -4275,6 +4425,7 @@
                     "options": {
                         "blackboard": "Krijtbord",
                         "swing": "Schommel",
+                        "basketswing": "Mandschommel",
                         "structure": "Speeltuig",
                         "slide": "Glijbaan",
                         "sandpit": "Zandbak",
@@ -4282,7 +4433,6 @@
                         "climbingframe": "Klimrek",
                         "seesaw": "Wip",
                         "playhouse": "Speelhuis",
-                        "basketswing": "Mandschommel",
                         "roundabout": "Speelplein-draaimolen",
                         "trampoline": "Trampoline",
                         "zipwire": "Tokkelbaan",
@@ -4491,8 +4641,7 @@
                     "options": {
                         "centre": "Park",
                         "container": "Container"
-                    },
-                    "placeholder": "Container, Park"
+                    }
                 },
                 "ref": {
                     "label": "Referentiecode",
@@ -4704,7 +4853,17 @@
                     }
                 },
                 "restriction": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "no_left_turn": "Niet links afslaan",
+                        "no_right_turn": "Niet rechts afslaan",
+                        "no_u_turn": "Niet omkeren",
+                        "no_straight_on": "Niet rechtdoor",
+                        "only_left_turn": "Alleen links afslaan",
+                        "only_right_turn": "Alleen rechts afslaan",
+                        "only_u_turn": "Alleen omkeren",
+                        "only_straight_on": "Alleen rechtdoor"
+                    }
                 },
                 "restrictions": {
                     "label": "Afslagbeperkingen"
@@ -4782,10 +4941,50 @@
                     ]
                 },
                 "route": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "bus": "Bustraject",
+                        "hiking": "Hikingtraject",
+                        "road": "Autotraject",
+                        "bicycle": "Fietsroute",
+                        "foot": "Wandelroute",
+                        "train": "Treintraject",
+                        "tram": "Tramroute",
+                        "subway": "Metrotraject",
+                        "light_rail": "Lightrailtraject",
+                        "trolleybus": "Trolleybusroute",
+                        "monorail": "Monorailroute",
+                        "ferry": "Veerbootroute",
+                        "railway": "Spoorwegroute",
+                        "mtb": "Mountainbikeroute",
+                        "horse": "Paardrijroute",
+                        "aerialway": "Kabelbaanroute",
+                        "detour": "Omleidingsroute",
+                        "pipeline": "Pijpleidingstraject"
+                    }
                 },
                 "route_master": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "bus": "Bustraject",
+                        "hiking": "Hikingtraject",
+                        "road": "Autotraject",
+                        "bicycle": "Fietsroute",
+                        "foot": "Wandelroute",
+                        "train": "Treintraject",
+                        "tram": "Tramroute",
+                        "subway": "Metrotraject",
+                        "light_rail": "Lightrailtraject",
+                        "trolleybus": "Trolleybusroute",
+                        "monorail": "Monorailroute",
+                        "ferry": "Veerbootroute",
+                        "railway": "Spoorwegroute",
+                        "mtb": "Mountainbikeroute",
+                        "horse": "Paardrijroute",
+                        "aerialway": "Kabelbaanroute",
+                        "detour": "Omleidingsroute",
+                        "pipeline": "Pijpleidingstraject"
+                    }
                 },
                 "royal_cypher-GB": {
                     "label": "Koninklijk monogram",
@@ -6247,7 +6446,31 @@
                     }
                 },
                 "tourism": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "information": "Informatie",
+                        "artwork": "Kunstwerk",
+                        "viewpoint": "Uitzichtpunt",
+                        "picnic_site": "Picknickplaats",
+                        "wilderness_hut": "Wildernis hut",
+                        "alpine_hut": "Berghut",
+                        "camp_site": "Camping",
+                        "camp_pitch": "Staplaats (camping)",
+                        "caravan_site": "Caravan-/kampeerwagenterrein",
+                        "guest_house": "Pension",
+                        "chalet": "Vakantiehuisje",
+                        "hostel": "Jeugdherberg",
+                        "motel": "Motel",
+                        "apartment": "Vakantieappartement",
+                        "hotel": "Hotel",
+                        "museum": "Museum",
+                        "gallery": "Kunstgalerij",
+                        "theme_park": "Themapark",
+                        "zoo": "Dierentuin",
+                        "aquarium": "Aquarium",
+                        "trail_riding_station": "Ruiterlogies",
+                        "attraction": "Toeristische attractie"
+                    }
                 },
                 "tower/construction": {
                     "label": "Constructie"
@@ -6653,7 +6876,19 @@
                     }
                 },
                 "water": {
-                    "label": "Type"
+                    "label": "Type",
+                    "options": {
+                        "pond": "Vijver",
+                        "lake": "Meer",
+                        "reservoir": "Reservoir",
+                        "basin": "Basin",
+                        "wastewater": "Afvalwaterbassin",
+                        "river": "Gebied van een rivier",
+                        "stream": "Gebied van een stroom",
+                        "canal": "Gebied van een kanaal",
+                        "oxbow": "Hoefijzermeer",
+                        "moat": "Slotgracht"
+                    }
                 },
                 "water_point": {
                     "label": "Waterpunt"
@@ -6809,7 +7044,69 @@
                     "terms": [
                         "gebouw",
                         "structuur"
-                    ]
+                    ],
+                    "options": {
+                        "riding_hall": "Paardenpiste",
+                        "house": "Huis",
+                        "residential": "Residentieel gebouw",
+                        "detached": "Alleenstaand huis",
+                        "garage": "Garage",
+                        "apartments": "Appartementencomplex",
+                        "shed": "Schuurtje",
+                        "industrial": "Industrieel gebouw",
+                        "hut": "Hut",
+                        "roof": "Dak",
+                        "farm_auxiliary": "Boederijgebouw",
+                        "semidetached_house": "Twee-onder-een-kap/Koppelwoning",
+                        "terrace": "Blok van rijtjeshuizen",
+                        "commercial": "Commercieel gebouw",
+                        "school": "Schoolgebouw",
+                        "retail": "Winkelpand",
+                        "construction": "Gebouw in aanbouw",
+                        "outbuilding": "Bijgebouw",
+                        "garages": "Garages",
+                        "greenhouse": "Broeikas",
+                        "barn": "Schuur",
+                        "cabin": "Blokhut",
+                        "static_caravan": "Stacaravan",
+                        "service": "Dienstgebouw",
+                        "warehouse": "Magazijn",
+                        "church": "Kerk",
+                        "bungalow": "Bungalow",
+                        "farm": "Boerderijhuis",
+                        "allotment_house": "Volkstuinhuis",
+                        "carport": "Carport",
+                        "office": "Kantoorgebouw",
+                        "ruins": "Ruïne van een gebouw",
+                        "civic": "Openbaar gebouw",
+                        "public": "Openbaar gebouw",
+                        "university": "Universiteitsgebouw",
+                        "hospital": "Ziekenhuisgebouw",
+                        "hotel": "Hotelgebouw",
+                        "kindergarten": "Kleuterschoolgebouw",
+                        "chapel": "Kapel",
+                        "boathouse": "Boothuis",
+                        "mosque": "Moskee",
+                        "ger": "Joert",
+                        "manufacture": "Gebouw voor industriële productie",
+                        "hangar": "Hangaar",
+                        "bunker": "Bunker",
+                        "dormitory": "Studentenhuisvesting",
+                        "train_station": "Treinstation",
+                        "college": "Middelbare schoolgebouw",
+                        "stable": "Stal",
+                        "transportation": "Openbaar vervoersgebouw",
+                        "cowshed": "Koeienstal",
+                        "fire_station": "Brandweergebouw",
+                        "temple": "Tempel",
+                        "sty": "Varkensstal",
+                        "grandstand": "Tribune",
+                        "houseboat": "Woonboot",
+                        "pavilion": "Paviljoen",
+                        "stadium": "Stadiongebouw",
+                        "cathedral": "Kathedraal",
+                        "synagogue": "Synagoge"
+                    }
                 },
                 "ceremonial_gate": {
                     "options": {
@@ -6834,6 +7131,7 @@
                         "secondary": "Secundaire weg",
                         "secondary_link": "Verbindingsweg van secundaire weg",
                         "service": "Toegangsweg",
+                        "busway": "Busbaan",
                         "steps": "Trap",
                         "tertiary": "Tertiare weg",
                         "tertiary_link": "Verbindingsweg van tertiaire weg",
@@ -6920,6 +7218,18 @@
                     "terms": [
                         "hoogte",
                         "meters"
+                    ]
+                },
+                "fee-DK-SE": {
+                    "label": "Tarief",
+                    "terms": [
+                        "kostprijs",
+                        "prijs",
+                        "toeslag",
+                        "kost",
+                        "tarief",
+                        "bijdrage",
+                        "vergoeding"
                     ]
                 },
                 "frequency_electrified": {
@@ -7053,6 +7363,21 @@
                         "referentie"
                     ]
                 },
+                "reservation-DK": {
+                    "label": "Reserveringen",
+                    "terms": [
+                        "reservatie",
+                        "voorbehouden",
+                        "reserveren",
+                        "reservering"
+                    ],
+                    "options": {
+                        "no": "Niet geaccepteerd",
+                        "recommended": "Aanbevolen",
+                        "required": "Vereist",
+                        "yes": "Geaccepteerd"
+                    }
+                },
                 "reservation_booking": {
                     "options": {
                         "no": "Niet geaccepteerd",
@@ -7105,6 +7430,16 @@
                 },
                 "voltage_electrified": {
                     "label": "Spanning"
+                },
+                "waterway_relation": {
+                    "label": "Type",
+                    "options": {
+                        "stream": "Beek",
+                        "ditch": "Sloot",
+                        "river": "Rivier",
+                        "drain": "Afvoer",
+                        "canal": "Kanaal"
+                    }
                 },
                 "toilets/menstrual_products_poi": {
                     "label": "Gratis menstruatieproducten beschikbaar",
@@ -8696,7 +9031,17 @@
                     ]
                 },
                 "amenity/loading_dock": {
-                    "name": "Laadkaai"
+                    "name": "Laad- en-losdok",
+                    "terms": [
+                        "losdok",
+                        "laaddok",
+                        "laadkaai",
+                        "laadperron",
+                        "losperron",
+                        "laden",
+                        "lossen",
+                        "dok"
+                    ]
                 },
                 "amenity/lounger": {
                     "name": "Ligstoel",
@@ -8893,7 +9238,7 @@
                     ]
                 },
                 "amenity/photo_booth": {
-                    "name": "Pasfotohokje",
+                    "name": "Fotohokje",
                     "terms": [
                         "foto",
                         "hokje",
@@ -10517,7 +10862,7 @@
                     ]
                 },
                 "barrier/toll_booth": {
-                    "name": "Tolhuisje",
+                    "name": "Tolpoortje",
                     "terms": [
                         "tol",
                         "betalen",
@@ -12004,6 +12349,12 @@
                         "kruispunt",
                         "oversteken"
                     ]
+                },
+                "highway/crossing/informal": {
+                    "name": "Informele oversteekplaats"
+                },
+                "highway/crossing/traffic_signals": {
+                    "name": "Oversteekplaats met verkeerslichten"
                 },
                 "highway/crossing/uncontrolled": {
                     "name": "Gemarkeerde oversteekplaats",
@@ -18674,6 +19025,12 @@
                         "spoorwegstation"
                     ]
                 },
+                "railway/stop": {
+                    "name": "Treinstopplaats",
+                    "terms": [
+                        "treinstop"
+                    ]
+                },
                 "office/travel_agent": {
                     "name": "Reisbureau",
                     "terms": [
@@ -18795,6 +19152,9 @@
                 "highway/path/traffic_island_shared": {
                     "name": "Vluchtheuvel voor voetgangers en fietsers"
                 },
+                "highway/path/crossing/informal": {
+                    "name": "Informele oversteekplaats"
+                },
                 "highway/path/crossing/marked": {
                     "name": "Gemarkeerde oversteekpaats voor fietsers en voetgangers"
                 },
@@ -18807,6 +19167,9 @@
                         "voetganger",
                         "zebrapad"
                     ]
+                },
+                "highway/footway/crossing/informal": {
+                    "name": "Informele oversteekplaats"
                 },
                 "highway/footway/crossing/marked": {
                     "name": "Gemarkeerde oversteekplaats",
