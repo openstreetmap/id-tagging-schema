@@ -1,5 +1,9 @@
 # unreleased version Migration Guide
 
+no major structural changes
+
+# v7.3 Migration Guide
+
 `related.expectedVertices` was added, editors may use this to enhance editing experience of vertices.
 
 # v7 Migration Guide
