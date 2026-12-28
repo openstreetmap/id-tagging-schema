@@ -2,11 +2,13 @@
 
 no major structural changes
 
+# upcoming unreleased version Migration Guide
+
+`nonSearchableMoreFields` was added to presets. It has the same format as `moreFields`. Entries listed there should be shown when tagged already but are not supposed to be suggested to users searching for a new field. Note that some fields listed previously in `moreFields` were moved there.
+
 # v7.3 Migration Guide
 
 `related.expectedVertices` was added, editors may use this to enhance editing experience of vertices.
-
-`nonSearchableMoreFields` was added to presets. It has the same format as `moreFields`. Entries listed there should be shown when tagged already but are not supposed to be suggested to users searching for a new field. Note that some fields listed previously in `moreFields` were moved there.
 
 # v7 Migration Guide
 
