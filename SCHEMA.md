@@ -174,6 +174,9 @@ Fields for keys that define the preset via `tags` will be inherited only when it
 E.g. in the case above `shop` field is not inherited despite being one of `fields` in `{shop}` preset.
 This can be overwritten by adding the field explicitly like `"fields": [ "shop", "{shop}" ],`
 
+A field listed directly in any of these properties is not inherited for other. For example, a preset can list a field in
+`moreFields` to stop it inheriting into `fields`.
+
 See [here](#Fields) for documentation how fields are defined.
 
 ##### `icon`
