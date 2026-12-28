@@ -21,11 +21,11 @@ Read the [GUIDELINES](./GUIDELINES.md) to help you understand what fields and ta
 
 * **All languages** other than English (US) are managed [in the Transifex Project of the iD Editor](https://app.transifex.com/openstreetmap/id-editor/) inside the translation resource _'preset'_.
 
-  To to find and update a translation, you can …
-  1. [open the translation page](https://app.transifex.com/openstreetmap/id-editor/translate/)
-  2. select a language at the top
-  3. select _'presets'_
-  4. search for `key:living_street` or `translation_text:'Living Street'` or `key:highway/living_street`
+  * To to find and update a translation, you can …
+    1. [open the translation page](https://app.transifex.com/openstreetmap/id-editor/translate/)
+    2. select a language at the top
+    3. select _'presets'_
+    4. search for `key:living_street` or `translation_text:'Living Street'` or `key:highway/living_street`
 
   * **Request access:** To contribute to a language, [select a language](https://app.transifex.com/openstreetmap/id-editor/languages/) and use 'Join team' to request access. The administrators will approve requests routinely, only rejecting requests for overly specific locales.
 
