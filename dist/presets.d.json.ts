@@ -43,6 +43,12 @@ export interface Preset {
    */
   moreFields?: string[]
   /**
+   * Additional form fields that are displayed when a matching tag is present, but are not suggested in the 'Add field' dropdown. A preset can reference the "nonSearchableMoreFields" of another by using that preset's identifier contained in brackets as one of the entries, like {preset}.
+   *
+   * @minItems 1
+   */
+  nonSearchableMoreFields?: string[]
+  /**
    * Name of preset icon which represents this preset
    */
   icon?: string
