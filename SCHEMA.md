@@ -840,3 +840,11 @@ To update a specific tag to a specific new tag
 [data/preset_categories](data/preset_categories) defines categories. Each category has name, icon and an ordered list of presets. Categories can be displayed in search results when the user is looking for a preset, can be entry in default list. As categories group similar presets together could be also potentially used by editors in other contexts.
 
 The category `icon` may reference the icon of a preset with `"{presets/<preset-id>}"`, the same as [preset `icon`](#icon).
+
+### Field groups
+
+[data/field_groups](data/field_groups) defines fields that should be grouped in editors. For example `name`, `alt_name` and `old_name` should be shown next to each other, even if some are coming from `fields` and some from `moreFields` or from being universal fields.
+
+Order of fields from such group in the user interface may follow order defined for a given group. Order of the (non-optional) fields of a group may remain as defined in the respective preset's `fields` property, or handled in other way depending on data consumer.
+
+Given field may appear in at most one group.
