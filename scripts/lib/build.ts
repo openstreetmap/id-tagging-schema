@@ -224,7 +224,14 @@ async function processData(_options: Partial<Options> | undefined, type: 'build-
 
 
 function read<T>(f: string): T {
-  return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (!fs.existsSync(f)) {
+    throw new Error(`Missing file: ${f}`);
+  }
+  try {
+    return JSON.parse(fs.readFileSync(f, 'utf8'));
+  } catch (err) {
+    throw new Error(`Failed to parse JSON in ${f}`, { cause: err });
+  }
 }
 
 
