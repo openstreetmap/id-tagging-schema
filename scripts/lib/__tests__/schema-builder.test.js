@@ -1,4 +1,5 @@
 import fs from 'fs';
+import Ajv from 'ajv';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import schemaBuilder from '../index.js';
 
@@ -41,6 +42,73 @@ describe('schema-builder', () => {
   it('accesses modules without error', () => {
     expect(schemaBuilder && schemaBuilder.buildDist).not.toBeUndefined();
     expect(schemaBuilder && schemaBuilder.buildDev).not.toBeUndefined();
+  });
+
+  it('limits option restrictions to combo fields with valid location sets', () => {
+    const schema = JSON.parse(fs.readFileSync('schemas/field.json', 'utf8'));
+    const validate = new Ajv({ strict: false }).compile(schema);
+    const field = {
+      key: 'surface', label: 'Surface', type: 'combo',
+      options: ['sand'],
+      optionsLocationSet: { sand: { include: ['TH'] } }
+    };
+    expect(validate(field)).toBe(true);
+    expect(validate({ ...field, type: 'text' })).toBe(false);
+    expect(validate({ ...field, optionsLocationSet: {} })).toBe(false);
+    expect(validate({ ...field, optionsLocationSet: { sand: { include: [] } } })).toBe(false);
+    expect(validate({ ...field, optionsLocationSet: { sand: { typo: ['TH'] } } })).toBe(false);
+  });
+
+  it('preserves location sets for explicit and translated options', async () => {
+    const field = { key: 'surface', label: 'Surface', type: 'combo' };
+    writeSourceData({
+      'data/fields/explicit.json': {
+        ...field,
+        options: ['sand', 'clay'],
+        optionsLocationSet: { clay: { include: ['TH'] } }
+      },
+      'data/fields/translated.json': {
+        ...field,
+        strings: { options: { sand: 'Sand', clay: 'Clay' } },
+        optionsLocationSet: { sand: { exclude: ['TH'] } }
+      }
+    });
+    let result;
+    await schemaBuilder.buildDev({
+      inDirectory: _workspace + '/data',
+      interimDirectory: _workspace + '/interim',
+      processFields: fields => { result = fields; }
+    });
+    expect(result.explicit.optionsLocationSet).toEqual({ clay: { include: ['TH'] } });
+    expect(result.translated.optionsLocationSet).toEqual({ sand: { include: ['Planet'], exclude: ['TH'] } });
+  });
+
+  it('rejects location sets for unknown options', async () => {
+    writeSourceData({
+      'data/fields/surface.json': {
+        key: 'surface', label: 'Surface', type: 'combo',
+        options: ['sand'],
+        optionsLocationSet: { clay: { include: ['TH'] } }
+      }
+    });
+    await expect(schemaBuilder.buildDev({
+      inDirectory: _workspace + '/data',
+      interimDirectory: _workspace + '/interim'
+    })).rejects.toThrow('Field "surface": optionsLocationSet references unknown option "clay"');
+  });
+
+  it('rejects an invalid location on a known option', async () => {
+    writeSourceData({
+      'data/fields/surface.json': {
+        key: 'surface', label: 'Surface', type: 'combo',
+        options: ['sand'],
+        optionsLocationSet: { sand: { include: ['invalid-region'] } }
+      }
+    });
+    await expect(schemaBuilder.buildDev({
+      inDirectory: _workspace + '/data',
+      interimDirectory: _workspace + '/interim'
+    })).rejects.toThrow('Invalid location: "invalid-region"');
   });
 
   it('runs buildDev', () => {
@@ -87,6 +155,7 @@ describe('schema-builder', () => {
         key: 'water_quality',
         type: 'combo',
         label: 'Water Quality',
+        optionsLocationSet: { excellent: { include: ['TH'] } },
         strings: {
           options: {
             terrible: 'Terrible',
@@ -217,7 +286,12 @@ describe('schema-builder', () => {
       listReusedIcons: true
     });
     expect(fs.existsSync(_workspace + '/interim/source_strings.yaml')).toBe(true);
-    expect(fs.existsSync(_workspace + '/dist')).toBe(true);
+    for (const file of ['fields.json', 'fields.min.json']) {
+      const fields = JSON.parse(fs.readFileSync(_workspace + '/dist/' + file, 'utf8'));
+      expect(fields.water_quality.optionsLocationSet).toEqual({ excellent: { include: ['TH'] } });
+      expect(fields.water_quality.options).toContain('good');
+      expect(fields.description).not.toHaveProperty('optionsLocationSet');
+    }
   });
 
   describe('preset icon references {presets/…}', () => {
